@@ -8,7 +8,8 @@
  * Palette: #ffcc00 accent on #20211f ink, warm neutrals (orsunpay design-tokens, brand "orsunpay").
  */
 @layer theme {
-    :root,
+    /* `:not(.dark)`: the dashboard theme provider toggles `.dark` on <html>; this block must not win there. */
+    :root:not(.dark),
     [data-theme='light'] {
         --background: #f7f7f6;
         --foreground: #20211f;
@@ -54,10 +55,167 @@
 
     .dark,
     [data-theme='dark'] {
+        /* OrsunPay dark neutrals (warm), same accent. */
+        --background: #141412;
+        --foreground: #f7f7f6;
+        --surface: #20211f;
+        --surface-foreground: #f7f7f6;
+        --surface-secondary: #2d2d2a;
+        --surface-secondary-foreground: #f7f7f6;
+        --surface-tertiary: #44443f;
+        --surface-tertiary-foreground: #f7f7f6;
+        --overlay: #20211f;
+        --overlay-foreground: #f7f7f6;
+        --muted: #a3a39e;
+        --default: #2d2d2a;
+        --default-foreground: #f7f7f6;
+        --border: #2d2d2a;
+        --separator: #2d2d2a;
+        --link: #f7f7f6;
+        --field-background: #20211f;
+        --field-foreground: #f7f7f6;
+        --field-placeholder: #7a7a75;
+        --field-border: #44443f;
         --accent: #ffcc00;
         --accent-foreground: #20211f;
         --accent-soft: color-mix(in oklab, #ffcc00 18%, transparent);
         --accent-soft-foreground: #ffdd3d;
         --focus: #ffd21a;
+    }
+}
+
+/*
+ * Shell chrome (components/layout/*): HeroUI Pro AppLayout + Sidebar + Navbar, composed like the OrsunPay
+ * console (packages/ui console-shell there) and its Figma frames C-0 / C-2 / C-4.
+ */
+@layer components {
+    .orsun-shell__wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 17px;
+        letter-spacing: -0.02em;
+        user-select: none;
+    }
+    .orsun-shell__mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 24px;
+        block-size: 24px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--accent-foreground);
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    /* Store switcher and account block: full-width pressable rows (Dropdown.Trigger). */
+    .orsun-shell__org,
+    .orsun-shell__user {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        inline-size: 100%;
+        min-block-size: 44px;
+        padding-block: 4px;
+        padding-inline: 8px;
+        border: 0;
+        border-radius: var(--radius);
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: start;
+        cursor: pointer;
+    }
+    .orsun-shell__org {
+        border: 1px solid var(--border);
+        background: var(--surface);
+    }
+    .orsun-shell__org:hover,
+    .orsun-shell__user:hover,
+    .orsun-shell__org[data-hovered],
+    .orsun-shell__user[data-hovered] {
+        background: var(--default);
+    }
+    .orsun-shell__org[data-pressed],
+    .orsun-shell__user[data-pressed] {
+        background: var(--surface-tertiary);
+    }
+    .orsun-shell__org[data-focus-visible],
+    .orsun-shell__user[data-focus-visible] {
+        outline: 2px solid var(--focus);
+        outline-offset: 1px;
+    }
+    .sidebar[data-state='collapsed'] .orsun-shell__org,
+    .sidebar[data-state='collapsed'] .orsun-shell__user {
+        justify-content: center;
+        padding-inline: 0;
+        border-color: transparent;
+        background: transparent;
+    }
+
+    /* Figma C-0 rhythm: 36px rows, 14px labels. */
+    .orsun-shell .sidebar__menu-item-content {
+        min-block-size: 36px;
+    }
+    .orsun-shell .sidebar__menu-label {
+        font-size: 14px;
+    }
+
+    /* Current nav item: solid accent fill, as in the OrsunPay Figma (C-0), not Pro's neutral tint. */
+    .orsun-shell .sidebar__menu-item[data-current='true'] .sidebar__menu-item-content {
+        background-color: var(--accent);
+        color: var(--accent-foreground);
+    }
+    .orsun-shell .sidebar__menu-item[data-current='true'] .sidebar__menu-icon,
+    .orsun-shell .sidebar__menu-item[data-current='true'] .sidebar__menu-label {
+        color: var(--accent-foreground);
+    }
+
+    .orsun-shell__letter-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: 16px;
+        block-size: 16px;
+        border: 1.5px solid currentColor;
+        border-radius: 4px;
+        font-size: 9px;
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .orsun-shell__search {
+        min-inline-size: 180px;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+    @media (min-width: 1024px) {
+        .orsun-shell__search {
+            min-inline-size: 260px;
+        }
+    }
+    .orsun-shell__navbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .orsun-shell__command {
+        border-radius: 12px;
+    }
+    @media (max-width: 768px) {
+        .orsun-shell__crumbs li:not(:last-child) {
+            display: none;
+        }
+        .orsun-shell__search {
+            min-inline-size: 0;
+            padding-inline: 8px;
+        }
+        .orsun-shell__search > span,
+        .orsun-shell__search kbd {
+            display: none;
+        }
     }
 }

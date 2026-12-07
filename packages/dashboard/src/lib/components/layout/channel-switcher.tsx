@@ -1,30 +1,14 @@
-import { ChevronsUpDown, Languages, Plus } from 'lucide-react';
-
+import { Dropdown, Header } from '@heroui/react';
 import { ChannelCodeLabel } from '@/vdb/components/shared/channel-code-label.js';
-import { PermissionGuard } from '@/vdb/components/shared/permission-guard.js';
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuGroup,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuSub,
-    DropdownMenuSubContent,
-    DropdownMenuSubTrigger,
-    DropdownMenuTrigger,
-} from '@/vdb/components/ui/dropdown-menu.js';
-import { ScrollArea } from '@/vdb/components/ui/scroll-area.js';
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/vdb/components/ui/sidebar.js';
-import { DEFAULT_CHANNEL_CODE } from '@/vdb/constants.js';
+import { usePermissions } from '@/vdb/hooks/use-permissions.js';
 import { useChannel } from '@/vdb/hooks/use-channel.js';
 import { useLocalFormat } from '@/vdb/hooks/use-local-format.js';
-import { useServerConfig } from '@/vdb/hooks/use-server-config.js';
 import { useSortedLanguages } from '@/vdb/hooks/use-sorted-languages.js';
 import { useUserSettings } from '@/vdb/hooks/use-user-settings.js';
 import { cn } from '@/vdb/lib/utils.js';
-import { Trans } from '@lingui/react/macro';
-import { Link } from '@tanstack/react-router';
+import { Trans, useLingui } from '@lingui/react/macro';
+import { useNavigate } from '@tanstack/react-router';
+import { Check, ChevronsUpDown, Languages, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ManageLanguagesDialog } from './manage-languages-dialog.js';
 
@@ -48,176 +32,175 @@ function getChannelInitialsFromCode(code: string) {
     }
 }
 
+function ChannelBadge({ code, current }: Readonly<{ code: string; current?: boolean }>) {
+    return (
+        <span
+            className={cn(
+                'flex size-8 shrink-0 items-center justify-center rounded-lg text-xs font-semibold uppercase',
+                current ? 'bg-accent text-accent-foreground' : 'border border-border bg-surface',
+            )}
+            aria-hidden
+        >
+            {getChannelInitialsFromCode(code)}
+        </span>
+    );
+}
+
+const ADD_CHANNEL_KEY = '__add-channel';
+const MANAGE_LANGUAGES_KEY = '__manage-languages';
+const LANGUAGE_KEY_PREFIX = '__lang:';
+
+/**
+ * OrsunTech fork: the channel (store) switcher as the OrsunPay organization switcher — a HeroUI `Dropdown`
+ * in the sidebar header (Figma C-3). One channel = one store; the content language is a submenu of the
+ * current store.
+ */
 export function ChannelSwitcher() {
-    const { isMobile } = useSidebar();
+    const { t } = useLingui();
+    const navigate = useNavigate();
+    const { hasPermissions } = usePermissions();
     const { channels, activeChannel, setActiveChannel } = useChannel();
-    const serverConfig = useServerConfig();
     const { formatLanguageName } = useLocalFormat();
     const {
         settings: { contentLanguage },
         setContentLanguage,
     } = useUserSettings();
     const [showManageLanguagesDialog, setShowManageLanguagesDialog] = useState(false);
-    const displayChannel = activeChannel;
 
-    // Get available languages from server config
-    const availableLanguages = serverConfig?.availableLanguages || [];
-    const hasMultipleLanguages = availableLanguages.length > 1;
-
-    // Currently selected channel is displayed separately so filter it out of the list
-    const orderedChannels = displayChannel ? channels.filter(ch => ch.id !== displayChannel.id) : channels;
-
-    // Sort language codes by their formatted names and map to code and label
-    const sortedLanguages = useSortedLanguages(displayChannel?.availableLanguageCodes);
+    const sortedLanguages = useSortedLanguages(activeChannel?.availableLanguageCodes);
+    const otherChannels = activeChannel ? channels.filter(ch => ch.id !== activeChannel.id) : channels;
+    const canCreateChannel = hasPermissions(['CreateChannel']);
 
     useEffect(() => {
         if (activeChannel?.availableLanguageCodes) {
-            // Ensure the current content language is a valid one for the active
-            // channel
+            // Ensure the current content language is a valid one for the active channel
             if (!activeChannel.availableLanguageCodes.includes(contentLanguage as any)) {
                 setContentLanguage(activeChannel.defaultLanguageCode);
             }
         }
     }, [activeChannel, contentLanguage]);
 
-    const renderChannel = (channel: (typeof channels)[number]) => (
-        <div key={channel.code}>
-            <DropdownMenuItem onClick={() => setActiveChannel(channel.id)} className="gap-2 p-2">
-                <div
-                    className={cn(
-                        'flex size-8 items-center justify-center rounded border',
-                        channel.code === DEFAULT_CHANNEL_CODE ? 'bg-primary' : '',
-                    )}
-                >
-                    <span className="truncate font-semibold text-xs uppercase">
-                        {getChannelInitialsFromCode(channel.code)}
-                    </span>
-                </div>
-                <ChannelCodeLabel code={channel.code} />
-                {channel.id === displayChannel?.id && (
-                    <span className="ms-auto text-xs text-muted-foreground">
-                        <Trans context="current channel">Current</Trans>
-                    </span>
-                )}
-            </DropdownMenuItem>
-        </div>
-    );
+    const onAction = (key: React.Key) => {
+        const k = String(key);
+        if (k === ADD_CHANNEL_KEY) {
+            void navigate({ to: '/channels/new' });
+        } else if (k === MANAGE_LANGUAGES_KEY) {
+            setShowManageLanguagesDialog(true);
+        } else if (k.startsWith(LANGUAGE_KEY_PREFIX)) {
+            setContentLanguage(k.slice(LANGUAGE_KEY_PREFIX.length));
+        } else if (k !== activeChannel?.id) {
+            setActiveChannel(k);
+        }
+    };
+
+    const currentCode = activeChannel?.code ?? '';
 
     return (
         <>
-            <SidebarMenu>
-                <SidebarMenuItem>
-                    <DropdownMenu>
-                        <DropdownMenuTrigger render={<SidebarMenuButton
-                                size="lg"
-                                className="data-open:bg-sidebar-accent data-open:text-sidebar-accent-foreground"
-                            />}>
-                                <div
-                                    className={
-                                        'bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg'
-                                    }
-                                >
-                                    <span className="truncate font-semibold text-xs uppercase">
-                                        {getChannelInitialsFromCode(displayChannel?.code || '')}
+            <Dropdown>
+                {/* Dropdown.Trigger is the button itself (React Aria): never nest a <Button> inside. */}
+                <Dropdown.Trigger
+                    className="orsun-shell__org"
+                    aria-label={t`Switch channel (current: ${currentCode})`}
+                >
+                    <ChannelBadge code={currentCode} current />
+                    <span className="min-w-0 flex-1 text-start leading-tight" data-sidebar="label">
+                        <span className="block truncate text-sm font-semibold">
+                            <ChannelCodeLabel code={activeChannel?.code} />
+                        </span>
+                        <span className="block truncate text-xs text-muted">
+                            <Trans>Language: {formatLanguageName(contentLanguage)}</Trans>
+                        </span>
+                    </span>
+                    <ChevronsUpDown className="size-4 shrink-0 text-muted" aria-hidden data-sidebar="label" />
+                </Dropdown.Trigger>
+                <Dropdown.Popover placement="bottom start" className="min-w-72">
+                    <Dropdown.Menu aria-label={t`Channels`} onAction={onAction}>
+                        <Dropdown.Section>
+                            <Header>
+                                <Trans>Channels</Trans>
+                            </Header>
+                            {activeChannel ? (
+                                <Dropdown.Item id={activeChannel.id} textValue={activeChannel.code}>
+                                    <ChannelBadge code={activeChannel.code} current />
+                                    <span className="min-w-0 flex-1 truncate">
+                                        <ChannelCodeLabel code={activeChannel.code} />
                                     </span>
-                                </div>
-                                <div className="grid flex-1 text-left text-sm leading-tight">
-                                    <span className="truncate font-semibold">
-                                        <ChannelCodeLabel code={displayChannel?.code} />
-                                    </span>
-                                    <span className="truncate text-xs">
-                                        <span>
-                                            <Trans>Language: {formatLanguageName(contentLanguage)}</Trans>
+                                    <Check className="size-4" aria-label={t`Current`} />
+                                </Dropdown.Item>
+                            ) : null}
+                            {activeChannel && sortedLanguages?.length ? (
+                                <Dropdown.SubmenuTrigger>
+                                    <Dropdown.Item
+                                        id="__content-language"
+                                        textValue={t`Content language`}
+                                        className="ps-4"
+                                    >
+                                        <Languages className="size-4 shrink-0 text-muted" aria-hidden />
+                                        <span className="min-w-0 flex-1 truncate">
+                                            <span className="text-muted">
+                                                <Trans>Content:</Trans>
+                                            </span>{' '}
+                                            {formatLanguageName(contentLanguage)}
                                         </span>
-                                    </span>
-                                </div>
-                                <ChevronsUpDown className="ml-auto" />
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent
-                            className="w-(--anchor-width) min-w-72 rounded-lg pt-0 pr-0"
-                            align="start"
-                            side={isMobile ? 'bottom' : 'right'}
-                            sideOffset={4}
-                        >
-                            <ScrollArea className="max-h-[calc(100vh_-_24px)] overflow-y-auto pr-1">
-                                <div className="sticky top-0 pt-1 bg-popover z-10">
-                                    <DropdownMenuGroup>
-                                        <DropdownMenuLabel className="text-muted-foreground text-xs">
-                                            <Trans>Channels</Trans>
-                                        </DropdownMenuLabel>
-                                    </DropdownMenuGroup>
-                                    {!!displayChannel && (
-                                        <>
-                                            {renderChannel(displayChannel)}
-                                            {/* Show language sub-menu for the current channel */}
-                                            <DropdownMenuSub>
-                                                <DropdownMenuSubTrigger className="gap-2 p-2 ps-4">
-                                                    <Languages className="w-4 h-4 shrink-0" />
-                                                    <div className="flex gap-1 ms-2">
-                                                        <span className="text-muted-foreground shrink-0">
-                                                            <Trans>Content:</Trans>
-                                                        </span>
-                                                        <span className="truncate">
-                                                            {formatLanguageName(contentLanguage)}
-                                                        </span>
-                                                    </div>
-                                                </DropdownMenuSubTrigger>
-                                                <DropdownMenuSubContent>
-                                                    {sortedLanguages?.map(({ code: languageCode, label }) => (
-                                                        <DropdownMenuItem
-                                                            key={`${displayChannel.code}-${languageCode}`}
-                                                            onClick={() => setContentLanguage(languageCode)}
-                                                            className={`gap-2 p-2 ${contentLanguage === languageCode ? 'bg-vd-accent' : ''}`}
-                                                        >
-                                                            <div className="flex w-fit min-w-9 px-1.5 h-5 items-center justify-center rounded border shrink-0">
-                                                                <span className="font-medium text-xs">
-                                                                    {languageCode.toUpperCase()}
-                                                                </span>
-                                                            </div>
-                                                            <span className="truncate flex-1">{label}</span>
-                                                            {contentLanguage === languageCode && (
-                                                                <span className="ms-auto text-xs text-muted-foreground shrink-0">
-                                                                    <Trans context="active language">
-                                                                        Active
-                                                                    </Trans>
-                                                                </span>
-                                                            )}
-                                                        </DropdownMenuItem>
-                                                    ))}
-                                                    <DropdownMenuSeparator />
-                                                    <DropdownMenuItem
-                                                        onClick={() => setShowManageLanguagesDialog(true)}
-                                                        className="gap-2 p-2"
+                                        <Dropdown.SubmenuIndicator />
+                                    </Dropdown.Item>
+                                    <Dropdown.Popover className="min-w-56">
+                                        <Dropdown.Menu aria-label={t`Content language`} onAction={onAction}>
+                                            <Dropdown.Section>
+                                                {sortedLanguages.map(({ code, label }) => (
+                                                    <Dropdown.Item
+                                                        key={code}
+                                                        id={`${LANGUAGE_KEY_PREFIX}${code}`}
+                                                        textValue={label}
                                                     >
-                                                        <Languages className="w-4 h-4" />
-                                                        <span>
-                                                            <Trans>Manage Languages</Trans>
+                                                        <span className="flex h-5 min-w-9 items-center justify-center rounded border border-border px-1.5 text-xs font-medium">
+                                                            {code.toUpperCase()}
                                                         </span>
-                                                    </DropdownMenuItem>
-                                                </DropdownMenuSubContent>
-                                            </DropdownMenuSub>
-                                            {/* Add separator after the current channel group */}
-                                            {orderedChannels.length > 0 && <DropdownMenuSeparator />}
-                                        </>
-                                    )}
-                                </div>
-                                {orderedChannels.map(renderChannel)}
-                                <PermissionGuard requires={['CreateChannel']}>
-                                    <DropdownMenuSeparator />
-                                    <DropdownMenuItem className="gap-2 p-2 cursor-pointer" render={<Link to={'/channels/new'} />}>
-                                            <div className="bg-background flex size-6 items-center justify-center rounded-md border">
-                                                <Plus className="size-4" />
-                                            </div>
-                                            <div className="text-muted-foreground font-medium">
-                                                <Trans>Add channel</Trans>
-                                            </div>
-                                    </DropdownMenuItem>
-                                </PermissionGuard>
-                            </ScrollArea>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                </SidebarMenuItem>
-            </SidebarMenu>
+                                                        <span className="min-w-0 flex-1 truncate">{label}</span>
+                                                        {contentLanguage === code ? (
+                                                            <Check className="size-4" aria-label={t`Active`} />
+                                                        ) : null}
+                                                    </Dropdown.Item>
+                                                ))}
+                                            </Dropdown.Section>
+                                            <Dropdown.Section>
+                                                <Dropdown.Item
+                                                    id={MANAGE_LANGUAGES_KEY}
+                                                    textValue={t`Manage Languages`}
+                                                >
+                                                    <Languages className="size-4" aria-hidden />
+                                                    <Trans>Manage Languages</Trans>
+                                                </Dropdown.Item>
+                                            </Dropdown.Section>
+                                        </Dropdown.Menu>
+                                    </Dropdown.Popover>
+                                </Dropdown.SubmenuTrigger>
+                            ) : null}
+                        </Dropdown.Section>
+                        {otherChannels.length ? (
+                            <Dropdown.Section>
+                                {otherChannels.map(channel => (
+                                    <Dropdown.Item key={channel.id} id={channel.id} textValue={channel.code}>
+                                        <ChannelBadge code={channel.code} />
+                                        <span className="min-w-0 flex-1 truncate">
+                                            <ChannelCodeLabel code={channel.code} />
+                                        </span>
+                                    </Dropdown.Item>
+                                ))}
+                            </Dropdown.Section>
+                        ) : null}
+                        {canCreateChannel ? (
+                            <Dropdown.Section>
+                                <Dropdown.Item id={ADD_CHANNEL_KEY} textValue={t`Add channel`}>
+                                    <Plus className="size-4" aria-hidden />
+                                    <Trans>Add channel</Trans>
+                                </Dropdown.Item>
+                            </Dropdown.Section>
+                        ) : null}
+                    </Dropdown.Menu>
+                </Dropdown.Popover>
+            </Dropdown>
             <ManageLanguagesDialog
                 open={showManageLanguagesDialog}
                 onClose={() => setShowManageLanguagesDialog(false)}
