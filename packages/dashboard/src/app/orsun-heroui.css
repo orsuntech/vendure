@@ -293,29 +293,9 @@
 }
 
 /*
- * Dialogs, alert dialogs and sheets keep the Base UI engine: they host Base UI selects, comboboxes and menus
- * (portaled to <body>), which a React Aria modal's focus trap and inert-outside would lock out. They take the
- * HeroUI modal surface instead: overlay colour and shadow, 16px radius, HeroUI backdrop. Unlayered on purpose:
- * these must beat the Tailwind utilities on the Base UI popups.
+ * Dialogs, alert dialogs, sheets, popovers, tooltips, selects and menus are HeroUI components (see
+ * src/lib/components/ui/*.tsx): HeroUI draws their surfaces. Only the titles take the OrsunPay heading size.
  */
-[data-slot='dialog-overlay'],
-[data-slot='alert-dialog-overlay'],
-[data-slot='sheet-overlay'] {
-    background: rgb(20 20 18 / 0.45);
-}
-[data-slot='dialog-content'],
-[data-slot='alert-dialog-content'] {
-    background: var(--overlay);
-    color: var(--overlay-foreground);
-    border-radius: 1rem;
-    box-shadow: 0 0 0 1px var(--border), 0 16px 48px rgb(20 20 18 / 0.18);
-    --tw-ring-color: transparent;
-}
-[data-slot='sheet-content'] {
-    background: var(--overlay);
-    color: var(--overlay-foreground);
-    box-shadow: 0 0 0 1px var(--border), 0 16px 48px rgb(20 20 18 / 0.18);
-}
 [data-slot='dialog-title'],
 [data-slot='alert-dialog-title'],
 [data-slot='sheet-title'] {
