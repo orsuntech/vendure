@@ -131,6 +131,7 @@ msgid "Global out of stock threshold"
 msgstr "グローバル在庫切れしきい値"
 
 #: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
 #: src/lib/components/layout/manage-languages-dialog.tsx
 msgid "Manage Languages"
 msgstr "言語を管理"
@@ -195,9 +196,9 @@ msgid "Conditions"
 msgstr "条件"
 
 #: src/lib/components/layout/channel-switcher.tsx
-msgctxt "current channel"
-msgid "Current"
-msgstr "現在"
+#~ msgctxt "current channel"
+#~ msgid "Current"
+#~ msgstr "現在"
 
 #: src/app/routes/_authenticated/_orders/components/order-detail-shared.tsx
 msgid "No fulfillments"
@@ -318,6 +319,10 @@ msgstr "このバリエーションを削除してもよろしいですか？"
 #~ msgid "All resources are up and running"
 #~ msgstr "すべてのリソースが稼働中です"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Open"
+msgstr ""
+
 #: src/app/routes/_authenticated/_administrators/administrators_.$id.tsx
 msgid "Failed to create administrator"
 msgstr "管理者の作成に失敗しました"
@@ -410,6 +415,8 @@ msgid "Failed to create channel"
 msgstr "チャネルの作成に失敗しました"
 
 #: src/lib/components/layout/dev-mode-indicator.tsx
+#: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Dev Mode"
 msgstr "開発モード"
@@ -648,6 +655,10 @@ msgstr "コレクションを移動"
 msgid "Roles"
 msgstr "ロール"
 
+#: src/lib/components/login/login-form.tsx
+msgid "Username or email"
+msgstr ""
+
 #: src/lib/components/shared/asset/asset-gallery.tsx
 msgid "Grid view"
 msgstr "グリッド表示"
@@ -672,6 +683,7 @@ msgstr "フルフィルメントを遷移しました"
 msgid "Are you sure you want to delete {selectionLength} assets?"
 msgstr "{selectionLength}個のアセットを削除してもよろしいですか？"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/login/login-form.tsx
 msgid "Sign in"
 msgstr "ログイン"
@@ -859,9 +871,15 @@ msgstr "{0}個の適格な配送方法が見つかりました"
 msgid "Dimensions"
 msgstr "寸法"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/ui/password-input.tsx
 msgid "Show password"
 msgstr "パスワードを表示"
+
+#: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Content language"
+msgstr ""
 
 #. placeholder {0}: formatCurrency(refund.totalRefundableAmount, order.currencyCode)
 #: src/app/routes/_authenticated/_orders/components/refund-order-dialog.tsx
@@ -929,6 +947,10 @@ msgstr "最初のページへ"
 #: src/app/routes/_authenticated/_products/products_.$id.tsx
 msgid "Failed to create product"
 msgstr "商品の作成に失敗しました"
+
+#: src/lib/components/layout/nav-main.tsx
+msgid "Administration"
+msgstr ""
 
 #: src/app/routes/_authenticated/_orders/components/order-detail-shared.tsx
 #: src/app/routes/_authenticated/_orders/orders_.$id_.modify.tsx
@@ -1081,8 +1103,8 @@ msgid "Select what to do with remaining stock"
 msgstr "残りの在庫の扱いを選択してください"
 
 #: src/lib/components/layout/nav-user.tsx
-msgid "Explore Platform & Cloud"
-msgstr "Platform & Cloud を探索"
+#~ msgid "Explore Platform & Cloud"
+#~ msgstr "Platform & Cloud を探索"
 
 #: src/app/routes/_authenticated/_system/job-queue.tsx
 msgid "Every 5 seconds"
@@ -1120,6 +1142,11 @@ msgid "Shipping method is eligible for this order"
 msgstr "この配送方法はこの注文に適格です"
 
 #. js-lingui-explicit-id
+#: src/lib/components/layout/nav-main.tsx
+msgid "Administration"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
 msgid "Administrators"
 msgstr "管理者"
@@ -1127,6 +1154,10 @@ msgstr "管理者"
 #: src/app/routes/_authenticated/_customers/components/customer-history/customer-history-utils.tsx
 msgid "Removed from group"
 msgstr "グループから削除しました"
+
+#: src/lib/components/layout/nav-user.tsx
+msgid "Account"
+msgstr ""
 
 #: src/lib/components/shared/rich-text-editor/image-dialog.tsx
 msgid "Width"
@@ -1281,6 +1312,10 @@ msgstr "新しい注文をシミュレートして配送方法をテストしま
 msgid "No items selected"
 msgstr "アイテムが選択されていません"
 
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Switch channel (current: {currentCode})"
+msgstr ""
+
 #. placeholder {0}: selected.length
 #: src/lib/components/shared/asset/asset-gallery.tsx
 msgid ", {0} selected"
@@ -1289,6 +1324,10 @@ msgstr "、{0} 件選択中"
 #: src/lib/components/shared/country-selector.tsx
 msgid "No countries found"
 msgstr "国が見つかりません"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Toggle sidebar"
+msgstr ""
 
 #: src/app/routes/_authenticated/_products/components/generate-variants-panel.tsx
 msgid "Successfully created variants"
@@ -1373,6 +1412,10 @@ msgstr "アセット"
 #: src/app/routes/_authenticated/_products/components/shared-option-group-warning.tsx
 msgid "{productCount, plural, one {This option group is used by one other product. Changes will affect it too.} other {This option group is shared across # products. Changes will affect all of them.}}"
 msgstr "{productCount, plural, one {このオプショングループは他の1つの商品で使用されています。変更はその商品にも影響します。} other {このオプショングループは # 個の商品で共有されています。変更はすべての商品に影響します。}}"
+
+#: src/lib/components/login/login-form.tsx
+msgid "Enter your username or email"
+msgstr ""
 
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "My Saved Views"
@@ -1653,6 +1696,10 @@ msgstr "に含まれない"
 msgid "Apply"
 msgstr "適用"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Navigate"
+msgstr ""
+
 #: src/app/routes/_authenticated/_option-groups/option-groups_.$groupId.options_.$id.tsx
 msgid "New product option"
 msgstr "新しい商品オプション"
@@ -1805,6 +1852,7 @@ msgstr "顧客グループ"
 #: src/app/routes/_authenticated/_tax-rates/tax-rates.tsx
 #: src/lib/components/data-display/boolean.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Disabled"
 msgstr "無効"
 
@@ -1951,6 +1999,7 @@ msgstr "開始日時"
 msgid "Duplicate"
 msgstr "複製"
 
+#: src/lib/components/data-table/data-table-grid.tsx
 #: src/lib/components/data-table/data-table.tsx
 #: src/lib/components/shared/customer-group-selector.tsx
 msgid "No results"
@@ -2013,6 +2062,10 @@ msgstr "オプショングループの割り当てに失敗しました"
 #: src/app/routes/_authenticated/_assets/assets_.$id.tsx
 msgid "Failed to update asset"
 msgstr "アセットの更新に失敗しました"
+
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Active"
+msgstr ""
 
 #: src/app/routes/_authenticated/_stock-locations/stock-locations_.$id.tsx
 msgid "Successfully updated stock location"
@@ -2086,6 +2139,8 @@ msgid "Successfully updated asset"
 msgstr "アセットを更新しました"
 
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Theme"
 msgstr "テーマ"
 
@@ -2108,6 +2163,13 @@ msgstr "API Keys"
 msgid "Select a language"
 msgstr "言語を選択"
 
+#. placeholder {0}: user.firstName
+#. placeholder {1}: user.lastName
+#: src/lib/components/layout/nav-user.tsx
+msgid "Account menu for {0} {1}"
+msgstr ""
+
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Log out"
 msgstr "ログアウト"
@@ -2865,6 +2927,10 @@ msgstr "このグローバルビューを削除してもよろしいですか？
 msgid "Force remove option group"
 msgstr "オプショングループを強制削除"
 
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Current"
+msgstr ""
+
 #: src/app/routes/_authenticated/_profile/profile.tsx
 msgid "Added"
 msgstr "追加済み"
@@ -2881,6 +2947,10 @@ msgstr "{entityIdsLength}個の{entityType}のファセット値を更新しま�
 #: src/app/routes/_authenticated/_customers/customers_.$id.tsx
 msgid "Failed to remove customer from group"
 msgstr "グループからの顧客の削除に失敗しました"
+
+#: src/lib/components/layout/command-palette.tsx
+msgid "Nothing matches."
+msgstr ""
 
 #: src/lib/components/layout/nav-user.tsx
 msgctxt "theme"
@@ -3046,6 +3116,10 @@ msgstr "タグが選択されていません"
 #: src/lib/components/data-table/data-table-facet-value-faceted-filter.tsx
 msgid "Back"
 msgstr "戻る"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Search…"
+msgstr ""
 
 #: src/app/routes/_authenticated/_channels/channels_.$id.tsx
 #~ msgid "Select at least one currency"
@@ -3564,6 +3638,7 @@ msgstr "支払いを決済"
 #: src/app/routes/_authenticated/_products/products_.$id.tsx
 #: src/app/routes/_authenticated/_roles/roles_.$id.tsx
 #: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
 msgid "Channels"
 msgstr "チャネル"
 
@@ -3621,6 +3696,10 @@ msgstr "{0}を複製"
 msgid "Remove from group"
 msgstr "グループから削除"
 
+#: src/lib/components/login/login-form.tsx
+msgid "One admin for every OrsunTech store"
+msgstr ""
+
 #: src/app/routes/_authenticated/_orders/components/fulfillment-details.tsx
 #: src/app/routes/_authenticated/_orders/components/fulfillment-details.tsx
 msgid "Failed to update fulfillment state"
@@ -3656,6 +3735,10 @@ msgstr "見出し1"
 #: src/lib/components/layout/manage-languages-dialog.tsx
 msgid "Select Available Languages"
 msgstr "利用可能な言語を選択"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Open navigation"
+msgstr ""
 
 #. placeholder {0}: addedLines.length
 #: src/app/routes/_authenticated/_orders/components/order-modification-summary.tsx
@@ -3783,6 +3866,10 @@ msgstr "{0, plural, other {{2}件の在庫ロケーションを削除できま�
 msgid "Facet"
 msgstr "ファセット"
 
+#: src/lib/components/login/login-form.tsx
+msgid "Signing in…"
+msgstr ""
+
 #: src/app/routes/_authenticated/_system/components/cancel-jobs-bulk-action.tsx
 #~ msgid "{rejected, plural, one {{0}} other {{1}}}"
 #~ msgstr ""
@@ -3879,6 +3966,11 @@ msgstr "支払いのキャンセルに失敗しました"
 msgid "Payment cancelled successfully"
 msgstr "支払いをキャンセルしました"
 
+#. js-lingui-explicit-id
+#: src/lib/components/layout/nav-main.tsx
+msgid "Navigation"
+msgstr ""
+
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "Global view duplicated successfully"
 msgstr "グローバルビューを複製しました"
@@ -3900,6 +3992,10 @@ msgstr "別の通貨で価格を追加"
 #: src/app/routes/_authenticated/_profile/profile.tsx
 msgid "Email Address or identifier"
 msgstr "メールアドレスまたは識別子"
+
+#: src/lib/components/login/login-form.tsx
+msgid "Enter your password"
+msgstr ""
 
 #. placeholder {0}: entry.data.refundId
 #. placeholder {1}: entry.data.to
@@ -4074,8 +4170,8 @@ msgid "is in"
 msgstr "に含まれる"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Email"
-msgstr "メールアドレス"
+#~ msgid "Email"
+#~ msgstr "メールアドレス"
 
 #: src/app/routes/_authenticated/_administrators/administrators_.$id.tsx
 msgid "Failed to update administrator"
@@ -4090,8 +4186,8 @@ msgid "Filter by tags"
 msgstr "タグでフィルター"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Sign in to access the admin dashboard"
-msgstr "管理ダッシュボードにアクセスするにはログインしてください"
+#~ msgid "Sign in to access the admin dashboard"
+#~ msgstr "管理ダッシュボードにアクセスするにはログインしてください"
 
 #: src/app/routes/_authenticated/_orders/components/add-manual-payment-dialog.tsx
 #~ msgid "Add payment to order ({0})"
@@ -4441,6 +4537,10 @@ msgstr "{formattedDiff} の返金が必要です。支払い金額を選択し�
 msgid "Unit price"
 msgstr "単価"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Search pages…"
+msgstr ""
+
 #: src/app/routes/_authenticated/_system/scheduled-tasks.tsx
 msgid "Schedule Pattern"
 msgstr "スケジュールパターン"
@@ -4449,6 +4549,7 @@ msgstr "スケジュールパターン"
 msgid "Payment failed"
 msgstr "支払いに失敗しました"
 
+#: src/lib/components/layout/channel-switcher.tsx
 #: src/lib/components/layout/channel-switcher.tsx
 msgid "Add channel"
 msgstr "チャネルを追加"
@@ -4551,6 +4652,7 @@ msgstr "キーをローテーション"
 #~ msgid "Failed to create product variants"
 #~ msgstr "商品バリエーションの作成に失敗しました"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/ui/password-input.tsx
 msgid "Hide password"
 msgstr "パスワードを非表示"
@@ -4923,6 +5025,7 @@ msgstr "都道府県"
 #: src/app/routes/_authenticated/_zones/components/zone-countries-table.tsx
 #: src/lib/components/data-display/boolean.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Enabled"
 msgstr "有効"
 
@@ -5020,8 +5123,8 @@ msgid "Heading 3"
 msgstr "見出し3"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Welcome to Vendure"
-msgstr "Vendureへようこそ"
+#~ msgid "Welcome to Vendure"
+#~ msgstr "Vendureへようこそ"
 
 #. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
@@ -5540,6 +5643,7 @@ msgstr "税カテゴリ"
 #: src/app/routes/_authenticated/_profile/profile.tsx
 #: src/app/routes/_authenticated/_profile/profile.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Profile"
 msgstr "プロフィール"
 
@@ -5641,6 +5745,7 @@ msgstr "バリアントを追加できませんでした。親製品が有効に
 msgid "Metrics"
 msgstr "指標"
 
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Language"
 msgstr "言語"
@@ -6074,9 +6179,9 @@ msgid "Added coupon codes"
 msgstr "クーポンコードを追加しました"
 
 #: src/lib/components/layout/channel-switcher.tsx
-msgctxt "active language"
-msgid "Active"
-msgstr "アクティブ"
+#~ msgctxt "active language"
+#~ msgid "Active"
+#~ msgstr "アクティブ"
 
 #: src/app/routes/_authenticated/_orders/components/order-tax-summary.tsx
 msgid "Tax base"
@@ -6131,6 +6236,9 @@ msgid "is greater than"
 msgstr "より大きい"
 
 #: src/app/routes/_authenticated/_api-keys/components/api-key-secret-dialog.tsx
+#: src/lib/components/ui/dialog.tsx
+#: src/lib/components/ui/dialog.tsx
+#: src/lib/components/ui/sheet.tsx
 msgid "Close"
 msgstr "閉じる"
 
@@ -6185,6 +6293,10 @@ msgstr "値の更新に失敗しました"
 #: src/app/routes/_authenticated/_api-keys/api-keys_.$id.tsx
 msgid "Failed to create API key"
 msgstr "API Key の作成に失敗しました"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Search (Command K)"
+msgstr ""
 
 #: src/app/routes/_authenticated/_orders/components/payment-details.tsx
 #: src/app/routes/_authenticated/_orders/components/settle-refund-dialog.tsx
