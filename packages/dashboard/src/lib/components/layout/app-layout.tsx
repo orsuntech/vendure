@@ -210,7 +210,7 @@ export function AppLayout() {
                     sidebar={extensionsLoaded ? <AppSidebar /> : undefined}
                     navbar={navbar}
                 >
-                    <div className="orsun-shell__main container mx-auto">
+                    <div className="orsun-shell__main">
                         <CustomProviders location={'layout'}>
                             <Outlet />
                         </CustomProviders>
