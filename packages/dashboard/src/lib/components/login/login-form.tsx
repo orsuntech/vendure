@@ -70,7 +70,8 @@ export function LoginForm({ className, onFormSubmit, isVerifying, loginError, ..
                     <form
                         className="orsun-auth__form"
                         noValidate
-                        onSubmit={form.handleSubmit(data => onFormSubmit?.(data.username, data.password))}
+                        // Phone keyboards add a trailing space after an email suggestion; identifiers never carry one.
+                        onSubmit={form.handleSubmit(data => onFormSubmit?.(data.username.trim(), data.password))}
                     >
                         <Controller
                             control={form.control}
@@ -93,6 +94,8 @@ export function LoginForm({ className, onFormSubmit, isVerifying, loginError, ..
                                         id="field-username"
                                         ref={field.ref}
                                         autoCapitalize="none"
+                                        autoCorrect="off"
+                                        inputMode="email"
                                         spellCheck={false}
                                         className="w-full"
                                     />
@@ -124,6 +127,8 @@ export function LoginForm({ className, onFormSubmit, isVerifying, loginError, ..
                                         <Input
                                             id="field-password"
                                             ref={field.ref}
+                                            autoCapitalize="none"
+                                            autoCorrect="off"
                                             spellCheck={false}
                                             className="w-full"
                                         />
