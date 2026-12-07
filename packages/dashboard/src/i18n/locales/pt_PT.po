@@ -131,6 +131,7 @@ msgid "Global out of stock threshold"
 msgstr "Limite global de esgotado"
 
 #: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
 #: src/lib/components/layout/manage-languages-dialog.tsx
 msgid "Manage Languages"
 msgstr "Gerir idiomas"
@@ -195,9 +196,9 @@ msgid "Conditions"
 msgstr "Condições"
 
 #: src/lib/components/layout/channel-switcher.tsx
-msgctxt "current channel"
-msgid "Current"
-msgstr "Atual"
+#~ msgctxt "current channel"
+#~ msgid "Current"
+#~ msgstr "Atual"
 
 #: src/app/routes/_authenticated/_orders/components/order-detail-shared.tsx
 msgid "No fulfillments"
@@ -318,6 +319,10 @@ msgstr "Tem a certeza de que deseja eliminar esta variante?"
 #~ msgid "All resources are up and running"
 #~ msgstr "Todos os recursos estão operacionais"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Open"
+msgstr ""
+
 #: src/app/routes/_authenticated/_administrators/administrators_.$id.tsx
 msgid "Failed to create administrator"
 msgstr "Falha ao criar administrador"
@@ -410,6 +415,8 @@ msgid "Failed to create channel"
 msgstr "Falha ao criar canal"
 
 #: src/lib/components/layout/dev-mode-indicator.tsx
+#: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Dev Mode"
 msgstr "Modo de programador"
@@ -648,6 +655,10 @@ msgstr "Mover coleções"
 msgid "Roles"
 msgstr "Funções"
 
+#: src/lib/components/login/login-form.tsx
+msgid "Username or email"
+msgstr ""
+
 #: src/lib/components/shared/asset/asset-gallery.tsx
 msgid "Grid view"
 msgstr "Vista em grelha"
@@ -672,6 +683,7 @@ msgstr "Atendimento transitado"
 msgid "Are you sure you want to delete {selectionLength} assets?"
 msgstr "Tem a certeza de que deseja eliminar {selectionLength} recursos?"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/login/login-form.tsx
 msgid "Sign in"
 msgstr "Iniciar sessão"
@@ -859,9 +871,15 @@ msgstr "Encontrado(s) {0} método(s) de envio elegível(eis)"
 msgid "Dimensions"
 msgstr "Dimensoes"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/ui/password-input.tsx
 msgid "Show password"
 msgstr "Mostrar palavra-passe"
+
+#: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Content language"
+msgstr ""
 
 #. placeholder {0}: formatCurrency(refund.totalRefundableAmount, order.currencyCode)
 #: src/app/routes/_authenticated/_orders/components/refund-order-dialog.tsx
@@ -929,6 +947,10 @@ msgstr "Ir para a primeira página"
 #: src/app/routes/_authenticated/_products/products_.$id.tsx
 msgid "Failed to create product"
 msgstr "Falha ao criar produto"
+
+#: src/lib/components/layout/nav-main.tsx
+msgid "Administration"
+msgstr ""
 
 #: src/app/routes/_authenticated/_orders/components/order-detail-shared.tsx
 #: src/app/routes/_authenticated/_orders/orders_.$id_.modify.tsx
@@ -1081,8 +1103,8 @@ msgid "Select what to do with remaining stock"
 msgstr "Selecione o que fazer com o stock restante"
 
 #: src/lib/components/layout/nav-user.tsx
-msgid "Explore Platform & Cloud"
-msgstr "Explorar Plataforma e Cloud"
+#~ msgid "Explore Platform & Cloud"
+#~ msgstr "Explorar Plataforma e Cloud"
 
 #: src/app/routes/_authenticated/_system/job-queue.tsx
 msgid "Every 5 seconds"
@@ -1120,6 +1142,11 @@ msgid "Shipping method is eligible for this order"
 msgstr "Método de envio é elegível para esta encomenda"
 
 #. js-lingui-explicit-id
+#: src/lib/components/layout/nav-main.tsx
+msgid "Administration"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
 msgid "Administrators"
 msgstr "Administradores"
@@ -1127,6 +1154,10 @@ msgstr "Administradores"
 #: src/app/routes/_authenticated/_customers/components/customer-history/customer-history-utils.tsx
 msgid "Removed from group"
 msgstr "Removido do grupo"
+
+#: src/lib/components/layout/nav-user.tsx
+msgid "Account"
+msgstr ""
 
 #: src/lib/components/shared/rich-text-editor/image-dialog.tsx
 msgid "Width"
@@ -1281,6 +1312,10 @@ msgstr "Teste os seus métodos de envio simulando uma nova encomenda."
 msgid "No items selected"
 msgstr "Nenhum item selecionado"
 
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Switch channel (current: {currentCode})"
+msgstr ""
+
 #. placeholder {0}: selected.length
 #: src/lib/components/shared/asset/asset-gallery.tsx
 msgid ", {0} selected"
@@ -1289,6 +1324,10 @@ msgstr ", {0} selecionado(s)"
 #: src/lib/components/shared/country-selector.tsx
 msgid "No countries found"
 msgstr "Nenhum país encontrado"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Toggle sidebar"
+msgstr ""
 
 #: src/app/routes/_authenticated/_products/components/generate-variants-panel.tsx
 msgid "Successfully created variants"
@@ -1373,6 +1412,10 @@ msgstr "Recurso"
 #: src/app/routes/_authenticated/_products/components/shared-option-group-warning.tsx
 msgid "{productCount, plural, one {This option group is used by one other product. Changes will affect it too.} other {This option group is shared across # products. Changes will affect all of them.}}"
 msgstr "{productCount, plural, one {Este grupo de opcoes e utilizado por outro produto. As alteracoes tambem o afetarao.} other {Este grupo de opcoes e partilhado entre # produtos. As alteracoes afetarao todos eles.}}"
+
+#: src/lib/components/login/login-form.tsx
+msgid "Enter your username or email"
+msgstr ""
 
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "My Saved Views"
@@ -1653,6 +1696,10 @@ msgstr "não em"
 msgid "Apply"
 msgstr "Aplicar"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Navigate"
+msgstr ""
+
 #: src/app/routes/_authenticated/_option-groups/option-groups_.$groupId.options_.$id.tsx
 msgid "New product option"
 msgstr "Nova opção de produto"
@@ -1805,6 +1852,7 @@ msgstr "Grupos de clientes"
 #: src/app/routes/_authenticated/_tax-rates/tax-rates.tsx
 #: src/lib/components/data-display/boolean.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Disabled"
 msgstr "Desativado"
 
@@ -1951,6 +1999,7 @@ msgstr "Começa em"
 msgid "Duplicate"
 msgstr "Duplicar"
 
+#: src/lib/components/data-table/data-table-grid.tsx
 #: src/lib/components/data-table/data-table.tsx
 #: src/lib/components/shared/customer-group-selector.tsx
 msgid "No results"
@@ -2013,6 +2062,10 @@ msgstr "Falha ao atribuir grupo de opcoes"
 #: src/app/routes/_authenticated/_assets/assets_.$id.tsx
 msgid "Failed to update asset"
 msgstr "Falha ao atualizar recurso"
+
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Active"
+msgstr ""
 
 #: src/app/routes/_authenticated/_stock-locations/stock-locations_.$id.tsx
 msgid "Successfully updated stock location"
@@ -2086,6 +2139,8 @@ msgid "Successfully updated asset"
 msgstr "Recurso atualizado com sucesso"
 
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Theme"
 msgstr "Tema"
 
@@ -2108,6 +2163,13 @@ msgstr "API Keys"
 msgid "Select a language"
 msgstr "Selecione um idioma"
 
+#. placeholder {0}: user.firstName
+#. placeholder {1}: user.lastName
+#: src/lib/components/layout/nav-user.tsx
+msgid "Account menu for {0} {1}"
+msgstr ""
+
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Log out"
 msgstr "Terminar sessão"
@@ -2865,6 +2927,10 @@ msgstr "Tem a certeza de que deseja eliminar esta vista global? Esta ação não
 msgid "Force remove option group"
 msgstr "Forçar remoção do grupo de opções"
 
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Current"
+msgstr ""
+
 #: src/app/routes/_authenticated/_profile/profile.tsx
 msgid "Added"
 msgstr "Adicionado"
@@ -2881,6 +2947,10 @@ msgstr "Valores de faceta atualizados com sucesso para {entityIdsLength} {entity
 #: src/app/routes/_authenticated/_customers/customers_.$id.tsx
 msgid "Failed to remove customer from group"
 msgstr "Falha ao remover cliente do grupo"
+
+#: src/lib/components/layout/command-palette.tsx
+msgid "Nothing matches."
+msgstr ""
 
 #: src/lib/components/layout/nav-user.tsx
 msgctxt "theme"
@@ -3046,6 +3116,10 @@ msgstr "Nenhuma etiqueta selecionada"
 #: src/lib/components/data-table/data-table-facet-value-faceted-filter.tsx
 msgid "Back"
 msgstr "Voltar"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Search…"
+msgstr ""
 
 #: src/app/routes/_authenticated/_channels/channels_.$id.tsx
 #~ msgid "Select at least one currency"
@@ -3564,6 +3638,7 @@ msgstr "Liquidar pagamento"
 #: src/app/routes/_authenticated/_products/products_.$id.tsx
 #: src/app/routes/_authenticated/_roles/roles_.$id.tsx
 #: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
 msgid "Channels"
 msgstr "Canais"
 
@@ -3621,6 +3696,10 @@ msgstr "Duplicar {0}"
 msgid "Remove from group"
 msgstr "Remover do grupo"
 
+#: src/lib/components/login/login-form.tsx
+msgid "One admin for every OrsunTech store"
+msgstr ""
+
 #: src/app/routes/_authenticated/_orders/components/fulfillment-details.tsx
 #: src/app/routes/_authenticated/_orders/components/fulfillment-details.tsx
 msgid "Failed to update fulfillment state"
@@ -3656,6 +3735,10 @@ msgstr "Título 1"
 #: src/lib/components/layout/manage-languages-dialog.tsx
 msgid "Select Available Languages"
 msgstr "Selecionar idiomas disponíveis"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Open navigation"
+msgstr ""
 
 #. placeholder {0}: addedLines.length
 #: src/app/routes/_authenticated/_orders/components/order-modification-summary.tsx
@@ -3783,6 +3866,10 @@ msgstr "{0, plural, one {Falha ao eliminar {1} localização de stock} other {Fa
 msgid "Facet"
 msgstr "Faceta"
 
+#: src/lib/components/login/login-form.tsx
+msgid "Signing in…"
+msgstr ""
+
 #: src/app/routes/_authenticated/_system/components/cancel-jobs-bulk-action.tsx
 #~ msgid "{rejected, plural, one {{0}} other {{1}}}"
 #~ msgstr ""
@@ -3879,6 +3966,11 @@ msgstr "Falha ao cancelar pagamento"
 msgid "Payment cancelled successfully"
 msgstr "Pagamento cancelado com sucesso"
 
+#. js-lingui-explicit-id
+#: src/lib/components/layout/nav-main.tsx
+msgid "Navigation"
+msgstr ""
+
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "Global view duplicated successfully"
 msgstr "Vista global duplicada com sucesso"
@@ -3900,6 +3992,10 @@ msgstr "Adicionar um preço noutra moeda"
 #: src/app/routes/_authenticated/_profile/profile.tsx
 msgid "Email Address or identifier"
 msgstr "Endereço de e-mail ou identificador"
+
+#: src/lib/components/login/login-form.tsx
+msgid "Enter your password"
+msgstr ""
 
 #. placeholder {0}: entry.data.refundId
 #. placeholder {1}: entry.data.to
@@ -4074,8 +4170,8 @@ msgid "is in"
 msgstr "está em"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Email"
-msgstr "E-mail"
+#~ msgid "Email"
+#~ msgstr "E-mail"
 
 #: src/app/routes/_authenticated/_administrators/administrators_.$id.tsx
 msgid "Failed to update administrator"
@@ -4090,8 +4186,8 @@ msgid "Filter by tags"
 msgstr "Filtrar por etiquetas"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Sign in to access the admin dashboard"
-msgstr "Inicie sessão para aceder ao painel de administração"
+#~ msgid "Sign in to access the admin dashboard"
+#~ msgstr "Inicie sessão para aceder ao painel de administração"
 
 #: src/app/routes/_authenticated/_orders/components/add-manual-payment-dialog.tsx
 #~ msgid "Add payment to order ({0})"
@@ -4441,6 +4537,10 @@ msgstr "É necessário um reembolso de {formattedDiff}. Selecione os valores de 
 msgid "Unit price"
 msgstr "Preço unitário"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Search pages…"
+msgstr ""
+
 #: src/app/routes/_authenticated/_system/scheduled-tasks.tsx
 msgid "Schedule Pattern"
 msgstr "Padrão de agendamento"
@@ -4449,6 +4549,7 @@ msgstr "Padrão de agendamento"
 msgid "Payment failed"
 msgstr "Pagamento falhou"
 
+#: src/lib/components/layout/channel-switcher.tsx
 #: src/lib/components/layout/channel-switcher.tsx
 msgid "Add channel"
 msgstr "Adicionar canal"
@@ -4551,6 +4652,7 @@ msgstr "Rodar Chave"
 #~ msgid "Failed to create product variants"
 #~ msgstr "Falha ao criar variantes do produto"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/ui/password-input.tsx
 msgid "Hide password"
 msgstr "Ocultar palavra-passe"
@@ -4923,6 +5025,7 @@ msgstr "Estado / Província"
 #: src/app/routes/_authenticated/_zones/components/zone-countries-table.tsx
 #: src/lib/components/data-display/boolean.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Enabled"
 msgstr "Ativado"
 
@@ -5020,8 +5123,8 @@ msgid "Heading 3"
 msgstr "Título 3"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Welcome to Vendure"
-msgstr "Bem-vindo ao Vendure"
+#~ msgid "Welcome to Vendure"
+#~ msgstr "Bem-vindo ao Vendure"
 
 #. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
@@ -5540,6 +5643,7 @@ msgstr "Categoria fiscal"
 #: src/app/routes/_authenticated/_profile/profile.tsx
 #: src/app/routes/_authenticated/_profile/profile.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Profile"
 msgstr "Perfil"
 
@@ -5641,6 +5745,7 @@ msgstr "A variante não pôde ser adicionada. Certifique-se de que o produto pri
 msgid "Metrics"
 msgstr "Métricas"
 
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Language"
 msgstr "Idioma"
@@ -6074,9 +6179,9 @@ msgid "Added coupon codes"
 msgstr "Códigos de cupão adicionados"
 
 #: src/lib/components/layout/channel-switcher.tsx
-msgctxt "active language"
-msgid "Active"
-msgstr "Ativo"
+#~ msgctxt "active language"
+#~ msgid "Active"
+#~ msgstr "Ativo"
 
 #: src/app/routes/_authenticated/_orders/components/order-tax-summary.tsx
 msgid "Tax base"
@@ -6131,6 +6236,9 @@ msgid "is greater than"
 msgstr "é maior que"
 
 #: src/app/routes/_authenticated/_api-keys/components/api-key-secret-dialog.tsx
+#: src/lib/components/ui/dialog.tsx
+#: src/lib/components/ui/dialog.tsx
+#: src/lib/components/ui/sheet.tsx
 msgid "Close"
 msgstr "Fechar"
 
@@ -6185,6 +6293,10 @@ msgstr "Falha ao atualizar valor"
 #: src/app/routes/_authenticated/_api-keys/api-keys_.$id.tsx
 msgid "Failed to create API key"
 msgstr "Falha ao criar API Key"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Search (Command K)"
+msgstr ""
 
 #: src/app/routes/_authenticated/_orders/components/payment-details.tsx
 #: src/app/routes/_authenticated/_orders/components/settle-refund-dialog.tsx

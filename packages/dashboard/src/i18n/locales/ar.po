@@ -131,6 +131,7 @@ msgid "Global out of stock threshold"
 msgstr "حد نفاد المخزون العام"
 
 #: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
 #: src/lib/components/layout/manage-languages-dialog.tsx
 msgid "Manage Languages"
 msgstr "إدارة اللغات"
@@ -195,9 +196,9 @@ msgid "Conditions"
 msgstr "الشروط"
 
 #: src/lib/components/layout/channel-switcher.tsx
-msgctxt "current channel"
-msgid "Current"
-msgstr "الحالي"
+#~ msgctxt "current channel"
+#~ msgid "Current"
+#~ msgstr "الحالي"
 
 #: src/app/routes/_authenticated/_orders/components/order-detail-shared.tsx
 msgid "No fulfillments"
@@ -318,6 +319,10 @@ msgstr "هل أنت متأكد من حذف هذا الشكل؟"
 #~ msgid "All resources are up and running"
 #~ msgstr "جميع الموارد تعمل بشكل جيد"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Open"
+msgstr ""
+
 #: src/app/routes/_authenticated/_administrators/administrators_.$id.tsx
 msgid "Failed to create administrator"
 msgstr "فشل في إنشاء المسؤول"
@@ -410,6 +415,8 @@ msgid "Failed to create channel"
 msgstr "فشل إنشاء القناة"
 
 #: src/lib/components/layout/dev-mode-indicator.tsx
+#: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Dev Mode"
 msgstr "وضع التطوير"
@@ -648,6 +655,10 @@ msgstr "نقل المجموعات"
 msgid "Roles"
 msgstr "الأدوار"
 
+#: src/lib/components/login/login-form.tsx
+msgid "Username or email"
+msgstr ""
+
 #: src/lib/components/shared/asset/asset-gallery.tsx
 msgid "Grid view"
 msgstr "عرض شبكي"
@@ -672,6 +683,7 @@ msgstr "تم نقل التنفيذ"
 msgid "Are you sure you want to delete {selectionLength} assets?"
 msgstr "هل أنت متأكد من حذف {selectionLength} ملف؟"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/login/login-form.tsx
 msgid "Sign in"
 msgstr "تسجيل الدخول"
@@ -859,9 +871,15 @@ msgstr "تم العثور على {0} طريقة شحن مؤهلة"
 msgid "Dimensions"
 msgstr "الأبعاد"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/ui/password-input.tsx
 msgid "Show password"
 msgstr "إظهار كلمة المرور"
+
+#: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Content language"
+msgstr ""
 
 #. placeholder {0}: formatCurrency(refund.totalRefundableAmount, order.currencyCode)
 #: src/app/routes/_authenticated/_orders/components/refund-order-dialog.tsx
@@ -929,6 +947,10 @@ msgstr "الانتقال إلى الصفحة الأولى"
 #: src/app/routes/_authenticated/_products/products_.$id.tsx
 msgid "Failed to create product"
 msgstr "فشل إنشاء المنتج"
+
+#: src/lib/components/layout/nav-main.tsx
+msgid "Administration"
+msgstr ""
 
 #: src/app/routes/_authenticated/_orders/components/order-detail-shared.tsx
 #: src/app/routes/_authenticated/_orders/orders_.$id_.modify.tsx
@@ -1081,8 +1103,8 @@ msgid "Select what to do with remaining stock"
 msgstr "اختر ما يجب فعله بالمخزون المتبقي"
 
 #: src/lib/components/layout/nav-user.tsx
-msgid "Explore Platform & Cloud"
-msgstr "استكشاف المنصة والسحابة"
+#~ msgid "Explore Platform & Cloud"
+#~ msgstr "استكشاف المنصة والسحابة"
 
 #: src/app/routes/_authenticated/_system/job-queue.tsx
 msgid "Every 5 seconds"
@@ -1120,6 +1142,11 @@ msgid "Shipping method is eligible for this order"
 msgstr "طريقة الشحن مؤهلة لهذا الطلب"
 
 #. js-lingui-explicit-id
+#: src/lib/components/layout/nav-main.tsx
+msgid "Administration"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
 msgid "Administrators"
 msgstr "المسؤولون"
@@ -1127,6 +1154,10 @@ msgstr "المسؤولون"
 #: src/app/routes/_authenticated/_customers/components/customer-history/customer-history-utils.tsx
 msgid "Removed from group"
 msgstr "تمت الإزالة من المجموعة"
+
+#: src/lib/components/layout/nav-user.tsx
+msgid "Account"
+msgstr ""
 
 #: src/lib/components/shared/rich-text-editor/image-dialog.tsx
 msgid "Width"
@@ -1281,6 +1312,10 @@ msgstr "اختبر طرق الشحن الخاصة بك بمحاكاة طلب ج�
 msgid "No items selected"
 msgstr "لم يتم تحديد عناصر"
 
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Switch channel (current: {currentCode})"
+msgstr ""
+
 #. placeholder {0}: selected.length
 #: src/lib/components/shared/asset/asset-gallery.tsx
 msgid ", {0} selected"
@@ -1289,6 +1324,10 @@ msgstr "، {0} محدد"
 #: src/lib/components/shared/country-selector.tsx
 msgid "No countries found"
 msgstr "لم يتم العثور على بلدان"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Toggle sidebar"
+msgstr ""
 
 #: src/app/routes/_authenticated/_products/components/generate-variants-panel.tsx
 msgid "Successfully created variants"
@@ -1373,6 +1412,10 @@ msgstr "ملف"
 #: src/app/routes/_authenticated/_products/components/shared-option-group-warning.tsx
 msgid "{productCount, plural, one {This option group is used by one other product. Changes will affect it too.} other {This option group is shared across # products. Changes will affect all of them.}}"
 msgstr "{productCount, plural, one {تُستخدم مجموعة الخيارات هذه بواسطة منتج آخر واحد. ستؤثر التغييرات عليه أيضًا.} other {تتم مشاركة مجموعة الخيارات هذه عبر # منتجات. ستؤثر التغييرات على جميعها.}}"
+
+#: src/lib/components/login/login-form.tsx
+msgid "Enter your username or email"
+msgstr ""
 
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "My Saved Views"
@@ -1653,6 +1696,10 @@ msgstr "ليس في"
 msgid "Apply"
 msgstr "تطبيق"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Navigate"
+msgstr ""
+
 #: src/app/routes/_authenticated/_option-groups/option-groups_.$groupId.options_.$id.tsx
 msgid "New product option"
 msgstr "خيار منتج جديد"
@@ -1805,6 +1852,7 @@ msgstr "مجموعات العملاء"
 #: src/app/routes/_authenticated/_tax-rates/tax-rates.tsx
 #: src/lib/components/data-display/boolean.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Disabled"
 msgstr "معطل"
 
@@ -1951,6 +1999,7 @@ msgstr "يبدأ في"
 msgid "Duplicate"
 msgstr "نسخ"
 
+#: src/lib/components/data-table/data-table-grid.tsx
 #: src/lib/components/data-table/data-table.tsx
 #: src/lib/components/shared/customer-group-selector.tsx
 msgid "No results"
@@ -2013,6 +2062,10 @@ msgstr "فشل في تعيين مجموعة الخيارات"
 #: src/app/routes/_authenticated/_assets/assets_.$id.tsx
 msgid "Failed to update asset"
 msgstr "فشل تحديث الملف"
+
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Active"
+msgstr ""
 
 #: src/app/routes/_authenticated/_stock-locations/stock-locations_.$id.tsx
 msgid "Successfully updated stock location"
@@ -2086,6 +2139,8 @@ msgid "Successfully updated asset"
 msgstr "تم تحديث الملف بنجاح"
 
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Theme"
 msgstr "السمة"
 
@@ -2108,6 +2163,13 @@ msgstr "مفاتيح API"
 msgid "Select a language"
 msgstr "حدد لغة"
 
+#. placeholder {0}: user.firstName
+#. placeholder {1}: user.lastName
+#: src/lib/components/layout/nav-user.tsx
+msgid "Account menu for {0} {1}"
+msgstr ""
+
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Log out"
 msgstr "تسجيل الخروج"
@@ -2865,6 +2927,10 @@ msgstr "هل أنت متأكد من حذف هذا العرض العام؟ لا �
 msgid "Force remove option group"
 msgstr "إزالة مجموعة الخيارات إجبارياً"
 
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Current"
+msgstr ""
+
 #: src/app/routes/_authenticated/_profile/profile.tsx
 msgid "Added"
 msgstr "تمت الإضافة"
@@ -2881,6 +2947,10 @@ msgstr "تم تحديث قيم الخصائص لـ {entityIdsLength} {entityType
 #: src/app/routes/_authenticated/_customers/customers_.$id.tsx
 msgid "Failed to remove customer from group"
 msgstr "فشل إزالة العميل من المجموعة"
+
+#: src/lib/components/layout/command-palette.tsx
+msgid "Nothing matches."
+msgstr ""
 
 #: src/lib/components/layout/nav-user.tsx
 msgctxt "theme"
@@ -3046,6 +3116,10 @@ msgstr "لم يتم تحديد علامات"
 #: src/lib/components/data-table/data-table-facet-value-faceted-filter.tsx
 msgid "Back"
 msgstr "رجوع"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Search…"
+msgstr ""
 
 #: src/app/routes/_authenticated/_channels/channels_.$id.tsx
 #~ msgid "Select at least one currency"
@@ -3564,6 +3638,7 @@ msgstr "تسوية الدفع"
 #: src/app/routes/_authenticated/_products/products_.$id.tsx
 #: src/app/routes/_authenticated/_roles/roles_.$id.tsx
 #: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
 msgid "Channels"
 msgstr "القنوات"
 
@@ -3621,6 +3696,10 @@ msgstr "نسخ {0}"
 msgid "Remove from group"
 msgstr "إزالة من المجموعة"
 
+#: src/lib/components/login/login-form.tsx
+msgid "One admin for every OrsunTech store"
+msgstr ""
+
 #: src/app/routes/_authenticated/_orders/components/fulfillment-details.tsx
 #: src/app/routes/_authenticated/_orders/components/fulfillment-details.tsx
 msgid "Failed to update fulfillment state"
@@ -3656,6 +3735,10 @@ msgstr "عنوان 1"
 #: src/lib/components/layout/manage-languages-dialog.tsx
 msgid "Select Available Languages"
 msgstr "تحديد اللغات المتاحة"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Open navigation"
+msgstr ""
 
 #. placeholder {0}: addedLines.length
 #: src/app/routes/_authenticated/_orders/components/order-modification-summary.tsx
@@ -3783,6 +3866,10 @@ msgstr "{0, plural, zero {تعذر حذف {2} موقع مخزون} one {تعذر
 msgid "Facet"
 msgstr "الخاصية"
 
+#: src/lib/components/login/login-form.tsx
+msgid "Signing in…"
+msgstr ""
+
 #: src/app/routes/_authenticated/_system/components/cancel-jobs-bulk-action.tsx
 #~ msgid "{rejected, plural, one {{0}} other {{1}}}"
 #~ msgstr ""
@@ -3879,6 +3966,11 @@ msgstr "فشل إلغاء الدفع"
 msgid "Payment cancelled successfully"
 msgstr "تم إلغاء الدفع بنجاح"
 
+#. js-lingui-explicit-id
+#: src/lib/components/layout/nav-main.tsx
+msgid "Navigation"
+msgstr ""
+
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "Global view duplicated successfully"
 msgstr "تم نسخ العرض العام بنجاح"
@@ -3900,6 +3992,10 @@ msgstr "إضافة سعر بعملة أخرى"
 #: src/app/routes/_authenticated/_profile/profile.tsx
 msgid "Email Address or identifier"
 msgstr "عنوان البريد الإلكتروني أو المعرف"
+
+#: src/lib/components/login/login-form.tsx
+msgid "Enter your password"
+msgstr ""
 
 #. placeholder {0}: entry.data.refundId
 #. placeholder {1}: entry.data.to
@@ -4074,8 +4170,8 @@ msgid "is in"
 msgstr "في"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Email"
-msgstr "البريد الإلكتروني"
+#~ msgid "Email"
+#~ msgstr "البريد الإلكتروني"
 
 #: src/app/routes/_authenticated/_administrators/administrators_.$id.tsx
 msgid "Failed to update administrator"
@@ -4090,8 +4186,8 @@ msgid "Filter by tags"
 msgstr "تصفية حسب العلامات"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Sign in to access the admin dashboard"
-msgstr "سجل الدخول للوصول إلى لوحة تحكم المسؤول"
+#~ msgid "Sign in to access the admin dashboard"
+#~ msgstr "سجل الدخول للوصول إلى لوحة تحكم المسؤول"
 
 #: src/app/routes/_authenticated/_orders/components/add-manual-payment-dialog.tsx
 #~ msgid "Add payment to order ({0})"
@@ -4441,6 +4537,10 @@ msgstr "مطلوب استرداد بقيمة {formattedDiff}. حدد مبالغ 
 msgid "Unit price"
 msgstr "سعر الوحدة"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Search pages…"
+msgstr ""
+
 #: src/app/routes/_authenticated/_system/scheduled-tasks.tsx
 msgid "Schedule Pattern"
 msgstr "نمط الجدول"
@@ -4449,6 +4549,7 @@ msgstr "نمط الجدول"
 msgid "Payment failed"
 msgstr "فشل الدفع"
 
+#: src/lib/components/layout/channel-switcher.tsx
 #: src/lib/components/layout/channel-switcher.tsx
 msgid "Add channel"
 msgstr "إضافة قناة"
@@ -4551,6 +4652,7 @@ msgstr "تدوير المفتاح"
 #~ msgid "Failed to create product variants"
 #~ msgstr "فشل إنشاء متغيرات المنتج"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/ui/password-input.tsx
 msgid "Hide password"
 msgstr "إخفاء كلمة المرور"
@@ -4923,6 +5025,7 @@ msgstr "الولاية / المحافظة"
 #: src/app/routes/_authenticated/_zones/components/zone-countries-table.tsx
 #: src/lib/components/data-display/boolean.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Enabled"
 msgstr "ممكّن"
 
@@ -5020,8 +5123,8 @@ msgid "Heading 3"
 msgstr "عنوان 3"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Welcome to Vendure"
-msgstr "مرحباً بك في Vendure"
+#~ msgid "Welcome to Vendure"
+#~ msgstr "مرحباً بك في Vendure"
 
 #. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
@@ -5540,6 +5643,7 @@ msgstr "الفئة الضريبية"
 #: src/app/routes/_authenticated/_profile/profile.tsx
 #: src/app/routes/_authenticated/_profile/profile.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Profile"
 msgstr "الملف الشخصي"
 
@@ -5641,6 +5745,7 @@ msgstr "تعذرت إضافة المتغير. تأكد من تفعيل المن�
 msgid "Metrics"
 msgstr "المقاييس"
 
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Language"
 msgstr "اللغة"
@@ -6074,9 +6179,9 @@ msgid "Added coupon codes"
 msgstr "رموز قسائم مضافة"
 
 #: src/lib/components/layout/channel-switcher.tsx
-msgctxt "active language"
-msgid "Active"
-msgstr "نشط"
+#~ msgctxt "active language"
+#~ msgid "Active"
+#~ msgstr "نشط"
 
 #: src/app/routes/_authenticated/_orders/components/order-tax-summary.tsx
 msgid "Tax base"
@@ -6131,6 +6236,9 @@ msgid "is greater than"
 msgstr "أكبر من"
 
 #: src/app/routes/_authenticated/_api-keys/components/api-key-secret-dialog.tsx
+#: src/lib/components/ui/dialog.tsx
+#: src/lib/components/ui/dialog.tsx
+#: src/lib/components/ui/sheet.tsx
 msgid "Close"
 msgstr "إغلاق"
 
@@ -6185,6 +6293,10 @@ msgstr "فشل في تحديث القيمة"
 #: src/app/routes/_authenticated/_api-keys/api-keys_.$id.tsx
 msgid "Failed to create API key"
 msgstr "فشل في إنشاء مفتاح API"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Search (Command K)"
+msgstr ""
 
 #: src/app/routes/_authenticated/_orders/components/payment-details.tsx
 #: src/app/routes/_authenticated/_orders/components/settle-refund-dialog.tsx

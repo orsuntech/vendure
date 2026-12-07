@@ -131,6 +131,7 @@ msgid "Global out of stock threshold"
 msgstr "Глобальный порог отсутствия на складе"
 
 #: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
 #: src/lib/components/layout/manage-languages-dialog.tsx
 msgid "Manage Languages"
 msgstr "Управление языками"
@@ -195,9 +196,9 @@ msgid "Conditions"
 msgstr "Условия"
 
 #: src/lib/components/layout/channel-switcher.tsx
-msgctxt "current channel"
-msgid "Current"
-msgstr "Текущий"
+#~ msgctxt "current channel"
+#~ msgid "Current"
+#~ msgstr "Текущий"
 
 #: src/app/routes/_authenticated/_orders/components/order-detail-shared.tsx
 msgid "No fulfillments"
@@ -318,6 +319,10 @@ msgstr "Вы уверены, что хотите удалить этот вар�
 #~ msgid "All resources are up and running"
 #~ msgstr "Все ресурсы работают"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Open"
+msgstr "Открыть"
+
 #: src/app/routes/_authenticated/_administrators/administrators_.$id.tsx
 msgid "Failed to create administrator"
 msgstr "Не удалось создать администратора"
@@ -410,6 +415,8 @@ msgid "Failed to create channel"
 msgstr "Не удалось создать канал"
 
 #: src/lib/components/layout/dev-mode-indicator.tsx
+#: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Dev Mode"
 msgstr "Режим разработчика"
@@ -648,6 +655,10 @@ msgstr "Переместить коллекции"
 msgid "Roles"
 msgstr "Роли"
 
+#: src/lib/components/login/login-form.tsx
+msgid "Username or email"
+msgstr "Логин или email"
+
 #: src/lib/components/shared/asset/asset-gallery.tsx
 msgid "Grid view"
 msgstr "Вид сеткой"
@@ -672,6 +683,7 @@ msgstr "Выполнение переведено"
 msgid "Are you sure you want to delete {selectionLength} assets?"
 msgstr "Вы уверены, что хотите удалить {selectionLength} ресурсов?"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/login/login-form.tsx
 msgid "Sign in"
 msgstr "Войти"
@@ -859,9 +871,15 @@ msgstr "Найдено {0} подходящих способ(ов) достав�
 msgid "Dimensions"
 msgstr "Размеры"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/ui/password-input.tsx
 msgid "Show password"
 msgstr "Показать пароль"
+
+#: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Content language"
+msgstr "Язык контента"
 
 #. placeholder {0}: formatCurrency(refund.totalRefundableAmount, order.currencyCode)
 #: src/app/routes/_authenticated/_orders/components/refund-order-dialog.tsx
@@ -929,6 +947,10 @@ msgstr "Перейти на первую страницу"
 #: src/app/routes/_authenticated/_products/products_.$id.tsx
 msgid "Failed to create product"
 msgstr "Не удалось создать товар"
+
+#: src/lib/components/layout/nav-main.tsx
+msgid "Administration"
+msgstr "Администрирование"
 
 #: src/app/routes/_authenticated/_orders/components/order-detail-shared.tsx
 #: src/app/routes/_authenticated/_orders/orders_.$id_.modify.tsx
@@ -1081,8 +1103,8 @@ msgid "Select what to do with remaining stock"
 msgstr "Выберите, что сделать с остатками товара"
 
 #: src/lib/components/layout/nav-user.tsx
-msgid "Explore Platform & Cloud"
-msgstr "Обзор Platform & Cloud"
+#~ msgid "Explore Platform & Cloud"
+#~ msgstr "Обзор Platform & Cloud"
 
 #: src/app/routes/_authenticated/_system/job-queue.tsx
 msgid "Every 5 seconds"
@@ -1120,6 +1142,11 @@ msgid "Shipping method is eligible for this order"
 msgstr "Способ доставки подходит для этого заказа"
 
 #. js-lingui-explicit-id
+#: src/lib/components/layout/nav-main.tsx
+msgid "Administration"
+msgstr "Администрирование"
+
+#. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
 msgid "Administrators"
 msgstr "Администраторы"
@@ -1127,6 +1154,10 @@ msgstr "Администраторы"
 #: src/app/routes/_authenticated/_customers/components/customer-history/customer-history-utils.tsx
 msgid "Removed from group"
 msgstr "Удалено из группы"
+
+#: src/lib/components/layout/nav-user.tsx
+msgid "Account"
+msgstr "Учётная запись"
 
 #: src/lib/components/shared/rich-text-editor/image-dialog.tsx
 msgid "Width"
@@ -1281,6 +1312,10 @@ msgstr "Проверьте свои способы доставки, симул�
 msgid "No items selected"
 msgstr "Элементы не выбраны"
 
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Switch channel (current: {currentCode})"
+msgstr "Сменить канал (текущий: {currentCode})"
+
 #. placeholder {0}: selected.length
 #: src/lib/components/shared/asset/asset-gallery.tsx
 msgid ", {0} selected"
@@ -1289,6 +1324,10 @@ msgstr ", {0} выбрано"
 #: src/lib/components/shared/country-selector.tsx
 msgid "No countries found"
 msgstr "Страны не найдены"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Toggle sidebar"
+msgstr "Свернуть боковую панель"
 
 #: src/app/routes/_authenticated/_products/components/generate-variants-panel.tsx
 msgid "Successfully created variants"
@@ -1373,6 +1412,10 @@ msgstr "Ресурс"
 #: src/app/routes/_authenticated/_products/components/shared-option-group-warning.tsx
 msgid "{productCount, plural, one {This option group is used by one other product. Changes will affect it too.} other {This option group is shared across # products. Changes will affect all of them.}}"
 msgstr "{productCount, plural, one {Эта группа опций используется ещё одним товаром. Изменения затронут и его.} other {Эта группа опций используется в # товарах. Изменения затронут их все.}}"
+
+#: src/lib/components/login/login-form.tsx
+msgid "Enter your username or email"
+msgstr "Введите логин или email"
 
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "My Saved Views"
@@ -1653,6 +1696,10 @@ msgstr "не в"
 msgid "Apply"
 msgstr "Применить"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Navigate"
+msgstr "Перейти"
+
 #: src/app/routes/_authenticated/_option-groups/option-groups_.$groupId.options_.$id.tsx
 msgid "New product option"
 msgstr "Новая опция товара"
@@ -1805,6 +1852,7 @@ msgstr "Группы клиентов"
 #: src/app/routes/_authenticated/_tax-rates/tax-rates.tsx
 #: src/lib/components/data-display/boolean.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Disabled"
 msgstr "Отключено"
 
@@ -1951,6 +1999,7 @@ msgstr "Начинается"
 msgid "Duplicate"
 msgstr "Дублировать"
 
+#: src/lib/components/data-table/data-table-grid.tsx
 #: src/lib/components/data-table/data-table.tsx
 #: src/lib/components/shared/customer-group-selector.tsx
 msgid "No results"
@@ -2013,6 +2062,10 @@ msgstr "Не удалось назначить группу опций"
 #: src/app/routes/_authenticated/_assets/assets_.$id.tsx
 msgid "Failed to update asset"
 msgstr "Не удалось обновить ресурс"
+
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Active"
+msgstr "Активный"
 
 #: src/app/routes/_authenticated/_stock-locations/stock-locations_.$id.tsx
 msgid "Successfully updated stock location"
@@ -2086,6 +2139,8 @@ msgid "Successfully updated asset"
 msgstr "Ресурс успешно обновлён"
 
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Theme"
 msgstr "Тема"
 
@@ -2108,6 +2163,13 @@ msgstr "API Keys"
 msgid "Select a language"
 msgstr "Выберите язык"
 
+#. placeholder {0}: user.firstName
+#. placeholder {1}: user.lastName
+#: src/lib/components/layout/nav-user.tsx
+msgid "Account menu for {0} {1}"
+msgstr "Меню учётной записи {0} {1}"
+
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Log out"
 msgstr "Выйти"
@@ -2865,6 +2927,10 @@ msgstr "Вы уверены, что хотите удалить это глоб�
 msgid "Force remove option group"
 msgstr "Принудительно удалить группу опций"
 
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Current"
+msgstr "Текущий"
+
 #: src/app/routes/_authenticated/_profile/profile.tsx
 msgid "Added"
 msgstr "Добавлено"
@@ -2881,6 +2947,10 @@ msgstr "Значения фасета успешно обновлены для {
 #: src/app/routes/_authenticated/_customers/customers_.$id.tsx
 msgid "Failed to remove customer from group"
 msgstr "Не удалось удалить клиента из группы"
+
+#: src/lib/components/layout/command-palette.tsx
+msgid "Nothing matches."
+msgstr "Ничего не найдено."
 
 #: src/lib/components/layout/nav-user.tsx
 msgctxt "theme"
@@ -3047,6 +3117,10 @@ msgstr "Теги не выбраны"
 msgid "Back"
 msgstr "Назад"
 
+#: src/lib/components/layout/app-layout.tsx
+msgid "Search…"
+msgstr "Поиск…"
+
 #: src/app/routes/_authenticated/_channels/channels_.$id.tsx
 #~ msgid "Select at least one currency"
 #~ msgstr ""
@@ -3114,7 +3188,7 @@ msgstr "Возврат успешно обработан"
 
 #: src/lib/components/data-table/filters/data-table-enum-filter.tsx
 msgid "Select value"
-msgstr ""
+msgstr "Выберите значение"
 
 #. placeholder {0}: action.label
 #. placeholder {0}: entityType === 'products' ? 'Product' : 'Variant'
@@ -3564,6 +3638,7 @@ msgstr "Провести платёж"
 #: src/app/routes/_authenticated/_products/products_.$id.tsx
 #: src/app/routes/_authenticated/_roles/roles_.$id.tsx
 #: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
 msgid "Channels"
 msgstr "Каналы"
 
@@ -3621,6 +3696,10 @@ msgstr "Дублировать {0}"
 msgid "Remove from group"
 msgstr "Удалить из группы"
 
+#: src/lib/components/login/login-form.tsx
+msgid "One admin for every OrsunTech store"
+msgstr "Одна админка для всех магазинов OrsunTech"
+
 #: src/app/routes/_authenticated/_orders/components/fulfillment-details.tsx
 #: src/app/routes/_authenticated/_orders/components/fulfillment-details.tsx
 msgid "Failed to update fulfillment state"
@@ -3656,6 +3735,10 @@ msgstr "Заголовок 1"
 #: src/lib/components/layout/manage-languages-dialog.tsx
 msgid "Select Available Languages"
 msgstr "Выбрать доступные языки"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Open navigation"
+msgstr "Открыть навигацию"
 
 #. placeholder {0}: addedLines.length
 #: src/app/routes/_authenticated/_orders/components/order-modification-summary.tsx
@@ -3783,6 +3866,10 @@ msgstr "{0, plural, one {Не удалось удалить {1} складску
 msgid "Facet"
 msgstr "Фасет"
 
+#: src/lib/components/login/login-form.tsx
+msgid "Signing in…"
+msgstr "Вход…"
+
 #: src/app/routes/_authenticated/_system/components/cancel-jobs-bulk-action.tsx
 #~ msgid "{rejected, plural, one {{0}} other {{1}}}"
 #~ msgstr ""
@@ -3879,6 +3966,11 @@ msgstr "Не удалось отменить платёж"
 msgid "Payment cancelled successfully"
 msgstr "Платёж успешно отменён"
 
+#. js-lingui-explicit-id
+#: src/lib/components/layout/nav-main.tsx
+msgid "Navigation"
+msgstr "Навигация"
+
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "Global view duplicated successfully"
 msgstr "Глобальное представление успешно дублировано"
@@ -3900,6 +3992,10 @@ msgstr "Добавить цену в другой валюте"
 #: src/app/routes/_authenticated/_profile/profile.tsx
 msgid "Email Address or identifier"
 msgstr "Адрес электронной почты или идентификатор"
+
+#: src/lib/components/login/login-form.tsx
+msgid "Enter your password"
+msgstr "Введите пароль"
 
 #. placeholder {0}: entry.data.refundId
 #. placeholder {1}: entry.data.to
@@ -4074,8 +4170,8 @@ msgid "is in"
 msgstr "в"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Email"
-msgstr "Эл. почта"
+#~ msgid "Email"
+#~ msgstr "Эл. почта"
 
 #: src/app/routes/_authenticated/_administrators/administrators_.$id.tsx
 msgid "Failed to update administrator"
@@ -4090,8 +4186,8 @@ msgid "Filter by tags"
 msgstr "Фильтровать по тегам"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Sign in to access the admin dashboard"
-msgstr "Войдите для доступа к панели администратора"
+#~ msgid "Sign in to access the admin dashboard"
+#~ msgstr "Войдите для доступа к панели администратора"
 
 #: src/app/routes/_authenticated/_orders/components/add-manual-payment-dialog.tsx
 #~ msgid "Add payment to order ({0})"
@@ -4441,6 +4537,10 @@ msgstr "Требуется возврат в размере {formattedDiff}. В�
 msgid "Unit price"
 msgstr "Цена за единицу"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Search pages…"
+msgstr "Поиск страниц…"
+
 #: src/app/routes/_authenticated/_system/scheduled-tasks.tsx
 msgid "Schedule Pattern"
 msgstr "Шаблон расписания"
@@ -4449,6 +4549,7 @@ msgstr "Шаблон расписания"
 msgid "Payment failed"
 msgstr "Платёж не прошёл"
 
+#: src/lib/components/layout/channel-switcher.tsx
 #: src/lib/components/layout/channel-switcher.tsx
 msgid "Add channel"
 msgstr "Добавить канал"
@@ -4505,7 +4606,7 @@ msgstr ""
 
 #: src/lib/components/data-table/filters/data-table-enum-filter.tsx
 msgid "Select operator"
-msgstr ""
+msgstr "Выберите оператор"
 
 #. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
@@ -4551,6 +4652,7 @@ msgstr "Ротация ключа"
 #~ msgid "Failed to create product variants"
 #~ msgstr "Не удалось создать варианты товара"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/ui/password-input.tsx
 msgid "Hide password"
 msgstr "Скрыть пароль"
@@ -4923,6 +5025,7 @@ msgstr "Регион / Область"
 #: src/app/routes/_authenticated/_zones/components/zone-countries-table.tsx
 #: src/lib/components/data-display/boolean.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Enabled"
 msgstr "Включено"
 
@@ -5020,8 +5123,8 @@ msgid "Heading 3"
 msgstr "Заголовок 3"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Welcome to Vendure"
-msgstr "Добро пожаловать в Vendure"
+#~ msgid "Welcome to Vendure"
+#~ msgstr "Добро пожаловать в Vendure"
 
 #. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
@@ -5540,6 +5643,7 @@ msgstr "Налоговая категория"
 #: src/app/routes/_authenticated/_profile/profile.tsx
 #: src/app/routes/_authenticated/_profile/profile.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Profile"
 msgstr "Профиль"
 
@@ -5641,6 +5745,7 @@ msgstr "Не удалось добавить вариант. Убедитесь,
 msgid "Metrics"
 msgstr "Метрики"
 
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Language"
 msgstr "Язык"
@@ -6074,9 +6179,9 @@ msgid "Added coupon codes"
 msgstr "Коды купонов добавлены"
 
 #: src/lib/components/layout/channel-switcher.tsx
-msgctxt "active language"
-msgid "Active"
-msgstr "Активный"
+#~ msgctxt "active language"
+#~ msgid "Active"
+#~ msgstr "Активный"
 
 #: src/app/routes/_authenticated/_orders/components/order-tax-summary.tsx
 msgid "Tax base"
@@ -6131,6 +6236,9 @@ msgid "is greater than"
 msgstr "больше чем"
 
 #: src/app/routes/_authenticated/_api-keys/components/api-key-secret-dialog.tsx
+#: src/lib/components/ui/dialog.tsx
+#: src/lib/components/ui/dialog.tsx
+#: src/lib/components/ui/sheet.tsx
 msgid "Close"
 msgstr "Закрыть"
 
@@ -6185,6 +6293,10 @@ msgstr "Не удалось обновить значение"
 #: src/app/routes/_authenticated/_api-keys/api-keys_.$id.tsx
 msgid "Failed to create API key"
 msgstr "Не удалось создать API key"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Search (Command K)"
+msgstr "Поиск (Command K)"
 
 #: src/app/routes/_authenticated/_orders/components/payment-details.tsx
 #: src/app/routes/_authenticated/_orders/components/settle-refund-dialog.tsx

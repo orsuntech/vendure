@@ -72,10 +72,12 @@
         --border: #2d2d2a;
         --separator: #2d2d2a;
         --link: #f7f7f6;
-        --field-background: #20211f;
+        /* HeroUI's dark theme drops the field border to 0 and the field matches the card: keep both visible. */
+        --field-background: #141412;
         --field-foreground: #f7f7f6;
         --field-placeholder: #7a7a75;
         --field-border: #44443f;
+        --field-border-width: 1px;
         --accent: #ffcc00;
         --accent-foreground: #20211f;
         --accent-soft: color-mix(in oklab, #ffcc00 18%, transparent);

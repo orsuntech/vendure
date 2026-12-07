@@ -131,6 +131,7 @@ msgid "Global out of stock threshold"
 msgstr "Globális készlethiány küszöbérték"
 
 #: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
 #: src/lib/components/layout/manage-languages-dialog.tsx
 msgid "Manage Languages"
 msgstr "Nyelvek kezelése"
@@ -195,9 +196,9 @@ msgid "Conditions"
 msgstr "Feltételek"
 
 #: src/lib/components/layout/channel-switcher.tsx
-msgctxt "current channel"
-msgid "Current"
-msgstr "Jelenlegi"
+#~ msgctxt "current channel"
+#~ msgid "Current"
+#~ msgstr "Jelenlegi"
 
 #: src/app/routes/_authenticated/_orders/components/order-detail-shared.tsx
 msgid "No fulfillments"
@@ -318,6 +319,10 @@ msgstr "Biztosan törli ezt a termékváltozatot?"
 #~ msgid "All resources are up and running"
 #~ msgstr "Minden erőforrás működik"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Open"
+msgstr ""
+
 #: src/app/routes/_authenticated/_administrators/administrators_.$id.tsx
 msgid "Failed to create administrator"
 msgstr "Rendszergazda létrehozása sikertelen"
@@ -410,6 +415,8 @@ msgid "Failed to create channel"
 msgstr "Csatorna létrehozása sikertelen"
 
 #: src/lib/components/layout/dev-mode-indicator.tsx
+#: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Dev Mode"
 msgstr "Fejlesztői mód"
@@ -648,6 +655,10 @@ msgstr "Gyűjtemények áthelyezése"
 msgid "Roles"
 msgstr "Szerepkörök"
 
+#: src/lib/components/login/login-form.tsx
+msgid "Username or email"
+msgstr ""
+
 #: src/lib/components/shared/asset/asset-gallery.tsx
 msgid "Grid view"
 msgstr "Rácsnézet"
@@ -672,6 +683,7 @@ msgstr "Teljesítési állapot megváltozott"
 msgid "Are you sure you want to delete {selectionLength} assets?"
 msgstr "Biztosan törli a kiválasztott {selectionLength} médiafájlt?"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/login/login-form.tsx
 msgid "Sign in"
 msgstr "Bejelentkezés"
@@ -859,9 +871,15 @@ msgstr "{0} alkalmas szállítási mód{1} található"
 msgid "Dimensions"
 msgstr "Méretek"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/ui/password-input.tsx
 msgid "Show password"
 msgstr "Jelszó megjelenítése"
+
+#: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Content language"
+msgstr ""
 
 #. placeholder {0}: formatCurrency(refund.totalRefundableAmount, order.currencyCode)
 #: src/app/routes/_authenticated/_orders/components/refund-order-dialog.tsx
@@ -929,6 +947,10 @@ msgstr "Ugrás az első oldalra"
 #: src/app/routes/_authenticated/_products/products_.$id.tsx
 msgid "Failed to create product"
 msgstr "Termék létrehozása sikertelen"
+
+#: src/lib/components/layout/nav-main.tsx
+msgid "Administration"
+msgstr ""
 
 #: src/app/routes/_authenticated/_orders/components/order-detail-shared.tsx
 #: src/app/routes/_authenticated/_orders/orders_.$id_.modify.tsx
@@ -1081,8 +1103,8 @@ msgid "Select what to do with remaining stock"
 msgstr "Válassza ki, mi történjen a megmaradt készlettel"
 
 #: src/lib/components/layout/nav-user.tsx
-msgid "Explore Platform & Cloud"
-msgstr "Platform & Cloud felfedezése"
+#~ msgid "Explore Platform & Cloud"
+#~ msgstr "Platform & Cloud felfedezése"
 
 #: src/app/routes/_authenticated/_system/job-queue.tsx
 msgid "Every 5 seconds"
@@ -1120,6 +1142,11 @@ msgid "Shipping method is eligible for this order"
 msgstr "A szállítási mód alkalmazható erre a megrendelésre"
 
 #. js-lingui-explicit-id
+#: src/lib/components/layout/nav-main.tsx
+msgid "Administration"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
 msgid "Administrators"
 msgstr "Adminisztrátorok"
@@ -1127,6 +1154,10 @@ msgstr "Adminisztrátorok"
 #: src/app/routes/_authenticated/_customers/components/customer-history/customer-history-utils.tsx
 msgid "Removed from group"
 msgstr "Eltávolítva a csoportból"
+
+#: src/lib/components/layout/nav-user.tsx
+msgid "Account"
+msgstr ""
 
 #: src/lib/components/shared/rich-text-editor/image-dialog.tsx
 msgid "Width"
@@ -1281,6 +1312,10 @@ msgstr "Tesztelje szállítási módjait egy új megrendelés szimulálásával.
 msgid "No items selected"
 msgstr "Nincs kijelölt elem"
 
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Switch channel (current: {currentCode})"
+msgstr ""
+
 #. placeholder {0}: selected.length
 #: src/lib/components/shared/asset/asset-gallery.tsx
 msgid ", {0} selected"
@@ -1289,6 +1324,10 @@ msgstr ", {0} kiválasztva"
 #: src/lib/components/shared/country-selector.tsx
 msgid "No countries found"
 msgstr "Nem található ország"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Toggle sidebar"
+msgstr ""
 
 #: src/app/routes/_authenticated/_products/components/generate-variants-panel.tsx
 msgid "Successfully created variants"
@@ -1373,6 +1412,10 @@ msgstr "Eszköz"
 #: src/app/routes/_authenticated/_products/components/shared-option-group-warning.tsx
 msgid "{productCount, plural, one {This option group is used by one other product. Changes will affect it too.} other {This option group is shared across # products. Changes will affect all of them.}}"
 msgstr "{productCount, plural, one {Ezt az opciócsoportot egy másik termék is használja. A módosítások azt is érintik.} other {Ez az opciócsoport # termékben van használatban. A módosítások mindet érintik.}}"
+
+#: src/lib/components/login/login-form.tsx
+msgid "Enter your username or email"
+msgstr ""
 
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "My Saved Views"
@@ -1653,6 +1696,10 @@ msgstr "nincs benne"
 msgid "Apply"
 msgstr "Alkalmaz"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Navigate"
+msgstr ""
+
 #: src/app/routes/_authenticated/_option-groups/option-groups_.$groupId.options_.$id.tsx
 msgid "New product option"
 msgstr "Új termékopció"
@@ -1805,6 +1852,7 @@ msgstr "Vásárlói csoportok"
 #: src/app/routes/_authenticated/_tax-rates/tax-rates.tsx
 #: src/lib/components/data-display/boolean.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Disabled"
 msgstr "Letiltva"
 
@@ -1945,6 +1993,7 @@ msgstr "Kezdés időpontja"
 msgid "Duplicate"
 msgstr "Duplikálás"
 
+#: src/lib/components/data-table/data-table-grid.tsx
 #: src/lib/components/data-table/data-table.tsx
 #: src/lib/components/shared/customer-group-selector.tsx
 msgid "No results"
@@ -2007,6 +2056,10 @@ msgstr "Nem sikerült hozzárendelni az opciócsoportot"
 #: src/app/routes/_authenticated/_assets/assets_.$id.tsx
 msgid "Failed to update asset"
 msgstr "Média frissítése sikertelen"
+
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Active"
+msgstr ""
 
 #: src/app/routes/_authenticated/_stock-locations/stock-locations_.$id.tsx
 msgid "Successfully updated stock location"
@@ -2080,6 +2133,8 @@ msgid "Successfully updated asset"
 msgstr "Média sikeresen frissítve"
 
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Theme"
 msgstr "Téma"
 
@@ -2102,6 +2157,13 @@ msgstr "API Keys"
 msgid "Select a language"
 msgstr "Nyelv kiválasztása"
 
+#. placeholder {0}: user.firstName
+#. placeholder {1}: user.lastName
+#: src/lib/components/layout/nav-user.tsx
+msgid "Account menu for {0} {1}"
+msgstr ""
+
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Log out"
 msgstr "Kijelentkezés"
@@ -2855,6 +2917,10 @@ msgstr "Biztosan törli ezt a globális nézetet? Ez a művelet nem vonható vis
 msgid "Force remove option group"
 msgstr "Opciócsoport kényszerített eltávolítása"
 
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Current"
+msgstr ""
+
 #: src/app/routes/_authenticated/_profile/profile.tsx
 msgid "Added"
 msgstr "Hozzáadva"
@@ -2871,6 +2937,10 @@ msgstr "{entityIdsLength} {entityType} tulajdonságértékei sikeresen frissítv
 #: src/app/routes/_authenticated/_customers/customers_.$id.tsx
 msgid "Failed to remove customer from group"
 msgstr "Vásárló eltávolítása a csoportból sikertelen"
+
+#: src/lib/components/layout/command-palette.tsx
+msgid "Nothing matches."
+msgstr ""
 
 #: src/lib/components/layout/nav-user.tsx
 msgctxt "theme"
@@ -3036,6 +3106,10 @@ msgstr "Nincs kiválasztott címke"
 #: src/lib/components/data-table/data-table-facet-value-faceted-filter.tsx
 msgid "Back"
 msgstr "Vissza"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Search…"
+msgstr ""
 
 #: src/app/routes/_authenticated/_channels/channels_.$id.tsx
 #~ msgid "Select at least one currency"
@@ -3554,6 +3628,7 @@ msgstr "Fizetés rendezése"
 #: src/app/routes/_authenticated/_products/products_.$id.tsx
 #: src/app/routes/_authenticated/_roles/roles_.$id.tsx
 #: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
 msgid "Channels"
 msgstr "Csatornák"
 
@@ -3611,6 +3686,10 @@ msgstr "{0} másolása"
 msgid "Remove from group"
 msgstr "Eltávolítás a csoportból"
 
+#: src/lib/components/login/login-form.tsx
+msgid "One admin for every OrsunTech store"
+msgstr ""
+
 #: src/app/routes/_authenticated/_orders/components/fulfillment-details.tsx
 #: src/app/routes/_authenticated/_orders/components/fulfillment-details.tsx
 msgid "Failed to update fulfillment state"
@@ -3643,6 +3722,10 @@ msgstr "1. fejléc"
 #: src/lib/components/layout/manage-languages-dialog.tsx
 msgid "Select Available Languages"
 msgstr "Válasszon elérhető nyelveket"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Open navigation"
+msgstr ""
 
 #. placeholder {0}: addedLines.length
 #: src/app/routes/_authenticated/_orders/components/order-modification-summary.tsx
@@ -3770,6 +3853,10 @@ msgstr "{0, plural, one {Nem sikerült törölni {1} készlethelyet} other {Nem 
 msgid "Facet"
 msgstr "Tulajdonság"
 
+#: src/lib/components/login/login-form.tsx
+msgid "Signing in…"
+msgstr ""
+
 #: src/app/routes/_authenticated/_system/components/cancel-jobs-bulk-action.tsx
 #~ msgid "{rejected, plural, one {{0}} other {{1}}}"
 #~ msgstr ""
@@ -3866,6 +3953,11 @@ msgstr "Fizetés törlése sikertelen"
 msgid "Payment cancelled successfully"
 msgstr "Fizetés sikeresen visszavonva"
 
+#. js-lingui-explicit-id
+#: src/lib/components/layout/nav-main.tsx
+msgid "Navigation"
+msgstr ""
+
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "Global view duplicated successfully"
 msgstr "A globális nézet sikeresen duplikálva"
@@ -3887,6 +3979,10 @@ msgstr "Ár hozzáadása másik pénznemben"
 #: src/app/routes/_authenticated/_profile/profile.tsx
 msgid "Email Address or identifier"
 msgstr "E-mail cím vagy azonosító"
+
+#: src/lib/components/login/login-form.tsx
+msgid "Enter your password"
+msgstr ""
 
 #. placeholder {0}: entry.data.refundId
 #. placeholder {1}: entry.data.to
@@ -4061,8 +4157,8 @@ msgid "is in"
 msgstr "szerepel"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Email"
-msgstr "E-mail"
+#~ msgid "Email"
+#~ msgstr "E-mail"
 
 #: src/app/routes/_authenticated/_administrators/administrators_.$id.tsx
 msgid "Failed to update administrator"
@@ -4077,8 +4173,8 @@ msgid "Filter by tags"
 msgstr "Szűrés címkék szerint"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Sign in to access the admin dashboard"
-msgstr "Bejelentkezés az adminisztrációs felület eléréséhez"
+#~ msgid "Sign in to access the admin dashboard"
+#~ msgstr "Bejelentkezés az adminisztrációs felület eléréséhez"
 
 #: src/app/routes/_authenticated/_orders/components/add-manual-payment-dialog.tsx
 #~ msgid "Add payment to order ({0})"
@@ -4428,6 +4524,10 @@ msgstr "{formattedDiff} összegű visszatérítés szükséges. A folytatáshoz 
 msgid "Unit price"
 msgstr "Egységár"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Search pages…"
+msgstr ""
+
 #: src/app/routes/_authenticated/_system/scheduled-tasks.tsx
 msgid "Schedule Pattern"
 msgstr "Ütemezési minta"
@@ -4436,6 +4536,7 @@ msgstr "Ütemezési minta"
 msgid "Payment failed"
 msgstr "Fizetés sikertelen"
 
+#: src/lib/components/layout/channel-switcher.tsx
 #: src/lib/components/layout/channel-switcher.tsx
 msgid "Add channel"
 msgstr "Csatorna hozzáadása"
@@ -4538,6 +4639,7 @@ msgstr "Kulcs rotálása"
 #~ msgid "Failed to create product variants"
 #~ msgstr "Nem sikerült létrehozni a termékváltozatokat"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/ui/password-input.tsx
 msgid "Hide password"
 msgstr "Jelszó elrejtése"
@@ -4910,6 +5012,7 @@ msgstr "Állam / Tartomány"
 #: src/app/routes/_authenticated/_zones/components/zone-countries-table.tsx
 #: src/lib/components/data-display/boolean.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Enabled"
 msgstr "Engedélyezve"
 
@@ -5007,8 +5110,8 @@ msgid "Heading 3"
 msgstr "3. fejléc"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Welcome to Vendure"
-msgstr "Üdvözöljük a Vendure-ban"
+#~ msgid "Welcome to Vendure"
+#~ msgstr "Üdvözöljük a Vendure-ban"
 
 #. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
@@ -5527,6 +5630,7 @@ msgstr "Adókategória"
 #: src/app/routes/_authenticated/_profile/profile.tsx
 #: src/app/routes/_authenticated/_profile/profile.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Profile"
 msgstr "Profil"
 
@@ -5628,6 +5732,7 @@ msgstr "A termékváltozat nem adható hozzá. Győződjön meg arról, hogy a s
 msgid "Metrics"
 msgstr "Mutatók"
 
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Language"
 msgstr "Nyelv"
@@ -6057,9 +6162,9 @@ msgid "Added coupon codes"
 msgstr "Kuponkódok hozzáadva"
 
 #: src/lib/components/layout/channel-switcher.tsx
-msgctxt "active language"
-msgid "Active"
-msgstr "Aktív"
+#~ msgctxt "active language"
+#~ msgid "Active"
+#~ msgstr "Aktív"
 
 #: src/app/routes/_authenticated/_orders/components/order-tax-summary.tsx
 msgid "Tax base"
@@ -6114,6 +6219,9 @@ msgid "is greater than"
 msgstr "nagyobb mint"
 
 #: src/app/routes/_authenticated/_api-keys/components/api-key-secret-dialog.tsx
+#: src/lib/components/ui/dialog.tsx
+#: src/lib/components/ui/dialog.tsx
+#: src/lib/components/ui/sheet.tsx
 msgid "Close"
 msgstr "Bezárás"
 
@@ -6168,6 +6276,10 @@ msgstr "Nem sikerült frissíteni az értéket"
 #: src/app/routes/_authenticated/_api-keys/api-keys_.$id.tsx
 msgid "Failed to create API key"
 msgstr "Nem sikerült létrehozni az API key-t"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Search (Command K)"
+msgstr ""
 
 #: src/app/routes/_authenticated/_orders/components/payment-details.tsx
 #: src/app/routes/_authenticated/_orders/components/settle-refund-dialog.tsx

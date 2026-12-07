@@ -131,6 +131,7 @@ msgid "Global out of stock threshold"
 msgstr "전역 품절 임계값"
 
 #: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
 #: src/lib/components/layout/manage-languages-dialog.tsx
 msgid "Manage Languages"
 msgstr "언어 관리"
@@ -195,9 +196,9 @@ msgid "Conditions"
 msgstr "조건"
 
 #: src/lib/components/layout/channel-switcher.tsx
-msgctxt "current channel"
-msgid "Current"
-msgstr "현재"
+#~ msgctxt "current channel"
+#~ msgid "Current"
+#~ msgstr "현재"
 
 #: src/app/routes/_authenticated/_orders/components/order-detail-shared.tsx
 msgid "No fulfillments"
@@ -314,6 +315,10 @@ msgstr "이 변형을 삭제하시겠습니까?"
 #~ msgid "All resources are up and running"
 #~ msgstr "모든 리소스가 정상 작동 중입니다"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Open"
+msgstr ""
+
 #: src/app/routes/_authenticated/_administrators/administrators_.$id.tsx
 msgid "Failed to create administrator"
 msgstr "관리자 생성 실패"
@@ -406,6 +411,8 @@ msgid "Failed to create channel"
 msgstr "채널 생성 실패"
 
 #: src/lib/components/layout/dev-mode-indicator.tsx
+#: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Dev Mode"
 msgstr "개발 모드"
@@ -636,6 +643,10 @@ msgstr "컬렉션 이동"
 msgid "Roles"
 msgstr "역할"
 
+#: src/lib/components/login/login-form.tsx
+msgid "Username or email"
+msgstr ""
+
 #: src/lib/components/shared/asset/asset-gallery.tsx
 msgid "Grid view"
 msgstr "그리드 보기"
@@ -660,6 +671,7 @@ msgstr "이행이 전환되었습니다"
 msgid "Are you sure you want to delete {selectionLength} assets?"
 msgstr "{selectionLength}개 에셋을 삭제하시겠습니까?"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/login/login-form.tsx
 msgid "Sign in"
 msgstr "로그인"
@@ -847,9 +859,15 @@ msgstr "{0}개의 적합한 배송 방법을 찾았습니다"
 msgid "Dimensions"
 msgstr "크기"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/ui/password-input.tsx
 msgid "Show password"
 msgstr "비밀번호 표시"
+
+#: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Content language"
+msgstr ""
 
 #. placeholder {0}: formatCurrency(refund.totalRefundableAmount, order.currencyCode)
 #: src/app/routes/_authenticated/_orders/components/refund-order-dialog.tsx
@@ -917,6 +935,10 @@ msgstr "첫 페이지로 이동"
 #: src/app/routes/_authenticated/_products/products_.$id.tsx
 msgid "Failed to create product"
 msgstr "상품 생성 실패"
+
+#: src/lib/components/layout/nav-main.tsx
+msgid "Administration"
+msgstr ""
 
 #: src/app/routes/_authenticated/_orders/components/order-detail-shared.tsx
 #: src/app/routes/_authenticated/_orders/orders_.$id_.modify.tsx
@@ -1069,8 +1091,8 @@ msgid "Select what to do with remaining stock"
 msgstr "남은 재고의 처리 방법을 선택하세요"
 
 #: src/lib/components/layout/nav-user.tsx
-msgid "Explore Platform & Cloud"
-msgstr "Platform & Cloud 살펴보기"
+#~ msgid "Explore Platform & Cloud"
+#~ msgstr "Platform & Cloud 살펴보기"
 
 #: src/app/routes/_authenticated/_system/job-queue.tsx
 msgid "Every 5 seconds"
@@ -1108,6 +1130,11 @@ msgid "Shipping method is eligible for this order"
 msgstr "이 배송 방법은 이 주문에 적합합니다"
 
 #. js-lingui-explicit-id
+#: src/lib/components/layout/nav-main.tsx
+msgid "Administration"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
 msgid "Administrators"
 msgstr "관리자"
@@ -1115,6 +1142,10 @@ msgstr "관리자"
 #: src/app/routes/_authenticated/_customers/components/customer-history/customer-history-utils.tsx
 msgid "Removed from group"
 msgstr "그룹에서 제거되었습니다"
+
+#: src/lib/components/layout/nav-user.tsx
+msgid "Account"
+msgstr ""
 
 #: src/lib/components/shared/rich-text-editor/image-dialog.tsx
 msgid "Width"
@@ -1269,6 +1300,10 @@ msgstr "새 주문을 시뮬레이션하여 배송 방법을 테스트하세요.
 msgid "No items selected"
 msgstr "선택한 항목 없음"
 
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Switch channel (current: {currentCode})"
+msgstr ""
+
 #. placeholder {0}: selected.length
 #: src/lib/components/shared/asset/asset-gallery.tsx
 msgid ", {0} selected"
@@ -1277,6 +1312,10 @@ msgstr ", {0}개 선택됨"
 #: src/lib/components/shared/country-selector.tsx
 msgid "No countries found"
 msgstr "국가를 찾을 수 없습니다"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Toggle sidebar"
+msgstr ""
 
 #: src/app/routes/_authenticated/_products/components/generate-variants-panel.tsx
 msgid "Successfully created variants"
@@ -1361,6 +1400,10 @@ msgstr "에셋"
 #: src/app/routes/_authenticated/_products/components/shared-option-group-warning.tsx
 msgid "{productCount, plural, one {This option group is used by one other product. Changes will affect it too.} other {This option group is shared across # products. Changes will affect all of them.}}"
 msgstr "{productCount, plural, one {이 옵션 그룹은 다른 상품 하나에서 사용 중입니다. 변경 사항은 해당 상품에도 영향을 줍니다.} other {이 옵션 그룹은 # 개 상품에서 공유됩니다. 변경 사항은 모든 상품에 영향을 줍니다.}}"
+
+#: src/lib/components/login/login-form.tsx
+msgid "Enter your username or email"
+msgstr ""
 
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "My Saved Views"
@@ -1641,6 +1684,10 @@ msgstr "포함하지 않음"
 msgid "Apply"
 msgstr "적용"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Navigate"
+msgstr ""
+
 #: src/app/routes/_authenticated/_option-groups/option-groups_.$groupId.options_.$id.tsx
 msgid "New product option"
 msgstr "새 상품 옵션"
@@ -1793,6 +1840,7 @@ msgstr "고객 그룹"
 #: src/app/routes/_authenticated/_tax-rates/tax-rates.tsx
 #: src/lib/components/data-display/boolean.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Disabled"
 msgstr "비활성화됨"
 
@@ -1933,6 +1981,7 @@ msgstr "시작 일시"
 msgid "Duplicate"
 msgstr "복제"
 
+#: src/lib/components/data-table/data-table-grid.tsx
 #: src/lib/components/data-table/data-table.tsx
 #: src/lib/components/shared/customer-group-selector.tsx
 msgid "No results"
@@ -1995,6 +2044,10 @@ msgstr "옵션 그룹 할당 실패"
 #: src/app/routes/_authenticated/_assets/assets_.$id.tsx
 msgid "Failed to update asset"
 msgstr "에셋 업데이트 실패"
+
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Active"
+msgstr ""
 
 #: src/app/routes/_authenticated/_stock-locations/stock-locations_.$id.tsx
 msgid "Successfully updated stock location"
@@ -2068,6 +2121,8 @@ msgid "Successfully updated asset"
 msgstr "에셋이 업데이트되었습니다"
 
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Theme"
 msgstr "테마"
 
@@ -2090,6 +2145,13 @@ msgstr "API 키"
 msgid "Select a language"
 msgstr "언어 선택"
 
+#. placeholder {0}: user.firstName
+#. placeholder {1}: user.lastName
+#: src/lib/components/layout/nav-user.tsx
+msgid "Account menu for {0} {1}"
+msgstr ""
+
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Log out"
 msgstr "로그아웃"
@@ -2843,6 +2905,10 @@ msgstr "이 전역 뷰를 삭제하시겠습니까? 이 작업은 취소할 수 
 msgid "Force remove option group"
 msgstr "옵션 그룹 강제 제거"
 
+#: src/lib/components/layout/channel-switcher.tsx
+msgid "Current"
+msgstr ""
+
 #: src/app/routes/_authenticated/_profile/profile.tsx
 msgid "Added"
 msgstr "추가됨"
@@ -2859,6 +2925,10 @@ msgstr "{entityIdsLength}개 {entityType}의 속성 값이 업데이트되었습
 #: src/app/routes/_authenticated/_customers/customers_.$id.tsx
 msgid "Failed to remove customer from group"
 msgstr "그룹에서 고객 제거 실패"
+
+#: src/lib/components/layout/command-palette.tsx
+msgid "Nothing matches."
+msgstr ""
 
 #: src/lib/components/layout/nav-user.tsx
 msgctxt "theme"
@@ -3024,6 +3094,10 @@ msgstr "선택한 태그 없음"
 #: src/lib/components/data-table/data-table-facet-value-faceted-filter.tsx
 msgid "Back"
 msgstr "뒤로"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Search…"
+msgstr ""
 
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "View renamed successfully"
@@ -3534,6 +3608,7 @@ msgstr "결제 정산"
 #: src/app/routes/_authenticated/_products/products_.$id.tsx
 #: src/app/routes/_authenticated/_roles/roles_.$id.tsx
 #: src/lib/components/layout/channel-switcher.tsx
+#: src/lib/components/layout/channel-switcher.tsx
 msgid "Channels"
 msgstr "채널"
 
@@ -3591,6 +3666,10 @@ msgstr "{0} 복제"
 msgid "Remove from group"
 msgstr "그룹에서 제거"
 
+#: src/lib/components/login/login-form.tsx
+msgid "One admin for every OrsunTech store"
+msgstr ""
+
 #: src/app/routes/_authenticated/_orders/components/fulfillment-details.tsx
 #: src/app/routes/_authenticated/_orders/components/fulfillment-details.tsx
 msgid "Failed to update fulfillment state"
@@ -3623,6 +3702,10 @@ msgstr "제목 1"
 #: src/lib/components/layout/manage-languages-dialog.tsx
 msgid "Select Available Languages"
 msgstr "사용 가능한 언어 선택"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Open navigation"
+msgstr ""
 
 #. placeholder {0}: addedLines.length
 #: src/app/routes/_authenticated/_orders/components/order-modification-summary.tsx
@@ -3750,6 +3833,10 @@ msgstr "{0, plural, other {{2}개 재고 위치 삭제 실패}}"
 msgid "Facet"
 msgstr "속성"
 
+#: src/lib/components/login/login-form.tsx
+msgid "Signing in…"
+msgstr ""
+
 #: src/lib/components/shared/assigned-channels.tsx
 msgid "Cannot remove from active channel"
 msgstr "활성 채널에서는 제거할 수 없습니다"
@@ -3838,6 +3925,11 @@ msgstr "결제 취소 실패"
 msgid "Payment cancelled successfully"
 msgstr "결제가 취소되었습니다"
 
+#. js-lingui-explicit-id
+#: src/lib/components/layout/nav-main.tsx
+msgid "Navigation"
+msgstr ""
+
 #: src/lib/components/data-table/views-sheet.tsx
 msgid "Global view duplicated successfully"
 msgstr "전역 뷰가 복제되었습니다"
@@ -3859,6 +3951,10 @@ msgstr "다른 통화로 가격 추가"
 #: src/app/routes/_authenticated/_profile/profile.tsx
 msgid "Email Address or identifier"
 msgstr "이메일 주소 또는 식별자"
+
+#: src/lib/components/login/login-form.tsx
+msgid "Enter your password"
+msgstr ""
 
 #. placeholder {0}: entry.data.refundId
 #. placeholder {1}: entry.data.to
@@ -4029,8 +4125,8 @@ msgid "is in"
 msgstr "포함"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Email"
-msgstr "이메일"
+#~ msgid "Email"
+#~ msgstr "이메일"
 
 #: src/app/routes/_authenticated/_administrators/administrators_.$id.tsx
 msgid "Failed to update administrator"
@@ -4045,8 +4141,8 @@ msgid "Filter by tags"
 msgstr "태그로 필터"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Sign in to access the admin dashboard"
-msgstr "관리 대시보드에 접속하려면 로그인하세요"
+#~ msgid "Sign in to access the admin dashboard"
+#~ msgstr "관리 대시보드에 접속하려면 로그인하세요"
 
 #: src/app/routes/_authenticated/_orders/components/add-manual-payment-dialog.tsx
 #~ msgid "Add payment to order ({0})"
@@ -4396,6 +4492,10 @@ msgstr "{formattedDiff}의 환불이 필요합니다. 결제 금액을 선택하
 msgid "Unit price"
 msgstr "단가"
 
+#: src/lib/components/layout/command-palette.tsx
+msgid "Search pages…"
+msgstr ""
+
 #: src/app/routes/_authenticated/_system/scheduled-tasks.tsx
 msgid "Schedule Pattern"
 msgstr "일정 패턴"
@@ -4404,6 +4504,7 @@ msgstr "일정 패턴"
 msgid "Payment failed"
 msgstr "결제 실패"
 
+#: src/lib/components/layout/channel-switcher.tsx
 #: src/lib/components/layout/channel-switcher.tsx
 msgid "Add channel"
 msgstr "채널 추가"
@@ -4498,6 +4599,7 @@ msgstr "이 변형이 품절로 간주되는 재고 수준을 설정합니다. �
 msgid "Rotate Key"
 msgstr "키 교체"
 
+#: src/lib/components/login/login-form.tsx
 #: src/lib/components/ui/password-input.tsx
 msgid "Hide password"
 msgstr "비밀번호 숨기기"
@@ -4874,6 +4976,7 @@ msgstr "시/도"
 #: src/app/routes/_authenticated/_zones/components/zone-countries-table.tsx
 #: src/lib/components/data-display/boolean.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Enabled"
 msgstr "활성화됨"
 
@@ -4971,8 +5074,8 @@ msgid "Heading 3"
 msgstr "제목 3"
 
 #: src/lib/components/login/login-form.tsx
-msgid "Welcome to Vendure"
-msgstr "Vendure에 오신 것을 환영합니다"
+#~ msgid "Welcome to Vendure"
+#~ msgstr "Vendure에 오신 것을 환영합니다"
 
 #. js-lingui-explicit-id
 #: src/lib/framework/defaults.ts
@@ -5467,6 +5570,7 @@ msgstr "세금 카테고리"
 #: src/app/routes/_authenticated/_profile/profile.tsx
 #: src/app/routes/_authenticated/_profile/profile.tsx
 #: src/lib/components/layout/nav-user.tsx
+#: src/lib/components/layout/nav-user.tsx
 msgid "Profile"
 msgstr "프로필"
 
@@ -5560,6 +5664,7 @@ msgstr "변형을 추가할 수 없습니다. 상위 상품이 활성화되어 �
 msgid "Metrics"
 msgstr "지표"
 
+#: src/lib/components/layout/nav-user.tsx
 #: src/lib/components/layout/nav-user.tsx
 msgid "Language"
 msgstr "언어"
@@ -5989,9 +6094,9 @@ msgid "Added coupon codes"
 msgstr "쿠폰 코드가 추가되었습니다"
 
 #: src/lib/components/layout/channel-switcher.tsx
-msgctxt "active language"
-msgid "Active"
-msgstr "활성"
+#~ msgctxt "active language"
+#~ msgid "Active"
+#~ msgstr "활성"
 
 #: src/app/routes/_authenticated/_orders/components/order-tax-summary.tsx
 msgid "Tax base"
@@ -6046,6 +6151,9 @@ msgid "is greater than"
 msgstr "보다 큼"
 
 #: src/app/routes/_authenticated/_api-keys/components/api-key-secret-dialog.tsx
+#: src/lib/components/ui/dialog.tsx
+#: src/lib/components/ui/dialog.tsx
+#: src/lib/components/ui/sheet.tsx
 msgid "Close"
 msgstr "닫기"
 
@@ -6096,6 +6204,10 @@ msgstr "값 업데이트 실패"
 #: src/app/routes/_authenticated/_api-keys/api-keys_.$id.tsx
 msgid "Failed to create API key"
 msgstr "API 키 생성 실패"
+
+#: src/lib/components/layout/app-layout.tsx
+msgid "Search (Command K)"
+msgstr ""
 
 #: src/app/routes/_authenticated/_orders/components/payment-details.tsx
 #: src/app/routes/_authenticated/_orders/components/settle-refund-dialog.tsx
