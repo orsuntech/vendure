@@ -95,8 +95,8 @@ function MoveToTopLevel({
     return (
         <button
             type="button"
-            className={`flex items-center gap-2 py-2 px-3 hover:bg-accent rounded-sm cursor-pointer w-full text-left ${
-                selectedCollectionId === topLevelCollectionId ? 'bg-accent' : ''
+            className={`flex items-center gap-2 py-2 px-3 hover:bg-vd-accent rounded-sm cursor-pointer w-full text-left ${
+                selectedCollectionId === topLevelCollectionId ? 'bg-vd-accent' : ''
             }`}
             onClick={() => onSelect(topLevelCollectionId)}
         >
@@ -152,8 +152,8 @@ function CollectionTreeNode({
                 {!hasChildren && <div className="w-5 h-4 mr-1" />}
                 <button
                     type="button"
-                    className={`flex items-center gap-2 py-2 px-3 hover:bg-accent rounded-sm cursor-pointer w-full text-left ${
-                        isSelected ? 'bg-accent' : ''
+                    className={`flex items-center gap-2 py-2 px-3 hover:bg-vd-accent rounded-sm cursor-pointer w-full text-left ${
+                        isSelected ? 'bg-vd-accent' : ''
                     } ${!isSelectable ? 'opacity-50 cursor-not-allowed' : ''}`}
                     onClick={() => {
                         if (isSelectable) {
@@ -347,7 +347,7 @@ export function MoveCollectionsDialog({
                         </Trans>
                     </DialogDescription>
                 </DialogHeader>
-                <div className="px-6 py-3 bg-muted/50 border-y shrink-0">
+                <div className="px-6 py-3 bg-vd-muted/50 border-y shrink-0">
                     <div className="flex flex-wrap gap-2">
                         {collectionsToMove.map(collection => (
                             <div

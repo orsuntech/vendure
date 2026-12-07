@@ -66,7 +66,7 @@ export function NavUser() {
                                 </div>
                                 {state === 'expanded' ? (
                                     <div className="grid flex-1 text-left text-sm leading-tight">
-                                        <span className="truncate font-heading font-semibold text-accent-foreground">
+                                        <span className="truncate font-heading font-semibold text-vd-accent-foreground">
                                             {user.firstName} {user.lastName}
                                         </span>
                                         <span className="truncate font-mono text-xs">{user.emailAddress}</span>
@@ -87,7 +87,7 @@ export function NavUser() {
                                             {avatarFallback}
                                         </div>
                                         <div className="grid flex-1 text-left text-sm leading-tight">
-                                            <span className="truncate font-heading font-semibold text-accent-foreground">
+                                            <span className="truncate font-heading font-semibold text-vd-accent-foreground">
                                                 {user.firstName} {user.lastName}
                                             </span>
                                             <span className="truncate font-mono text-xs">{user.emailAddress}</span>

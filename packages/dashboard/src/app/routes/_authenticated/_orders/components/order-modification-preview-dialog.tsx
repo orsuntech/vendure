@@ -269,7 +269,7 @@ export function OrderModificationPreviewDialog({
                                             </div>
 
                                             {/* Total Refund Summary */}
-                                            <div className="bg-muted/50 rounded-lg pb-3">
+                                            <div className="bg-vd-muted/50 rounded-lg pb-3">
                                                 <div className="flex items-center justify-between p-3">
                                                     <div className="flex items-center gap-2">
                                                         <span className="text-sm font-medium">

@@ -68,7 +68,7 @@ export function TestShippingMethodsResult({
                     {testResult.map(method => (
                         <div
                             key={method.id}
-                            className="flex items-center text-sm justify-between p-3 rounded-lg bg-muted/50"
+                            className="flex items-center text-sm justify-between p-3 rounded-lg bg-vd-muted/50"
                         >
                             <div className="flex-1">
                                 <div className="flex gap-1">

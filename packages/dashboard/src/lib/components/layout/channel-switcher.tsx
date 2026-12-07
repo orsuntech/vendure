@@ -167,7 +167,7 @@ export function ChannelSwitcher() {
                                                         <DropdownMenuItem
                                                             key={`${displayChannel.code}-${languageCode}`}
                                                             onClick={() => setContentLanguage(languageCode)}
-                                                            className={`gap-2 p-2 ${contentLanguage === languageCode ? 'bg-accent' : ''}`}
+                                                            className={`gap-2 p-2 ${contentLanguage === languageCode ? 'bg-vd-accent' : ''}`}
                                                         >
                                                             <div className="flex w-fit min-w-9 px-1.5 h-5 items-center justify-center rounded border shrink-0">
                                                                 <span className="font-medium text-xs">

@@ -336,12 +336,12 @@ export function GridLayout({
 
     return (
         <div
-            className={cn("relative w-full bg-muted/10", className)}
+            className={cn("relative w-full bg-vd-muted/10", className)}
             style={{ 
                 height: `${containerHeight}px`,
                 backgroundImage: `
-                    linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
-                    linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px)
+                    linear-gradient(to right, var(--vd-border) 1px, transparent 1px),
+                    linear-gradient(to bottom, var(--vd-border) 1px, transparent 1px)
                 `,
                 backgroundSize: `${100 / cols}% ${rowHeight}px`,
             }}

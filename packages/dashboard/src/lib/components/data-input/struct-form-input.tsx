@@ -58,7 +58,7 @@ function DisplayMode({
                     </Button>
                 )}
             </div>
-            <dl className="grid grid-cols-2 divide-y divide-muted -mt-2">
+            <dl className="grid grid-cols-2 divide-y divide-vd-muted -mt-2">
                 {fieldDef.fields.map(structField => (
                     <React.Fragment key={structField.name}>
                         <dt className="text-sm font-medium text-muted-foreground py-2 min-w-0">

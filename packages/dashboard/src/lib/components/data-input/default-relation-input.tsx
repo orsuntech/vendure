@@ -20,7 +20,7 @@ interface PlaceholderIconProps {
 function PlaceholderIcon({ letter, className = '', rounded = false }: Readonly<PlaceholderIconProps>) {
     return (
         <div
-            className={`w-full h-full bg-muted flex items-center justify-center border rounded text-muted-foreground ${rounded ? 'text-sm font-medium' : 'text-xs'} ${className}`}
+            className={`w-full h-full bg-vd-muted flex items-center justify-center border rounded text-muted-foreground ${rounded ? 'text-sm font-medium' : 'text-xs'} ${className}`}
         >
             {letter}
         </div>
@@ -74,7 +74,7 @@ function EntityLabel({
     return (
         <div className="flex items-center gap-3 w-full" title={tooltipText || `${title} (${subtitle})`}>
             <div
-                className={`w-8 h-8 ${rounded ? 'rounded-full' : 'rounded overflow-hidden'} bg-muted flex-shrink-0`}
+                className={`w-8 h-8 ${rounded ? 'rounded-full' : 'rounded overflow-hidden'} bg-vd-muted flex-shrink-0`}
             >
                 {imageUrl ? (
                     <img

@@ -686,7 +686,7 @@ function AssetGridView({
                     `}
                     onClick={e => handleSelect(asset, e)}
                 >
-                    <div className="relative aspect-square bg-muted/30 overflow-hidden">
+                    <div className="relative aspect-square bg-vd-muted/30 overflow-hidden">
                         <VendureImage
                             asset={asset}
                             preset="thumb"

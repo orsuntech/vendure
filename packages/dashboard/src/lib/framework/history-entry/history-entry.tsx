@@ -83,7 +83,7 @@ export function HistoryEntry({
     return (
         <div key={entry.id} className="relative group">
             <div
-                className={`flex gap-3 p-3 rounded-lg hover:bg-muted/30 transition-colors ${!isPrimary ? 'opacity-90' : ''}`}
+                className={`flex gap-3 p-3 rounded-lg hover:bg-vd-muted/30 transition-colors ${!isPrimary ? 'opacity-90' : ''}`}
             >
                 <div className={cn(`relative z-10 flex-shrink-0`, isPrimary ? 'ml-0' : 'ml-2 mt-1')}>
                     <div

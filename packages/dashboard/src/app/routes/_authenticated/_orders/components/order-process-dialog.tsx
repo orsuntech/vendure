@@ -21,7 +21,7 @@ interface OrderProcessDialogProps {
 
 const stateColors: Record<StateType, { bg: string; border: string; text: string }> = {
     default: {
-        bg: 'bg-muted/50',
+        bg: 'bg-vd-muted/50',
         border: 'border-border',
         text: 'text-foreground',
     },

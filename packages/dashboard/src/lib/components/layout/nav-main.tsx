@@ -78,8 +78,8 @@ function CollapsedSectionMenu({
                         <Link
                             to={subItem.url}
                             className={cn(
-                                'flex items-center rounded-sm px-2 py-1.5 text-sm outline-hidden hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring',
-                                isPathActive(subItem.url) && 'bg-accent text-accent-foreground font-medium',
+                                'flex items-center rounded-sm px-2 py-1.5 text-sm outline-hidden hover:bg-vd-accent hover:text-vd-accent-foreground focus-visible:ring-2 focus-visible:ring-ring',
+                                isPathActive(subItem.url) && 'bg-vd-accent text-vd-accent-foreground font-medium',
                             )}
                         >
                             {i18n.t(subItem.title)}

@@ -88,7 +88,7 @@ export const RefundOrderDialog = forwardRef<RefundOrderDialogRef, RefundOrderDia
                             </Label>
                             <div className="border rounded-md overflow-hidden">
                                 <table className="w-full text-sm">
-                                    <thead className="bg-muted">
+                                    <thead className="bg-vd-muted">
                                         <tr>
                                             <th className="p-2 text-left w-16">
                                                 <Trans>Image</Trans>

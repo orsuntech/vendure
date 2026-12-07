@@ -18,7 +18,7 @@ export function CustomerGroupChip({
             {onRemove && (
                 <button
                     type="button"
-                    className="ml-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full hover:bg-muted/30"
+                    className="ml-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full hover:bg-vd-muted/30"
                     onClick={() => onRemove(group.id)}
                     aria-label={`Remove ${group.name}`}
                 >

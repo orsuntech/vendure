@@ -32,7 +32,7 @@ export function CustomerDetailUpdatedComponent(props: Readonly<HistoryEntryProps
                         <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
                             <Trans>View changes</Trans>
                         </summary>
-                        <pre className="mt-2 p-2 bg-muted rounded text-xs overflow-auto">
+                        <pre className="mt-2 p-2 bg-vd-muted rounded text-xs overflow-auto">
                             {JSON.stringify(entry.data.input, null, 2)}
                         </pre>
                     </details>
@@ -62,7 +62,7 @@ export function CustomerAddressCreatedComponent(props: Readonly<HistoryEntryProp
                     <Trans>Address created</Trans>
                 </p>
                 {entry.data?.address && (
-                    <div className="text-xs p-2 bg-muted rounded">{entry.data.address}</div>
+                    <div className="text-xs p-2 bg-vd-muted rounded">{entry.data.address}</div>
                 )}
             </div>
         </HistoryEntry>
@@ -78,14 +78,14 @@ export function CustomerAddressUpdatedComponent(props: Readonly<HistoryEntryProp
                     <Trans>Address updated</Trans>
                 </p>
                 {entry.data?.address && (
-                    <div className="text-xs p-2 bg-muted rounded">{entry.data.address}</div>
+                    <div className="text-xs p-2 bg-vd-muted rounded">{entry.data.address}</div>
                 )}
                 {entry.data?.input && (
                     <details className="text-xs">
                         <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
                             <Trans>View changes</Trans>
                         </summary>
-                        <pre className="mt-2 p-2 bg-muted rounded text-xs overflow-auto">
+                        <pre className="mt-2 p-2 bg-vd-muted rounded text-xs overflow-auto">
                             {JSON.stringify(entry.data.input, null, 2)}
                         </pre>
                     </details>
@@ -104,7 +104,7 @@ export function CustomerAddressDeletedComponent(props: Readonly<HistoryEntryProp
                     <Trans>Address deleted</Trans>
                 </p>
                 {entry.data?.address && (
-                    <div className="text-xs p-2 bg-muted rounded">{entry.data.address}</div>
+                    <div className="text-xs p-2 bg-vd-muted rounded">{entry.data.address}</div>
                 )}
             </div>
         </HistoryEntry>

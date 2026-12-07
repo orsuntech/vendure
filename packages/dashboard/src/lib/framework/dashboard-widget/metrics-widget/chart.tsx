@@ -42,11 +42,11 @@ export function MetricsChart({
                     padding: 4,
                     paddingLeft: 8,
                     paddingRight: 8,
-                    backgroundColor: 'var(--popover)',
-                    borderColor: 'var(--border)',
+                    backgroundColor: 'var(--vd-popover)',
+                    borderColor: 'var(--vd-border)',
                 }}
-                labelStyle={{ fontSize: 12, color: 'var(--popover-foreground)' }}
-                itemStyle={{ fontSize: 14, color: 'var(--popover-foreground)' }}
+                labelStyle={{ fontSize: 12, color: 'var(--vd-popover-foreground)' }}
+                itemStyle={{ fontSize: 14, color: 'var(--vd-popover-foreground)' }}
             />
             <Area
                 type="monotone"

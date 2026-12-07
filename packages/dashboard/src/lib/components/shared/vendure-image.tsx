@@ -270,7 +270,7 @@ export function PlaceholderImage({
         }
     }
     return (
-        <div className={cn(className, 'rounded-sm bg-muted')} style={{ width, height }} {...props}>
+        <div className={cn(className, 'rounded-sm bg-vd-muted')} style={{ width, height }} {...props}>
             <Image className="w-full h-full text-muted-foreground" />
         </div>
     );

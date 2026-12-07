@@ -19,7 +19,7 @@ export function HistoryNoteInput({ onAddNote }: Readonly<HistoryNoteInputProps>)
     };
 
     return (
-        <div className="bg-muted/20 rounded-lg p-3 mb-4">
+        <div className="bg-vd-muted/20 rounded-lg p-3 mb-4">
             <div className="flex flex-col space-y-2">
                 <Textarea
                     placeholder="Add a note..."

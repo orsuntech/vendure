@@ -120,7 +120,7 @@ export function orderHistoryUtils(order: OrderHistoryOrderDetail) {
         const success = 'bg-success text-success-foreground';
         const destructive = 'bg-destructive text-destructive-foreground';
         const warning = 'bg-warning text-warning-foreground';
-        const regular = 'bg-muted text-muted-foreground';
+        const regular = 'bg-vd-muted text-muted-foreground';
 
         if (type === 'ORDER_PAYMENT_TRANSITION' && data.to === 'Settled') {
             return success;

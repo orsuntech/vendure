@@ -713,7 +713,7 @@ function EntityInfoDropdown({ entity }: Readonly<{ entity: any }>) {
                             <span className="text-sm font-mono">{entity.id}</span>
                             <button
                                 onClick={() => handleCopy(entity.id, 'id')}
-                                className="p-1 hover:bg-muted rounded-sm transition-colors"
+                                className="p-1 hover:bg-vd-muted rounded-sm transition-colors"
                             >
                                 {copiedField === 'id' ? (
                                     <CheckIcon className="h-3 w-3 text-success" />

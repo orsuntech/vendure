@@ -85,11 +85,11 @@ export function customerHistoryUtils(customer: CustomerHistoryCustomerDetail) {
 
         // Registration gets muted style
         if (entry.type === 'CUSTOMER_REGISTERED') {
-            return 'bg-muted text-muted-foreground';
+            return 'bg-vd-muted text-muted-foreground';
         }
 
         // All other entries use neutral colors
-        return 'bg-muted text-muted-foreground';
+        return 'bg-vd-muted text-muted-foreground';
     };
 
     const getActorName = (entry: HistoryEntryItem) => {

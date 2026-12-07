@@ -107,7 +107,7 @@ export const Playground: Story = {
                                         cell: ({ cell }) => {
                                             const value = cell.getValue() as string;
                                             return (
-                                                <code className="text-xs bg-muted px-1 py-0.5 rounded">
+                                                <code className="text-xs bg-vd-muted px-1 py-0.5 rounded">
                                                     {value}
                                                 </code>
                                             );

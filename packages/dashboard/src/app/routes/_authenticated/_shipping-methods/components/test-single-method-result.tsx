@@ -50,7 +50,7 @@ export function TestSingleMethodResult({
                     {testResult.eligible ? (
                         <div className="space-y-3">
                             {testResult.quote && (
-                                <div className="p-3 border rounded-lg bg-muted/50">
+                                <div className="p-3 border rounded-lg bg-vd-muted/50">
                                     <div className="flex justify-between items-center">
                                         <div className="flex items-center gap-2">
                                             <Check className="h-5 w-5 text-success" />

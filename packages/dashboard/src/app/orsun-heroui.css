@@ -1,0 +1,63 @@
+/*
+ * OrsunTech fork: HeroUI (OSS + Pro) theme variables in the OrsunPay palette.
+ *
+ * HeroUI reads its look from a fixed set of unprefixed variables. We never edit HeroUI CSS; we re-point those
+ * variables, the same way the orsunpay console does (packages/ui/src/styles/heroui-bridge.css there).
+ * The dashboard's own tokens live under `--vd-*` (vite/vite-plugin-theme.ts), so nothing here collides.
+ *
+ * Palette: #ffcc00 accent on #20211f ink, warm neutrals (orsunpay design-tokens, brand "orsunpay").
+ */
+@layer theme {
+    :root,
+    [data-theme='light'] {
+        --background: #f7f7f6;
+        --foreground: #20211f;
+        --surface: #ffffff;
+        --surface-foreground: #20211f;
+        --surface-secondary: #efefed;
+        --surface-secondary-foreground: #20211f;
+        --surface-tertiary: #e1e1de;
+        --surface-tertiary-foreground: #20211f;
+        --overlay: #ffffff;
+        --overlay-foreground: #20211f;
+        /* HeroUI uses --muted for secondary text (table headers, sidebar group labels): AA-safe on white. */
+        --muted: #5c5c57;
+        --default: #efefed;
+        --default-foreground: #20211f;
+        --border: #e1e1de;
+        --separator: #e1e1de;
+        --link: #20211f;
+
+        --accent: #ffcc00;
+        --accent-foreground: #20211f;
+        /* HeroUI mixes accent with foreground for the soft variant, which fails AA for yellow. */
+        --accent-soft: #fff3b3;
+        --accent-soft-foreground: #806600;
+        --accent-soft-hover: color-mix(in oklab, #fff3b3 85%, #ffcc00);
+        --focus: #2563eb;
+        --success: #15803d;
+        --success-foreground: #ffffff;
+        --warning: #b45309;
+        --warning-foreground: #ffffff;
+        --danger: #b91c1c;
+        --danger-foreground: #ffffff;
+
+        --field-background: #ffffff;
+        --field-foreground: #20211f;
+        --field-placeholder: #7a7a75;
+        --field-border: #c9c9c5;
+        --field-border-width: 1px;
+
+        --radius: 0.5rem;
+        --border-width: 1px;
+    }
+
+    .dark,
+    [data-theme='dark'] {
+        --accent: #ffcc00;
+        --accent-foreground: #20211f;
+        --accent-soft: color-mix(in oklab, #ffcc00 18%, transparent);
+        --accent-soft-foreground: #ffdd3d;
+        --focus: #ffd21a;
+    }
+}

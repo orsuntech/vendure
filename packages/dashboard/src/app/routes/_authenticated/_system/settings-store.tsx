@@ -190,7 +190,7 @@ function InlineEditValue({ value, onSave }: { value: any; onSave: (value: any) =
             <button
                 type="button"
                 onClick={startEditing}
-                className="text-left hover:bg-muted rounded px-1 py-0.5 cursor-pointer w-full min-h-[1.5rem]"
+                className="text-left hover:bg-vd-muted rounded px-1 py-0.5 cursor-pointer w-full min-h-[1.5rem]"
             >
                 {formatDisplayValue(value)}
             </button>

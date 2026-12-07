@@ -146,8 +146,8 @@ export function CustomerAddressSelector({
                                             key={address.id}
                                             aria-selected={isMatchingAddress(address)}
                                             className={cn(
-                                                'p-4 cursor-pointer hover:bg-accent transition-colors',
-                                                isMatchingAddress(address) && 'border-primary bg-accent',
+                                                'p-4 cursor-pointer hover:bg-vd-accent transition-colors',
+                                                isMatchingAddress(address) && 'border-primary bg-vd-accent',
                                             )}
                                             onClick={() => {
                                                 onSelect(address);
