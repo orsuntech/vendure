@@ -24,6 +24,8 @@ function Checkbox({
     const aria = rest as Record<string, unknown>;
     return (
         <HeroCheckbox
+            // Opt out of slotted contexts (a React Aria table provides a `selection` checkbox slot).
+            slot={null}
             id={id}
             name={name}
             value={typeof value === 'string' ? value : undefined}

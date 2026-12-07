@@ -53,6 +53,7 @@ import {
     DataTableFacetedFilterProps,
 } from './data-table-faceted-filter.js';
 import { DataTableFilterBadgeEditable } from './data-table-filter-badge-editable.js';
+import { DataTableGrid } from './data-table-grid.js';
 import { useDragAndDrop } from '@/vdb/hooks/use-drag-and-drop.js';
 import { toast } from '@/vdb/components/ui/sonner.js';
 
@@ -346,6 +347,14 @@ export function DataTable<TData>({
     const visibleColumnCount = Object.values(columnVisibility).filter(Boolean).length;
 
     const isDragDisabled = disableDragAndDrop || !onReorder;
+    // OrsunTech fork: plain lists render through the HeroUI Pro DataGrid. The table path stays for the cases the
+    // grid does not cover: the loading skeleton, drag-to-reorder rows, utility rows and extra rows (`children`).
+    const tableMetaForGrid = table.options.meta as any;
+    const useGrid =
+        !(isLoading && !localData?.length) &&
+        !(onReorder && !isDragDisabled) &&
+        !tableMetaForGrid?.renderUtilityRow &&
+        !children;
     const hasSelection = Object.keys(rowSelection).length > 0;
     const nonFacetedFilters = columnFilters.filter(f => !facetedFilters?.[f.id]);
     const currencyCode = activeChannel?.defaultCurrencyCode ?? 'USD';
@@ -456,7 +465,7 @@ export function DataTable<TData>({
                 </div>
 
                 <div
-                    className="rounded-md border my-2 relative bg-card"
+                    className={cn('my-2 relative', !useGrid && 'rounded-md border bg-card')}
                     // While the initial fetch is in flight (no data yet) reserve
                     // vertical space for the skeleton rows so the table footer /
                     // pagination controls don't jump up. Once we have any data —
@@ -473,6 +482,9 @@ export function DataTable<TData>({
                             : undefined
                     }
                 >
+                    {useGrid ? (
+                        <DataTableGrid table={table} />
+                    ) : (
                     <DndContext
                         sensors={sensors}
                         collisionDetection={closestCenter}
@@ -594,6 +606,7 @@ export function DataTable<TData>({
                             </SortableContext>
                         </Table>
                     </DndContext>
+                    )}
                 </div>
                 {onPageChange && totalItems != null && <DataTablePagination table={table} />}
             </div>

@@ -12,6 +12,8 @@ function Switch({ checked, onCheckedChange, disabled, readOnly, required, classN
     const aria = rest as Record<string, unknown>;
     return (
         <HeroSwitch
+            // Opt out of slotted contexts (a React Aria table provides a `selection` checkbox slot).
+            slot={null}
             id={id}
             name={name}
             isSelected={!!checked}

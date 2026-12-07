@@ -113,7 +113,8 @@ describe('themeVariablesPlugin', () => {
         const result = callTransform(plugin, css, '/app/styles.css');
         expect(result).toContain(':root');
         expect(result).toContain('.dark');
-        expect(result).toContain('--background:');
+        // OrsunTech fork: dashboard tokens are emitted as --vd-* (HeroUI owns the unprefixed names).
+        expect(result).toContain('--vd-background:');
         expect(result).toContain('body { color: red; }');
     });
 
@@ -131,9 +132,9 @@ describe('themeVariablesPlugin', () => {
         });
         const css = `@import 'virtual:admin-theme';`;
         const result = callTransform(plugin, css, '/app/styles.css');
-        expect(result).toContain('--background: red;');
+        expect(result).toContain('--vd-background: red;');
         // Other defaults should still be present
-        expect(result).toContain('--foreground:');
+        expect(result).toContain('--vd-foreground:');
     });
 
     it('merges custom dark theme colors with defaults', () => {
@@ -143,7 +144,7 @@ describe('themeVariablesPlugin', () => {
         const css = `@import 'virtual:admin-theme';`;
         const result = callTransform(plugin, css, '/app/styles.css');
         expect(result).toContain('.dark');
-        expect(result).toContain('--background: navy;');
+        expect(result).toContain('--vd-background: navy;');
     });
 
     it('preserves surrounding CSS', () => {
@@ -159,11 +160,13 @@ describe('themeVariablesPlugin', () => {
         const css = `@import 'virtual:admin-theme-inline';`;
         const result = callTransform(plugin, css, '/app/styles.css');
         expect(result).toContain('@theme inline');
-        expect(result).toContain('--color-background: var(--background);');
+        // OrsunTech fork: background is left to HeroUI; other colours point at --vd-*.
+        expect(result).not.toContain('--color-background:');
+        expect(result).toContain('--color-card: var(--vd-card);');
         expect(result).toContain('--radius-sm:');
         expect(result).toContain('--shadow-sm:');
         expect(result).toContain('--font-sans: var(--font-sans);');
-        expect(result).toContain('--color-dev-mode: var(--dev-mode);');
+        expect(result).toContain('--color-dev-mode: var(--vd-dev-mode);');
         expect(result).toContain('--color-vendure-brand: #17c1ff;');
     });
 
@@ -743,21 +746,14 @@ describe('dashboardTailwindSourcePlugin', () => {
                 css,
                 '/some/app/extension-tailwind.css',
             );
-            expect(result.code).toContain(
-                `@source '${path.join(packageRoot, 'dist/bundle')}'`,
-            );
+            expect(result.code).toContain(`@source '${path.join(packageRoot, 'dist/bundle')}'`);
         });
 
         it('does NOT add bundle @source when transforming the regular styles.css (only extension-tailwind.css)', async () => {
             const packageRoot = '/fake/dashboard';
             const plugin = setupBundlePlugin([], packageRoot);
             const css = `@tailwind utilities;\n${markerComment}\n`;
-            const result = await callTransformWithContext(
-                plugin,
-                {},
-                css,
-                '/some/app/styles.css',
-            );
+            const result = await callTransformWithContext(plugin, {}, css, '/some/app/styles.css');
             // Bundle source dir should not appear; styles.css is the source-mode entry
             expect(result.code).not.toContain('dist/bundle');
         });
@@ -786,11 +782,7 @@ describe('bundleEntryPlugin', () => {
      * This helper extracts the actual handler so we can call it consistently
      * with how Vite would.
      */
-    function callBundleEntryTransform(
-        plugin: Plugin,
-        html: string,
-        ctx: { filename: string },
-    ) {
+    function callBundleEntryTransform(plugin: Plugin, html: string, ctx: { filename: string }) {
         const hook = plugin.transformIndexHtml as
             | ((html: string, ctx: { filename: string }) => any)
             | { order?: 'pre' | 'post'; handler: (html: string, ctx: { filename: string }) => any };
@@ -875,9 +867,7 @@ describe('viteConfigPlugin: useExperimentalBundle', () => {
         const plugin = viteConfigPlugin({ packageRoot, useExperimentalBundle: true });
         const result = callConfig(plugin, {}, { command: 'serve' });
         const aliases = result.resolve.alias as Record<string, string>;
-        expect(aliases['@vendure/dashboard']).toBe(
-            path.resolve(packageRoot, './dist/bundle/lib.js'),
-        );
+        expect(aliases['@vendure/dashboard']).toBe(path.resolve(packageRoot, './dist/bundle/lib.js'));
     });
 
     it('with flag: still keeps @/vdb and @/graphql aliases', () => {
