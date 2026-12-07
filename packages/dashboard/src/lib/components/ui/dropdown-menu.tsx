@@ -108,7 +108,9 @@ function focusItem(container: HTMLElement | null, which: 'first' | 'last' | 'nex
         return;
     }
     const items = Array.from(container.querySelectorAll<HTMLElement>(ITEM_SELECTOR)).filter(
-        el => el.getAttribute('aria-disabled') !== 'true' && el.closest('[data-slot="dropdown-menu-content"]') === container,
+        el =>
+            el.getAttribute('aria-disabled') !== 'true' &&
+            el.closest('[data-slot="dropdown-menu-content"]') === container,
     );
     if (!items.length) {
         return;
@@ -174,14 +176,20 @@ function MenuSurface({
                 role="menu"
                 tabIndex={-1}
                 data-slot={slot}
-                className={cn('menu max-h-[min(70vh,var(--available-height,70vh))] min-w-32 overflow-y-auto p-1.5 outline-none', className)}
+                className={cn(
+                    'menu max-h-[min(70vh,var(--available-height,70vh))] min-w-32 overflow-y-auto p-1.5 outline-none',
+                    className,
+                )}
                 onKeyDown={event => {
                     onKeyDown?.(event);
                     // Keys from a nested overlay (submenu, alert dialog) bubble here through React portals.
                     if (event.defaultPrevented || !event.currentTarget.contains(event.target as Node)) {
                         return;
                     }
-                    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) {
+                    if (
+                        event.target instanceof HTMLInputElement ||
+                        event.target instanceof HTMLTextAreaElement
+                    ) {
                         return;
                     }
                     const keys: Record<string, 'first' | 'last' | 'next' | 'prev'> = {
@@ -194,8 +202,13 @@ function MenuSurface({
                     if (move) {
                         event.preventDefault();
                         const container = event.currentTarget;
-                        const insideItem = container.contains(document.activeElement) && document.activeElement !== container;
-                        focusItem(container, insideItem ? move : move === 'prev' ? 'last' : move === 'next' ? 'first' : move);
+                        const insideItem =
+                            container.contains(document.activeElement) &&
+                            document.activeElement !== container;
+                        focusItem(
+                            container,
+                            insideItem ? move : move === 'prev' ? 'last' : move === 'next' ? 'first' : move,
+                        );
                     } else if (event.key === 'Escape') {
                         event.preventDefault();
                         event.stopPropagation();
@@ -213,7 +226,13 @@ function MenuSurface({
     );
 }
 
-function DropdownMenuContent({ align = 'start', side = 'bottom', sideOffset = 4, alignOffset = 0, ...props }: MenuContentProps) {
+function DropdownMenuContent({
+    align = 'start',
+    side = 'bottom',
+    sideOffset = 4,
+    alignOffset = 0,
+    ...props
+}: MenuContentProps) {
     const menu = useMenuState();
     if (!menu) {
         return null;
@@ -232,10 +251,21 @@ function DropdownMenuContent({ align = 'start', side = 'bottom', sideOffset = 4,
 }
 
 function DropdownMenuGroup({ className, ...props }: React.ComponentProps<'div'>) {
-    return <div role="group" data-slot="dropdown-menu-group" className={cn('flex flex-col gap-1', className)} {...props} />;
+    return (
+        <div
+            role="group"
+            data-slot="dropdown-menu-group"
+            className={cn('flex flex-col gap-1', className)}
+            {...props}
+        />
+    );
 }
 
-function DropdownMenuLabel({ className, inset, ...props }: React.ComponentProps<'div'> & { inset?: boolean }) {
+function DropdownMenuLabel({
+    className,
+    inset,
+    ...props
+}: React.ComponentProps<'div'> & { inset?: boolean }) {
     return (
         <div
             data-slot="dropdown-menu-label"
@@ -288,7 +318,11 @@ function useItemProps({
         onPointerMove: (event: React.PointerEvent<any>) => {
             onPointerMove?.(event);
             // Hover moves focus, as in Base UI, so the keyboard continues from the hovered row.
-            if (!disabled && event.pointerType !== 'touch' && document.activeElement !== event.currentTarget) {
+            if (
+                !disabled &&
+                event.pointerType !== 'touch' &&
+                document.activeElement !== event.currentTarget
+            ) {
                 (event.currentTarget as HTMLElement).focus({ preventScroll: true });
             }
         },
@@ -346,7 +380,12 @@ function DropdownMenuCheckboxItem({
         },
     });
     return (
-        <div {...itemProps} role="menuitemcheckbox" aria-checked={!!checked} data-slot="dropdown-menu-checkbox-item">
+        <div
+            {...itemProps}
+            role="menuitemcheckbox"
+            aria-checked={!!checked}
+            data-slot="dropdown-menu-checkbox-item"
+        >
             <span className="menu-item__indicator" data-slot="menu-item-indicator">
                 {checked ? <CheckIcon className="size-4" /> : null}
             </span>
@@ -360,11 +399,19 @@ function DropdownMenuRadioGroup({
     onValueChange,
     className,
     ...props
-}: Omit<React.ComponentProps<'div'>, 'onChange'> & { value?: unknown; onValueChange?: (value: any, details: any) => void }) {
+}: Omit<React.ComponentProps<'div'>, 'onChange'> & {
+    value?: unknown;
+    onValueChange?: (value: any, details: any) => void;
+}) {
     const ctx = React.useMemo(() => ({ value, onValueChange }), [value, onValueChange]);
     return (
         <MenuRadioGroupContext.Provider value={ctx}>
-            <div role="group" data-slot="dropdown-menu-radio-group" className={cn('flex flex-col gap-1', className)} {...props} />
+            <div
+                role="group"
+                data-slot="dropdown-menu-radio-group"
+                className={cn('flex flex-col gap-1', className)}
+                {...props}
+            />
         </MenuRadioGroupContext.Provider>
     );
 }
@@ -432,14 +479,23 @@ function DropdownMenuSubTrigger({ className, inset, children, ...props }: ItemPr
             }}
         >
             {children}
-            <span className="menu-item__indicator menu-item__indicator--submenu" data-slot="submenu-indicator">
+            <span
+                className="menu-item__indicator menu-item__indicator--submenu"
+                data-slot="submenu-indicator"
+            >
                 <ChevronRightIcon />
             </span>
         </div>
     );
 }
 
-function DropdownMenuSubContent({ align = 'start', side = 'right', sideOffset = 0, alignOffset = -3, ...props }: MenuContentProps) {
+function DropdownMenuSubContent({
+    align = 'start',
+    side = 'right',
+    sideOffset = 0,
+    alignOffset = -3,
+    ...props
+}: MenuContentProps) {
     const sub = useMenuState();
     if (!sub) {
         return null;

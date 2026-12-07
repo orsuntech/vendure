@@ -67,7 +67,10 @@ function SheetContent({
                 >
                     {/* `drawer-body` keeps HeroUI's drag-to-dismiss off the content, so text selection, sliders and
                         drag-and-drop inside a sheet behave normally; the panel still closes from outside or Escape. */}
-                    <div data-slot="drawer-body" className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto">
+                    <div
+                        data-slot="drawer-body"
+                        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto"
+                    >
                         {children}
                     </div>
                     {showCloseButton ? (
@@ -84,21 +87,52 @@ function SheetContent({
 }
 
 function SheetHeader({ className, ...props }: DivProps) {
-    return <Drawer.Header data-slot="sheet-header" className={cn('flex flex-col gap-1.5 p-4', className)} {...props} />;
+    return (
+        <Drawer.Header
+            data-slot="sheet-header"
+            className={cn('flex flex-col gap-1.5 p-4', className)}
+            {...props}
+        />
+    );
 }
 
 function SheetFooter({ className, ...props }: DivProps) {
-    return <Drawer.Footer data-slot="sheet-footer" className={cn('mt-auto flex flex-col gap-2 p-4', className)} {...props} />;
+    return (
+        <Drawer.Footer
+            data-slot="sheet-footer"
+            className={cn('mt-auto flex flex-col gap-2 p-4', className)}
+            {...props}
+        />
+    );
 }
 
 function SheetTitle({ className, ...props }: React.ComponentProps<'h2'>) {
     return (
-        <Drawer.Heading data-slot="sheet-title" className={cn('text-foreground font-medium', className)} {...props} />
+        <Drawer.Heading
+            data-slot="sheet-title"
+            className={cn('text-foreground font-medium', className)}
+            {...props}
+        />
     );
 }
 
 function SheetDescription({ className, ...props }: React.ComponentProps<'p'>) {
-    return <p data-slot="sheet-description" className={cn('text-muted-foreground text-sm', className)} {...props} />;
+    return (
+        <p
+            data-slot="sheet-description"
+            className={cn('text-muted-foreground text-sm', className)}
+            {...props}
+        />
+    );
 }
 
-export { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger };
+export {
+    Sheet,
+    SheetClose,
+    SheetContent,
+    SheetDescription,
+    SheetFooter,
+    SheetHeader,
+    SheetTitle,
+    SheetTrigger,
+};

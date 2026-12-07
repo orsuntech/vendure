@@ -2,7 +2,7 @@ import { SelectAdapterContext } from '@/vdb/components/ui/overlay-context.js';
 import { changeDetails, isOutsideOverlayTarget, toPlacement } from '@/vdb/components/ui/overlay-slot.js';
 import { useSelectAdapter } from '@/vdb/hooks/use-overlay-context.js';
 import { cn } from '@/vdb/lib/utils.js';
-import { Header, ListBox, Select as HeroSelect, Separator } from '@heroui/react';
+import { Header, Select as HeroSelect, ListBox, Separator } from '@heroui/react';
 import * as React from 'react';
 
 /**
@@ -163,12 +163,20 @@ function SelectValue({
     const { items, selectedKey, valuesByKey } = useSelectAdapter();
     return (
         <HeroSelect.Value data-slot="select-value" className={cn('line-clamp-1', className)} {...props}>
-            {({ isPlaceholder, defaultChildren }: { isPlaceholder: boolean; defaultChildren: React.ReactNode }) => {
+            {({
+                isPlaceholder,
+                defaultChildren,
+            }: {
+                isPlaceholder: boolean;
+                defaultChildren: React.ReactNode;
+            }) => {
                 if (isPlaceholder || selectedKey == null) {
                     return placeholder ?? null;
                 }
                 if (typeof children === 'function') {
-                    return children(valuesByKey?.has(selectedKey) ? valuesByKey.get(selectedKey) : selectedKey);
+                    return children(
+                        valuesByKey?.has(selectedKey) ? valuesByKey.get(selectedKey) : selectedKey,
+                    );
                 }
                 if (children !== undefined) {
                     return children;
@@ -255,7 +263,13 @@ function SelectGroup({ children, className, ...props }: { children?: React.React
 }
 
 function SelectLabel({ className, ...props }: React.ComponentProps<'header'>) {
-    return <Header data-slot="select-label" className={cn('text-muted-foreground px-2 py-1.5 text-xs', className)} {...props} />;
+    return (
+        <Header
+            data-slot="select-label"
+            className={cn('text-muted-foreground px-2 py-1.5 text-xs', className)}
+            {...props}
+        />
+    );
 }
 
 function SelectSeparator({ className, ...props }: { className?: string; [key: string]: any }) {

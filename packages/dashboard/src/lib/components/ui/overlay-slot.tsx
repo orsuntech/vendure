@@ -10,7 +10,8 @@ import * as React from 'react';
 type AnyProps = Record<string, any>;
 
 /** A Base UI style `render` prop: an element to render as, or a function of the merged props. */
-export type SlotRender = React.ReactElement | ((props: AnyProps, state: AnyProps) => React.ReactElement) | undefined;
+export type SlotRender =
+    React.ReactElement | ((props: AnyProps, state: AnyProps) => React.ReactElement) | undefined;
 
 export function mergeRefs<T>(...refs: Array<React.Ref<T> | undefined | null>): React.RefCallback<T> {
     return (node: T | null) => {

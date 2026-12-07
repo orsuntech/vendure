@@ -93,7 +93,10 @@ function TooltipTrigger({
         if (wait <= 0) {
             state.setOpen(next, next ? 'trigger-hover' : 'trigger-leave');
         } else {
-            timer.current = setTimeout(() => state.setOpen(next, next ? 'trigger-hover' : 'trigger-leave'), wait);
+            timer.current = setTimeout(
+                () => state.setOpen(next, next ? 'trigger-hover' : 'trigger-leave'),
+                wait,
+            );
         }
     };
     const openDelay = triggerDelay ?? state?.delay ?? 600;

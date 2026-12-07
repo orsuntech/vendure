@@ -1,3 +1,4 @@
+import { Button } from '@/vdb/components/ui/button.js';
 import { DialogStateContext } from '@/vdb/components/ui/overlay-context.js';
 import {
     isOutsideOverlayTarget,
@@ -9,7 +10,6 @@ import {
 } from '@/vdb/components/ui/overlay-slot.js';
 import { useDialogState } from '@/vdb/hooks/use-overlay-context.js';
 import { cn } from '@/vdb/lib/utils.js';
-import { Button } from '@/vdb/components/ui/button.js';
 import { Modal } from '@heroui/react';
 import { Trans, useLingui } from '@lingui/react/macro';
 import * as React from 'react';
@@ -58,7 +58,14 @@ interface TriggerProps {
     [key: string]: any;
 }
 
-function DialogTrigger({ render, nativeButton: _nativeButton, children, onClick, ref, ...props }: TriggerProps) {
+function DialogTrigger({
+    render,
+    nativeButton: _nativeButton,
+    children,
+    onClick,
+    ref,
+    ...props
+}: TriggerProps) {
     const state = useDialogState();
     return renderSlot(
         render,
@@ -160,7 +167,9 @@ function DialogContent({
 }
 
 function DialogHeader({ className, ...props }: DivProps) {
-    return <Modal.Header data-slot="dialog-header" className={cn('flex flex-col gap-2', className)} {...props} />;
+    return (
+        <Modal.Header data-slot="dialog-header" className={cn('flex flex-col gap-2', className)} {...props} />
+    );
 }
 
 function DialogFooter({
