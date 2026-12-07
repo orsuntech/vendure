@@ -37,15 +37,13 @@ function LoginPage() {
     const isVerifying = isLoading || auth.status === 'verifying';
 
     return (
-        <div className="flex min-h-svh flex-col items-center justify-center p-6 md:p-10 bg-sidebar">
-            <div className="w-full max-w-sm md:max-w-md">
-                <LoginForm
-                    onFormSubmit={onFormSubmit}
-                    isVerifying={isVerifying}
-                    loginError={auth.authenticationError}
-                />
-                <LoginBranding />
-            </div>
-        </div>
+        <main className="orsun-auth">
+            <LoginForm
+                onFormSubmit={onFormSubmit}
+                isVerifying={isVerifying}
+                loginError={auth.authenticationError}
+            />
+            <LoginBranding />
+        </main>
     );
 }

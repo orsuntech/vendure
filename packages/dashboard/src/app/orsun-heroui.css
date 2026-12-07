@@ -219,3 +219,75 @@
         }
     }
 }
+
+/*
+ * Sign-in screen (components/login/login-form.tsx), after the OrsunPay auth kit (orsunpay packages/ui
+ * `.op-auth*`, Figma "A Auth"): centred 440px card on the page background.
+ */
+@layer components {
+    .orsun-auth {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        min-block-size: 100dvh;
+        padding: 48px 16px;
+        background: var(--background);
+        color: var(--foreground);
+    }
+    .orsun-auth__main {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        inline-size: min(100%, 440px);
+    }
+    .orsun-auth__logo {
+        font-size: 22px;
+    }
+    .orsun-auth__logo .orsun-shell__mark {
+        inline-size: 28px;
+        block-size: 28px;
+        font-size: 15px;
+    }
+    .orsun-auth__card {
+        inline-size: 100%;
+        padding: 28px 24px 22px;
+        border-radius: 16px;
+        gap: 16px;
+    }
+    .orsun-auth__title {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+    }
+    .orsun-auth__desc {
+        font-size: 14px;
+        color: var(--muted);
+    }
+    .orsun-auth__form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .orsun-auth__field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .orsun-auth__password {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .orsun-auth__password > :first-child {
+        flex: 1;
+    }
+    .orsun-auth__error {
+        margin: 0;
+        font-size: 13px;
+        color: var(--danger);
+    }
+}

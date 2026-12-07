@@ -1,19 +1,13 @@
-import { Button } from '@/vdb/components/ui/button.js';
-import { Card, CardContent } from '@/vdb/components/ui/card.js';
-import { Input } from '@/vdb/components/ui/input.js';
-import { PasswordInput } from '@/vdb/components/ui/password-input.js';
+import { Button, Card, FieldError, Input, Label, Separator, TextField } from '@heroui/react';
+import { toast } from '@/vdb/components/ui/sonner.js';
 import { cn } from '@/vdb/lib/utils.js';
 import { z, zodResolver } from '@/vdb/lib/zod.js';
 import { Trans, useLingui } from '@lingui/react/macro';
-import { Loader2 } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import * as React from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { toast } from '@/vdb/components/ui/sonner.js';
 import { useLoginExtensions } from '../../framework/extension-api/use-login-extensions.js';
-import { LogoMark } from '../shared/logo-mark.js';
-import { Form } from '../ui/form.js';
-import { Field, FieldError } from '../ui/field.js';
-import { Separator } from '../ui/separator.js';
+import { OrsunWordmark } from '../shared/orsun-wordmark.js';
 
 export type LoginFormProps = Readonly<
     {
@@ -28,9 +22,15 @@ const formSchema = z.object({
     password: z.string().min(1),
 });
 
+/**
+ * OrsunTech fork: the sign-in screen as the OrsunPay auth card (orsunpay `packages/ui` AuthKit / Figma "A Auth"):
+ * HeroUI `Card`, `TextField` + `Label` + `Input`, primary `Button` with a pending state. Login extensions (logo,
+ * beforeForm, afterForm) keep working; the server error still goes to a toast and is also shown inline.
+ */
 export function LoginForm({ className, onFormSubmit, isVerifying, loginError, ...props }: LoginFormProps) {
     const loginExtensions = useLoginExtensions();
     const { t } = useLingui();
+    const [passwordShown, setPasswordShown] = React.useState(false);
 
     React.useEffect(() => {
         if (loginError && !isVerifying) {
@@ -47,73 +47,124 @@ export function LoginForm({ className, onFormSubmit, isVerifying, loginError, ..
     });
 
     return (
-        <div className={cn('flex flex-col items-center gap-6', className)} {...props}>
+        <div className={cn('orsun-auth__main', className)} {...props}>
             {loginExtensions.logo ? (
                 <loginExtensions.logo.component />
             ) : (
-                <LogoMark className="text-primary h-8 w-auto" />
+                <OrsunWordmark className="orsun-auth__logo" />
             )}
-            <Card className="w-full">
-                <CardContent className="pt-6">
-                    <Form {...form}>
-                        <form
-                            className="flex flex-col items-center gap-6"
-                            onSubmit={form.handleSubmit(data => onFormSubmit?.(data.username, data.password))}
-                        >
-                            {loginExtensions.beforeForm ? (
-                                <div className="w-full">
-                                    <loginExtensions.beforeForm.component />
-                                </div>
-                            ) : (
-                                <div className="flex flex-col items-center text-center gap-2">
-                                    <h1 className="text-2xl font-semibold tracking-tight">
-                                        <Trans>Welcome to Vendure</Trans>
-                                    </h1>
-                                    <p className="text-sm text-muted-foreground">
-                                        <Trans>Sign in to access the admin dashboard</Trans>
-                                    </p>
-                                </div>
+            <Card className="orsun-auth__card">
+                {loginExtensions.beforeForm ? (
+                    <loginExtensions.beforeForm.component />
+                ) : (
+                    <Card.Header className="gap-1 p-0">
+                        <Card.Title className="orsun-auth__title">
+                            <Trans>Sign in</Trans>
+                        </Card.Title>
+                        <Card.Description className="orsun-auth__desc">
+                            <Trans>One admin for every OrsunTech store</Trans>
+                        </Card.Description>
+                    </Card.Header>
+                )}
+                <Card.Content className="p-0">
+                    <form
+                        className="orsun-auth__form"
+                        noValidate
+                        onSubmit={form.handleSubmit(data => onFormSubmit?.(data.username, data.password))}
+                    >
+                        <Controller
+                            control={form.control}
+                            name="username"
+                            render={({ field, fieldState }) => (
+                                <TextField
+                                    className="orsun-auth__field"
+                                    name={field.name}
+                                    value={field.value}
+                                    onChange={field.onChange}
+                                    onBlur={field.onBlur}
+                                    isInvalid={fieldState.invalid}
+                                    isDisabled={isVerifying}
+                                    autoComplete="username"
+                                >
+                                    <Label>
+                                        <Trans>Username or email</Trans>
+                                    </Label>
+                                    <Input
+                                        id="field-username"
+                                        ref={field.ref}
+                                        autoCapitalize="none"
+                                        spellCheck={false}
+                                        className="w-full"
+                                    />
+                                    <FieldError>
+                                        <Trans>Enter your username or email</Trans>
+                                    </FieldError>
+                                </TextField>
                             )}
-                            <div className="grid gap-4 w-full">
-                                <Controller
-                                    control={form.control}
-                                    name="username"
-                                    render={({ field, fieldState }) => (
-                                        <Field data-invalid={fieldState.invalid || undefined}>
-                                            <Input {...field} id="field-username" placeholder={t`Email`} aria-invalid={fieldState.invalid || undefined} />
-                                            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                                        </Field>
-                                    )}
-                                />
-                                <Controller
-                                    control={form.control}
-                                    name="password"
-                                    render={({ field, fieldState }) => (
-                                        <Field data-invalid={fieldState.invalid || undefined}>
-                                            <PasswordInput {...field} id="field-password" placeholder={t`Password`} aria-invalid={fieldState.invalid || undefined} />
-                                            {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                                        </Field>
-                                    )}
-                                />
-                                <Button type="submit" className="w-full" disabled={isVerifying}>
-                                    {isVerifying && (
-                                        <>
-                                            <Loader2 className="animate-spin" />
-                                            Please wait
-                                        </>
-                                    )}
-                                    {!isVerifying && <Trans>Sign in</Trans>}
-                                </Button>
-                            </div>
-                            {loginExtensions.afterForm && (
-                                <>
-                                    <Separator className="w-full" />
-                                    <loginExtensions.afterForm.component />
-                                </>
+                        />
+                        <Controller
+                            control={form.control}
+                            name="password"
+                            render={({ field, fieldState }) => (
+                                <TextField
+                                    className="orsun-auth__field"
+                                    name={field.name}
+                                    type={passwordShown ? 'text' : 'password'}
+                                    value={field.value}
+                                    onChange={field.onChange}
+                                    onBlur={field.onBlur}
+                                    isInvalid={fieldState.invalid}
+                                    isDisabled={isVerifying}
+                                    autoComplete="current-password"
+                                >
+                                    <Label>
+                                        <Trans>Password</Trans>
+                                    </Label>
+                                    <div className="orsun-auth__password">
+                                        <Input
+                                            id="field-password"
+                                            ref={field.ref}
+                                            spellCheck={false}
+                                            className="w-full"
+                                        />
+                                        <Button
+                                            type="button"
+                                            variant="ghost"
+                                            size="sm"
+                                            isIconOnly
+                                            aria-label={passwordShown ? t`Hide password` : t`Show password`}
+                                            aria-pressed={passwordShown}
+                                            onPress={() => setPasswordShown(s => !s)}
+                                        >
+                                            {passwordShown ? (
+                                                <EyeOff className="size-4" aria-hidden />
+                                            ) : (
+                                                <Eye className="size-4" aria-hidden />
+                                            )}
+                                        </Button>
+                                    </div>
+                                    <FieldError>
+                                        <Trans>Enter your password</Trans>
+                                    </FieldError>
+                                </TextField>
                             )}
-                        </form>
-                    </Form>
-                </CardContent>
+                        />
+                        {loginError && !isVerifying ? (
+                            <p className="orsun-auth__error" role="alert">
+                                {loginError}
+                            </p>
+                        ) : null}
+                        <Button type="submit" variant="primary" fullWidth isPending={isVerifying}>
+                            {isVerifying ? <Trans>Signing in…</Trans> : <Trans>Sign in</Trans>}
+                        </Button>
+                    </form>
+                </Card.Content>
+                {loginExtensions.afterForm ? (
+                    <>
+                        <Separator />
+                        <loginExtensions.afterForm.component />
+                    </>
+                ) : null}
             </Card>
         </div>
     );

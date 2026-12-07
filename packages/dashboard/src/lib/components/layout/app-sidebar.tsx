@@ -4,20 +4,14 @@ import { NavUser } from '@/vdb/components/layout/nav-user.js';
 import { getNavMenuConfig } from '@/vdb/framework/nav-menu/nav-menu-extensions.js';
 import * as React from 'react';
 import { ChannelSwitcher } from './channel-switcher.js';
+import { OrsunWordmark } from '../shared/orsun-wordmark.js';
 
 /**
  * OrsunTech fork: admin wordmark in the sidebar header. One admin for every store, so it carries the group
  * name, not a store brand; the store is the channel switcher right below it.
  */
 export function ShellWordmark() {
-    return (
-        <span className="orsun-shell__wordmark" data-sidebar="label">
-            <span className="orsun-shell__mark" aria-hidden>
-                O
-            </span>
-            <span className="orsun-shell__name">OrsunTech</span>
-        </span>
-    );
+    return <OrsunWordmark data-sidebar="label" />;
 }
 
 function SidebarParts({ idSuffix }: Readonly<{ idSuffix: string }>) {
