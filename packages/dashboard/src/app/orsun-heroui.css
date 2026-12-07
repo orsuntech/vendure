@@ -48,6 +48,8 @@
         --field-placeholder: #7a7a75;
         --field-border: #c9c9c5;
         --field-border-width: 1px;
+        /* OrsunPay radius.md for every control. */
+        --field-radius: 8px;
 
         --radius: 0.5rem;
         --border-width: 1px;
@@ -66,19 +68,20 @@
         --surface-tertiary-foreground: #f7f7f6;
         --overlay: #20211f;
         --overlay-foreground: #f7f7f6;
-        --muted: #a3a39e;
+        --muted: #c9c9c5;
         --default: #2d2d2a;
         --default-foreground: #f7f7f6;
-        --border: #2d2d2a;
-        --separator: #2d2d2a;
+        --border: #44443f;
+        --separator: #44443f;
         --link: #f7f7f6;
         /* HeroUI's dark theme drops the field border to 0 and the field matches the card: keep both visible. */
         --field-background: #141412;
         --field-foreground: #f7f7f6;
         --field-placeholder: #7a7a75;
-        --field-border: #44443f;
+        --field-border: #5c5c57;
         --field-border-width: 1px;
-        --accent: #ffcc00;
+        --field-radius: 8px;
+        --accent: #ffd21a;
         --accent-foreground: #20211f;
         --accent-soft: color-mix(in oklab, #ffcc00 18%, transparent);
         --accent-soft-foreground: #ffdd3d;
@@ -158,12 +161,83 @@
         background: transparent;
     }
 
-    /* Figma C-0 rhythm: 36px rows, 14px labels. */
+    /*
+     * OrsunPay console frame (orsunpay packages/ui `.op-shell` + Figma C-0/C-2, 1440 frames):
+     * 256px sidebar on a near-white panel with a hairline edge, 56px topbar with a bottom rule,
+     * full-width workspace with 24px gutters, one soft yellow glow top-centre-right.
+     */
+    .orsun-shell {
+        --sidebar-width: 256px;
+        --sidebar-width-collapsed: 64px;
+        --navbar-height: 56px;
+        position: relative;
+        isolation: isolate;
+        background-color: var(--background);
+    }
+    .orsun-shell::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image:
+            radial-gradient(46% 56% at 60% 2%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 74%),
+            radial-gradient(36% 40% at 0% 92%, color-mix(in oklab, var(--accent) 8%, transparent), transparent 72%);
+    }
+    .dark .orsun-shell::before {
+        background-image:
+            radial-gradient(42% 46% at 62% 4%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 72%),
+            radial-gradient(38% 34% at 2% 100%, color-mix(in oklab, var(--accent) 4%, transparent), transparent 72%);
+    }
+    .orsun-shell .sidebar__provider,
+    .orsun-shell .app-layout__body,
+    .orsun-shell .app-layout__main {
+        background: transparent;
+    }
+    .orsun-shell .sidebar {
+        background: color-mix(in oklab, var(--surface) 72%, transparent);
+        border-inline-end: 1px solid var(--border);
+        -webkit-backdrop-filter: blur(16px) saturate(1.2);
+        backdrop-filter: blur(16px) saturate(1.2);
+    }
+    .orsun-shell .orsun-shell__navbar {
+        block-size: var(--navbar-height);
+        background: color-mix(in oklab, var(--surface) 72%, transparent);
+        border-block-end: 1px solid var(--border);
+        -webkit-backdrop-filter: blur(16px) saturate(1.2);
+        backdrop-filter: blur(16px) saturate(1.2);
+    }
+    .orsun-shell .orsun-shell__navbar .navbar__header {
+        block-size: var(--navbar-height);
+        min-block-size: var(--navbar-height);
+        padding-inline: 24px;
+        gap: 12px;
+    }
+    .orsun-shell__main {
+        inline-size: 100%;
+        padding: 8px 8px 24px;
+    }
+
+    /* Figma C-0 rhythm: 40px rows on a 44px pitch, 15px labels, 8px radius. */
+    .orsun-shell .sidebar__menu {
+        --sidebar-menu-row-gap: 4px;
+        row-gap: 4px;
+    }
     .orsun-shell .sidebar__menu-item-content {
-        min-block-size: 36px;
+        min-block-size: 40px;
+        padding-inline: 10px;
+        gap: 12px;
+        border-radius: 8px;
     }
     .orsun-shell .sidebar__menu-label {
-        font-size: 14px;
+        font-size: 15px;
+    }
+    .orsun-shell .sidebar__group-label {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: var(--muted);
     }
 
     /* Current nav item: solid accent fill, as in the OrsunPay Figma (C-0), not Pro's neutral tint. */
@@ -208,6 +282,12 @@
         border-radius: 12px;
     }
     @media (max-width: 768px) {
+        .orsun-shell .orsun-shell__navbar .navbar__header {
+            padding-inline: 12px;
+        }
+        .orsun-shell__main {
+            padding: 0 0 16px;
+        }
         .orsun-shell__crumbs li:not(:last-child) {
             display: none;
         }
@@ -219,6 +299,79 @@
         .orsun-shell__search kbd {
             display: none;
         }
+    }
+}
+
+/*
+ * Data tables (HeroUI Table / Pro DataGrid) as the OrsunPay console draws them (Figma C-2 Transactions):
+ * one white card with a hairline border and 12px radius, a quiet #f8f8f7 header with 13px labels and no
+ * column ticks, 44px body rows, 32px thumbnails.
+ */
+@layer components {
+    .orsun-shell .table-root--primary {
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        overflow: hidden;
+    }
+    .orsun-shell .table__header {
+        background: color-mix(in oklab, var(--surface-secondary) 45%, var(--surface));
+        border-block-end: 1px solid var(--border);
+    }
+    .orsun-shell .table__column {
+        padding-block: 11px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+    }
+    .orsun-shell .table__column::after {
+        content: none;
+    }
+    .orsun-shell .table__cell {
+        padding-block: 8px;
+        font-size: 14px;
+        border-block-end: 1px solid var(--border);
+    }
+    .orsun-shell .table__row:last-child .table__cell {
+        border-block-end: 0;
+    }
+    .orsun-shell .table__cell img.rounded-sm {
+        inline-size: 32px;
+        block-size: 32px;
+        border-radius: 6px;
+        object-fit: cover;
+    }
+    .orsun-shell .button {
+        border-radius: 8px;
+    }
+
+    /*
+     * Detail-page blocks as OrsunPay `.op-section` (Figma C-4 Customer): white card, hairline border, 12px radius,
+     * no drop shadow; a titled block gets a 16px header with a rule under it.
+     */
+    .orsun-shell .card--default {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: none;
+        padding-block: 20px;
+        gap: 20px;
+    }
+    .orsun-shell .card--default:has(> .card__header .card__title) {
+        padding-block-start: 0;
+    }
+    .orsun-shell .card--default > .card__header:has(.card__title) {
+        padding-block: 16px;
+        padding-inline: 20px;
+        border-block-end: 1px solid var(--border);
+    }
+    .orsun-shell .card--default > .card__header .card__title {
+        font-size: 15px;
+        font-weight: 600;
+    }
+    .orsun-shell .card--default > .card__content,
+    .orsun-shell .card--default > .card__footer {
+        padding-inline: 20px;
     }
 }
 

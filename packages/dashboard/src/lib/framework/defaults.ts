@@ -1,7 +1,41 @@
 import { registerAlert } from '@/vdb/framework/alert/alert-extensions.js';
 import { searchIndexBufferAlert } from '@/vdb/framework/alert/search-index-buffer-alert/search-index-buffer-alert.js';
 import { setNavMenuConfig } from '@/vdb/framework/nav-menu/nav-menu-extensions.js';
-import { ChartLine, Percent, Settings2, ShoppingBag, Tags, Terminal, Users } from 'lucide-react';
+import {
+    BadgePercent,
+    Boxes,
+    CalendarClock,
+    ChartLine,
+    CreditCard,
+    Database,
+    FolderOpen,
+    FolderTree,
+    Globe,
+    Image,
+    KeyRound,
+    Landmark,
+    ListChecks,
+    ListTree,
+    Map,
+    Network,
+    Package,
+    Percent,
+    Receipt,
+    Settings2,
+    ShieldCheck,
+    ShoppingBag,
+    SlidersHorizontal,
+    Store,
+    Tag,
+    Tags,
+    Terminal,
+    Truck,
+    UserCog,
+    UserRound,
+    Users,
+    UsersRound,
+    Warehouse,
+} from 'lucide-react';
 
 import { LatestOrdersWidget } from './dashboard-widget/latest-orders-widget/index.js';
 import { MetricsWidget } from './dashboard-widget/metrics-widget/index.js';
@@ -28,6 +62,7 @@ export function registerDefaults() {
                 items: [
                     {
                         id: 'products',
+                        icon: Package,
                         title: /* i18n*/ 'Products',
                         url: '/products',
                         order: 100,
@@ -35,6 +70,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'product-variants',
+                        icon: Boxes,
                         title: /* i18n*/ 'Product Variants',
                         url: '/product-variants',
                         order: 200,
@@ -42,6 +78,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'option-groups',
+                        icon: ListTree,
                         title: /* i18n*/ 'Option Groups',
                         url: '/option-groups',
                         order: 250,
@@ -49,6 +86,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'facets',
+                        icon: Tag,
                         title: /* i18n*/ 'Facets',
                         url: '/facets',
                         order: 300,
@@ -56,6 +94,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'collections',
+                        icon: FolderTree,
                         title: /* i18n*/ 'Collections',
                         url: '/collections',
                         order: 400,
@@ -63,6 +102,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'assets',
+                        icon: Image,
                         title: /* i18n*/ 'Assets',
                         url: '/assets',
                         order: 500,
@@ -79,6 +119,7 @@ export function registerDefaults() {
                 items: [
                     {
                         id: 'orders',
+                        icon: Receipt,
                         title: /* i18n*/ 'Orders',
                         url: '/orders',
                         order: 100,
@@ -95,6 +136,7 @@ export function registerDefaults() {
                 items: [
                     {
                         id: 'customers',
+                        icon: UserRound,
                         title: /* i18n*/ 'Customers',
                         url: '/customers',
                         order: 100,
@@ -102,6 +144,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'customer-groups',
+                        icon: UsersRound,
                         title: /* i18n*/ 'Customer Groups',
                         url: '/customer-groups',
                         order: 200,
@@ -118,6 +161,7 @@ export function registerDefaults() {
                 items: [
                     {
                         id: 'promotions',
+                        icon: BadgePercent,
                         title: /* i18n*/ 'Promotions',
                         url: '/promotions',
                         order: 100,
@@ -134,6 +178,7 @@ export function registerDefaults() {
                 items: [
                     {
                         id: 'job-queue',
+                        icon: ListChecks,
                         title: /* i18n*/ 'Job Queue',
                         url: '/job-queue',
                         order: 100,
@@ -141,6 +186,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'scheduled-tasks',
+                        icon: CalendarClock,
                         title: /* i18n*/ 'Scheduled Tasks',
                         url: '/scheduled-tasks',
                         order: 300,
@@ -148,6 +194,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'settings-store',
+                        icon: Database,
                         title: /* i18n*/ 'Settings Store',
                         url: '/settings-store',
                         order: 400,
@@ -155,6 +202,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'api-keys',
+                        icon: KeyRound,
                         title: /* i18n*/ 'API Keys',
                         url: '/api-keys',
                         order: 550,
@@ -171,6 +219,7 @@ export function registerDefaults() {
                 items: [
                     {
                         id: 'sellers',
+                        icon: Store,
                         title: /* i18n*/ 'Sellers',
                         url: '/sellers',
                         order: 100,
@@ -178,6 +227,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'channels',
+                        icon: Network,
                         title: /* i18n*/ 'Channels',
                         url: '/channels',
                         order: 200,
@@ -185,6 +235,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'stock-locations',
+                        icon: Warehouse,
                         title: /* i18n*/ 'Stock Locations',
                         url: '/stock-locations',
                         order: 300,
@@ -192,6 +243,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'administrators',
+                        icon: UserCog,
                         title: /* i18n*/ 'Administrators',
                         url: '/administrators',
                         order: 400,
@@ -199,6 +251,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'roles',
+                        icon: ShieldCheck,
                         title: /* i18n*/ 'Roles',
                         url: '/roles',
                         order: 500,
@@ -206,6 +259,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'shipping-methods',
+                        icon: Truck,
                         title: /* i18n*/ 'Shipping Methods',
                         url: '/shipping-methods',
                         order: 600,
@@ -213,6 +267,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'payment-methods',
+                        icon: CreditCard,
                         title: /* i18n*/ 'Payment Methods',
                         url: '/payment-methods',
                         order: 700,
@@ -220,6 +275,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'tax-categories',
+                        icon: FolderOpen,
                         title: /* i18n*/ 'Tax Categories',
                         url: '/tax-categories',
                         order: 800,
@@ -227,6 +283,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'tax-rates',
+                        icon: Landmark,
                         title: /* i18n*/ 'Tax Rates',
                         url: '/tax-rates',
                         order: 900,
@@ -234,6 +291,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'countries',
+                        icon: Globe,
                         title: /* i18n*/ 'Countries',
                         url: '/countries',
                         order: 1000,
@@ -241,6 +299,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'zones',
+                        icon: Map,
                         title: /* i18n*/ 'Zones',
                         url: '/zones',
                         order: 1100,
@@ -248,6 +307,7 @@ export function registerDefaults() {
                     },
                     {
                         id: 'global-settings',
+                        icon: SlidersHorizontal,
                         title: /* i18n*/ 'Global Settings',
                         url: '/global-settings',
                         order: 1200,

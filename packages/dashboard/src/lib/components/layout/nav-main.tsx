@@ -190,6 +190,7 @@ export function NavMain({
                                 isCurrent={isPathActive(item.url)}
                                 textValue={itemTitle}
                             >
+                                <SectionIcon section={item} title={itemTitle} />
                                 <Sidebar.MenuLabel>{itemTitle}</Sidebar.MenuLabel>
                             </Sidebar.MenuItem>
                         );
