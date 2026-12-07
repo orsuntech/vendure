@@ -27,7 +27,7 @@ export function ShippingMethodSelector({
                 eligibleShippingMethods.map(method => (
                     <Card
                         key={method.id}
-                        className={`cursor-pointer hover:bg-muted/50 transition-colors border-2 border-transparent ${
+                        className={`cursor-pointer hover:bg-vd-muted/50 transition-colors border-2 border-transparent ${
                             selectedShippingMethodId === method.id ? 'border-primary' : ''
                         }`}
                         onClick={() => onSelect(method.id)}

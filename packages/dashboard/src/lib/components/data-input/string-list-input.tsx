@@ -97,7 +97,7 @@ function SortableItem({ id, item, isDisabled, isEditing, onRemove, onEdit, onSav
                     type="button"
                     className={cn(
                         'cursor-grab active:cursor-grabbing text-muted-foreground',
-                        'hover:bg-muted rounded p-0.5',
+                        'hover:bg-vd-muted rounded p-0.5',
                     )}
                     {...attributes}
                     {...listeners}
@@ -135,7 +135,7 @@ function SortableItem({ id, item, isDisabled, isEditing, onRemove, onEdit, onSav
                     }}
                     className={cn(
                         'ml-1 rounded-full outline-none ring-offset-background text-muted-foreground',
-                        'hover:bg-muted focus:ring-2 focus:ring-ring focus:ring-offset-2',
+                        'hover:bg-vd-muted focus:ring-2 focus:ring-ring focus:ring-offset-2',
                     )}
                     aria-label={`Remove ${item}`}
                 >

@@ -63,7 +63,7 @@ export function CopyableText({ value, children, className }: Readonly<CopyableTe
             <button
                 type="button"
                 onClick={handleCopy}
-                className="p-0.5 hover:bg-muted rounded-md transition-colors text-muted-foreground hover:text-foreground"
+                className="p-0.5 hover:bg-vd-muted rounded-md transition-colors text-muted-foreground hover:text-foreground"
             >
                 {copied ? (
                     <CheckIcon className="h-3.5 w-3.5 text-success" />

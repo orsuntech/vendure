@@ -28,13 +28,13 @@ export const Playground: Story = {
                     <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
                     <NavigationMenuContent>
                         <div className="grid gap-3 p-6 w-[400px]">
-                            <NavigationMenuLink className="block p-3 rounded-md hover:bg-accent">
+                            <NavigationMenuLink className="block p-3 rounded-md hover:bg-vd-accent">
                                 <div className="font-medium">Introduction</div>
                                 <div className="text-sm text-muted-foreground">
                                     Re-usable components built using Radix UI and Tailwind CSS.
                                 </div>
                             </NavigationMenuLink>
-                            <NavigationMenuLink className="block p-3 rounded-md hover:bg-accent">
+                            <NavigationMenuLink className="block p-3 rounded-md hover:bg-vd-accent">
                                 <div className="font-medium">Installation</div>
                                 <div className="text-sm text-muted-foreground">
                                     How to install dependencies and structure your app.

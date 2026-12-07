@@ -94,7 +94,7 @@ function SortableItem({
             <div
                 ref={setNodeRef}
                 style={style}
-                className={`group relative flex items-center gap-2 p-2 border rounded-lg bg-card hover:bg-accent/50 transition-colors ${
+                className={`group relative flex items-center gap-2 p-2 border rounded-lg bg-card hover:bg-vd-accent/50 transition-colors ${
                     isDragging ? 'opacity-50 shadow-lg' : ''
                 }`}
             >
@@ -118,7 +118,7 @@ function SortableItem({
         <div
             ref={setNodeRef}
             style={style}
-            className={`group relative border rounded-lg bg-card hover:bg-accent/50 transition-colors ${
+            className={`group relative border rounded-lg bg-card hover:bg-vd-accent/50 transition-colors ${
                 isDragging ? 'opacity-50 shadow-lg' : ''
             }`}
         >
@@ -246,7 +246,7 @@ export const CustomFieldListInput = ({
 
     const containerClasses = useMemo(() => {
         const contentClasses =
-            'overflow-y-auto resize-y border-b rounded bg-muted/30 bg-background p-1 space-y-1';
+            'overflow-y-auto resize-y border-b rounded bg-vd-muted/30 bg-background p-1 space-y-1';
 
         if (itemsWithIds.length === 0) {
             return `hidden`;

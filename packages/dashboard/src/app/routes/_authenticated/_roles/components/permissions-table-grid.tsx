@@ -66,7 +66,7 @@ export function PermissionsTableGrid({
                     <TableBody>
                         {groupedPermissions.map((section, index) => (
                             <TableRow key={index} className="hover:bg-transparent">
-                                <TableCell className="bg-muted/50 p-3 align-top w-[150px] min-w-[150px] border-r">
+                                <TableCell className="bg-vd-muted/50 p-3 align-top w-[150px] min-w-[150px] border-r">
                                     <div className="space-y-2">
                                         <div className="flex items-center gap-2">
                                             <span className="font-semibold text-sm">
@@ -125,7 +125,7 @@ export function PermissionsTableGrid({
                                                         <div className="font-medium">
                                                             {i18n.t(permission.name)}
                                                         </div>
-                                                        <div className="text-accent-foreground/70 mt-1">
+                                                        <div className="text-vd-accent-foreground/70 mt-1">
                                                             {i18n.t(permission.description)}
                                                         </div>
                                                     </div>

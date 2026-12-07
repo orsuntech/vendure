@@ -1,7 +1,8 @@
-import path from 'node:path';
-
 import { brand, darkTheme, fontFamily, lightTheme, radii, shadows } from '@vendure-io/design-tokens';
+import path from 'node:path';
 import { Plugin } from 'vite';
+
+import { orsunDarkTheme, orsunLightTheme } from './orsun-theme.js';
 
 type ThemeColors = Record<string, string | undefined>;
 
@@ -79,9 +80,41 @@ const dashboardDarkExtensions: ThemeColors = {
 };
 
 const defaultVariables: ThemeVariables = {
-    light: { ...lightTheme, ...dashboardLightExtensions },
-    dark: { ...darkTheme, ...dashboardDarkExtensions },
+    light: { ...lightTheme, ...dashboardLightExtensions, ...orsunLightTheme },
+    dark: { ...darkTheme, ...dashboardDarkExtensions, ...orsunDarkTheme },
 };
+
+/**
+ * OrsunTech fork: the dashboard also loads HeroUI (`@heroui/styles`, `@heroui-pro/react`), which owns the
+ * unprefixed theme variables (`--background`, `--muted`, `--accent`, `--border`, `--radius`, ...). Two of
+ * them mean something else in the shadcn token set: `--muted` (HeroUI: text colour, shadcn: fill) and
+ * `--accent` (HeroUI: brand colour, shadcn: hover fill). So every dashboard token is emitted as
+ * `--vd-<key>`, and Tailwind maps `--color-<key>` onto it, except for the names HeroUI's theme maps itself.
+ */
+export const DASHBOARD_VAR_PREFIX = 'vd-';
+
+/** Tailwind colours HeroUI's `@theme` defines with the same meaning: the dashboard leaves them to HeroUI. */
+const HEROUI_OWNED_COLORS = new Set([
+    'background',
+    'foreground',
+    'border',
+    'success',
+    'success-foreground',
+    'warning',
+    'warning-foreground',
+]);
+
+/**
+ * Tailwind colours HeroUI's `@theme` defines with another meaning. The dashboard's meaning moves to
+ * `--color-vd-<key>` (dashboard source uses `bg-vd-muted`, `bg-vd-accent`, ...). `bg-muted` keeps the
+ * dashboard fill through `--background-color-muted` (Tailwind resolves it before `--color-muted`), so
+ * `@vendure-io/ui` primitives that still use it look as before; `text-muted` is HeroUI's muted text.
+ */
+const HEROUI_CONFLICTING_COLORS = new Set(['muted', 'accent', 'accent-foreground']);
+
+function cssVarName(key: string): string {
+    return key.startsWith('font-') ? key : `${DASHBOARD_VAR_PREFIX}${key}`;
+}
 
 /**
  * Internal options for {@link themeVariablesPlugin}. Kept flat — the public
@@ -107,9 +140,18 @@ function normalizeStylesheetPaths(input: string | string[] | undefined): string[
  * with the design system automatically.
  */
 function generateThemeInlineBlock(): string {
-    // Semantic color mappings — every lightTheme key except 'radius' gets a --color-* alias
+    // Semantic color mappings — every lightTheme key except 'radius' gets a --color-* alias onto --vd-*
     const colorKeys = Object.keys(lightTheme).filter(k => k !== 'radius');
-    const colorLines = colorKeys.map(key => `    --color-${key}: var(--${key});`);
+    const colorLines = colorKeys.flatMap(key => {
+        const value = `var(--${cssVarName(key)})`;
+        if (HEROUI_OWNED_COLORS.has(key)) return [];
+        if (HEROUI_CONFLICTING_COLORS.has(key)) {
+            const lines = [`    --color-${DASHBOARD_VAR_PREFIX}${key}: ${value};`];
+            if (key === 'muted') lines.push(`    --background-color-muted: ${value};`);
+            return lines;
+        }
+        return [`    --color-${key}: ${value};`];
+    });
 
     // Radius — direct values from token definitions (not calc-based)
     const radiusLines = Object.entries(radii).map(([key, value]) => `    --radius-${key}: ${value};`);
@@ -123,11 +165,11 @@ function generateThemeInlineBlock(): string {
 
     // Dashboard-specific tokens not present in the base design-tokens
     const dashboardLines = [
-        '    --color-dev-mode: var(--dev-mode);',
-        '    --color-dev-mode-foreground: var(--dev-mode-foreground);',
-        '    --color-brand: var(--brand);',
-        '    --color-brand-lighter: var(--brand-lighter);',
-        '    --color-brand-darker: var(--brand-darker);',
+        `    --color-dev-mode: var(--${DASHBOARD_VAR_PREFIX}dev-mode);`,
+        `    --color-dev-mode-foreground: var(--${DASHBOARD_VAR_PREFIX}dev-mode-foreground);`,
+        `    --color-brand: var(--${DASHBOARD_VAR_PREFIX}brand);`,
+        `    --color-brand-lighter: var(--${DASHBOARD_VAR_PREFIX}brand-lighter);`,
+        `    --color-brand-darker: var(--${DASHBOARD_VAR_PREFIX}brand-darker);`,
         '    --color-vendure-brand: #17c1ff;',
     ];
 
@@ -184,14 +226,14 @@ export function themeVariablesPlugin(options: ThemeVariablesPluginOptions): Plug
                     :root {
                         ${Object.entries(mergedLightTheme)
                             .filter(([key, value]) => value !== undefined)
-                            .map(([key, value]) => `--${key}: ${value as string};`)
+                            .map(([key, value]) => `--${cssVarName(key)}: ${value as string};`)
                             .join('\n')}
                     }
 
                     .dark {
                         ${Object.entries(mergedDarkTheme)
                             .filter(([key, value]) => value !== undefined)
-                            .map(([key, value]) => `--${key}: ${value as string};`)
+                            .map(([key, value]) => `--${cssVarName(key)}: ${value as string};`)
                             .join('\n')}
                     }
                 `;

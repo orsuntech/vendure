@@ -210,7 +210,7 @@ export function PaymentDetails({ payment, currencyCode, onSuccess }: Readonly<Pa
                         </CollapsibleTrigger>
                         <CollapsibleContent className="mt-2 space-y-3">
                             {payment.refunds.map(refund => (
-                                <div key={refund.id} className="p-3 border rounded-md bg-muted/50">
+                                <div key={refund.id} className="p-3 border rounded-md bg-vd-muted/50">
                                     <div className="space-y-1">
                                         <LabeledData label={<Trans>Refund ID</Trans>} value={refund.id} />
                                         <LabeledData

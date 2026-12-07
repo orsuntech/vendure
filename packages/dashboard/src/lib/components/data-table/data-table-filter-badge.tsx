@@ -21,7 +21,7 @@ export function DataTableFilterBadge({
     return (
         <div className="inline-flex items-center h-8 rounded-md border border-dashed border-input bg-background text-sm">
             <button
-                className="flex gap-1 items-center cursor-pointer px-2 py-1 hover:bg-accent/50 rounded-l-md transition-colors"
+                className="flex gap-1 items-center cursor-pointer px-2 py-1 hover:bg-vd-accent/50 rounded-l-md transition-colors"
                 onClick={() => onClick?.(filter)}
             >
                 <Filter size="12" className="text-muted-foreground flex-shrink-0" />
@@ -36,7 +36,7 @@ export function DataTableFilterBadge({
                 </span>
             </button>
             <button
-                className="flex items-center justify-center h-full px-1.5 border-l border-input hover:bg-accent/50 rounded-r-md transition-colors"
+                className="flex items-center justify-center h-full px-1.5 border-l border-input hover:bg-vd-accent/50 rounded-r-md transition-colors"
                 onClick={() => onRemove(filter)}
             >
                 <XIcon className="h-3.5 w-3.5 text-muted-foreground" />

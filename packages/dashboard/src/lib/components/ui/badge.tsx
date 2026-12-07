@@ -1,10 +1,6 @@
+import { Chip } from '@heroui/react';
+import { Badge as BaseBadge } from '@vendure-io/ui/components/ui/badge';
 import * as React from 'react';
-
-import { cn } from '@/vdb/lib/utils.js';
-
-import {
-    Badge as BaseBadge,
-} from '@vendure-io/ui/components/ui/badge';
 
 type BaseBadgeProps = React.ComponentProps<typeof BaseBadge>;
 
@@ -12,21 +8,43 @@ export type BadgeProps = Omit<BaseBadgeProps, 'variant'> & {
     variant?: BaseBadgeProps['variant'] | 'success' | 'warning';
 };
 
-const customVariantStyles: Record<string, string> = {
-    success: 'bg-success/10 text-success dark:bg-success/20 [a]:hover:bg-success/20',
-    warning: 'bg-warning/10 text-warning dark:bg-warning/20 [a]:hover:bg-warning/20',
+type ChipLook = { color: 'default' | 'accent' | 'success' | 'warning' | 'danger'; variant: 'primary' | 'secondary' | 'tertiary' | 'soft' };
+
+const CHIP: Record<string, ChipLook> = {
+    default: { color: 'accent', variant: 'primary' },
+    secondary: { color: 'default', variant: 'secondary' },
+    outline: { color: 'default', variant: 'tertiary' },
+    destructive: { color: 'danger', variant: 'soft' },
+    success: { color: 'success', variant: 'soft' },
+    warning: { color: 'warning', variant: 'soft' },
 };
 
 /**
- * Wrapper around @vendure-io/ui Badge that adds the "success" and "warning"
- * variants which are used in the dashboard but not available in the base library.
+ * OrsunTech fork: dashboard badges render a HeroUI `Chip`. Variants map onto Chip colours (`success` and
+ * `warning` included). `render` and the `ghost`/`link` variants stay on the Base UI badge.
  */
-function Badge({ className, variant, ...props }: BadgeProps) {
-    const custom = variant && customVariantStyles[variant];
-    if (custom) {
-        return <BaseBadge className={cn(custom, className)} {...props} />;
+function Badge({ className, variant = 'default', render, ...props }: BadgeProps) {
+    const look = CHIP[variant ?? 'default'];
+    if (render || !look) {
+        return (
+            <BaseBadge
+                className={className}
+                variant={variant as BaseBadgeProps['variant']}
+                render={render}
+                {...props}
+            />
+        );
     }
-    return <BaseBadge className={className} variant={variant as BaseBadgeProps['variant']} {...props} />;
+    return (
+        <Chip
+            data-slot="badge"
+            size="sm"
+            color={look.color}
+            variant={look.variant}
+            className={typeof className === 'string' ? className : undefined}
+            {...(props as Record<string, unknown>)}
+        />
+    );
 }
 
 export { Badge };

@@ -24,7 +24,7 @@ export function SellerOrdersCard({ orderId }: Readonly<SellerOrdersCardProps>) {
         return (
             <div className="animate-pulse space-y-2">
                 {Array.from({ length: 2 }).map((_, i) => (
-                    <div key={i} className="h-16 bg-muted rounded-md" />
+                    <div key={i} className="h-16 bg-vd-muted rounded-md" />
                 ))}
             </div>
         );

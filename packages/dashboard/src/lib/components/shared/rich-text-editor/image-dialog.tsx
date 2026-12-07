@@ -118,7 +118,7 @@ export function ImageDialog({ editor, isOpen, onClose }: Readonly<ImageDialogPro
                                     className="max-w-[200px] max-h-[200px] object-contain border rounded"
                                 />
                             ) : (
-                                <div className="w-[200px] h-[200px] border rounded flex items-center justify-center bg-muted">
+                                <div className="w-[200px] h-[200px] border rounded flex items-center justify-center bg-vd-muted">
                                     <ImageIcon className="w-16 h-16 text-muted-foreground" />
                                 </div>
                             )}

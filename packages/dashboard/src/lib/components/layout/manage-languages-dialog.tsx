@@ -256,7 +256,7 @@ export function ManageLanguagesDialog({ open, onClose }: ManageLanguagesDialogPr
                         </div>
 
                         {!canReadGlobalSettings ? (
-                            <div className="flex items-center gap-2 p-3 bg-muted rounded-md">
+                            <div className="flex items-center gap-2 p-3 bg-vd-muted rounded-md">
                                 <AlertCircle className="h-4 w-4 text-muted-foreground" />
                                 <span className="text-sm text-muted-foreground">
                                     <Trans>You don't have permission to view global language settings</Trans>
@@ -310,7 +310,7 @@ export function ManageLanguagesDialog({ open, onClose }: ManageLanguagesDialogPr
                         </div>
 
                         {!canReadChannel ? (
-                            <div className="flex items-center gap-2 p-3 bg-muted rounded-md">
+                            <div className="flex items-center gap-2 p-3 bg-vd-muted rounded-md">
                                 <AlertCircle className="h-4 w-4 text-muted-foreground" />
                                 <span className="text-sm text-muted-foreground">
                                     <Trans>You don't have permission to view channel settings</Trans>

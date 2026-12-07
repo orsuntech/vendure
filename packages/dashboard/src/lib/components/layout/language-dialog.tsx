@@ -99,7 +99,7 @@ export function LanguageDialog() {
                 </div>
             </div>
             <div className="bg-sidebar border border-border rounded-md px-6 py-4 space-y-4">
-                <span className="font-medium block text-accent-foreground">
+                <span className="font-medium block text-vd-accent-foreground">
                     <Trans>Sample Formatting</Trans>:{' '}
                     <span className="text-muted-foreground">{humanReadableLanguageAndLocale}</span>
                 </span>

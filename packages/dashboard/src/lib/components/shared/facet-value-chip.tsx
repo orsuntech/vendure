@@ -47,7 +47,7 @@ export function FacetValueChip({
             {removable && (
                 <button
                     type="button"
-                    className="ml-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full hover:bg-muted/30"
+                    className="ml-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full hover:bg-vd-muted/30"
                     onClick={() => onRemove?.(facetValue.id)}
                     aria-label={`Remove ${facetValue.name} from ${facetValue.facet.name}`}
                 >

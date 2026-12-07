@@ -168,7 +168,7 @@ export function AssetPreview({
                 </Card>
             </div>
 
-            <div className="relative flex items-center justify-center bg-muted/30 rounded-lg">
+            <div className="relative flex items-center justify-center bg-vd-muted/30 rounded-lg">
                 {assets && assets.length > 1 && !settingFocalPoint && (
                     <>
                         <Button

@@ -192,7 +192,7 @@ export const ViewsSheet: React.FC<ViewsSheetProps> = ({ open, onOpenChange, type
                                 {views.map(view => (
                                     <div
                                         key={view.id}
-                                        className="flex items-center justify-between py-3 first:pt-0 last:pb-0 hover:bg-accent/50 transition-colors rounded-md px-2"
+                                        className="flex items-center justify-between py-3 first:pt-0 last:pb-0 hover:bg-vd-accent/50 transition-colors rounded-md px-2"
                                     >
                                         {editingId === view.id ? (
                                             <div className="flex items-center gap-2 flex-1">

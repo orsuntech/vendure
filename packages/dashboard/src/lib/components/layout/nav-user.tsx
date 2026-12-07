@@ -1,175 +1,178 @@
-import { MenuBranding } from '@/vdb/components/shared/powered-by-vendure.js';
+import { Avatar, Dropdown, Header } from '@heroui/react';
 import { useAuth } from '@/vdb/hooks/use-auth.js';
-import { Link, useNavigate, useRouter } from '@tanstack/react-router';
-import { ChevronsUpDown, LogOut, Monitor, Moon, Sparkles, Sun } from 'lucide-react';
-
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuGroup,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuRadioGroup,
-    DropdownMenuRadioItem,
-    DropdownMenuSeparator,
-    DropdownMenuSub,
-    DropdownMenuSubContent,
-    DropdownMenuSubTrigger,
-    DropdownMenuTrigger,
-} from '@/vdb/components/ui/dropdown-menu.js';
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/vdb/components/ui/sidebar.js';
 import { useDisplayLocale } from '@/vdb/hooks/use-display-locale.js';
 import { useUserSettings } from '@/vdb/hooks/use-user-settings.js';
 import { Theme } from '@/vdb/providers/theme-provider.js';
-import { Trans } from '@lingui/react/macro';
-import { useMemo } from 'react';
-import { Dialog, DialogTrigger } from '../ui/dialog.js';
+import { Trans, useLingui } from '@lingui/react/macro';
+import { useNavigate, useRouter } from '@tanstack/react-router';
+import { Check, ChevronsUpDown, Code, Globe, LogOut, Monitor, Moon, Sun, User } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Dialog } from '../ui/dialog.js';
 import { LanguageDialog } from './language-dialog.js';
 
+const THEME_PREFIX = '__theme:';
+const DEV_MODE_PREFIX = '__dev:';
+
+/**
+ * Initials of the active administrator, for the avatar.
+ */
+export function useUserInitials() {
+    const { user } = useAuth();
+    return useMemo(
+        () => ((user?.firstName?.charAt(0) ?? '') + (user?.lastName?.charAt(0) ?? '')).toUpperCase(),
+        [user],
+    );
+}
+
+/**
+ * OrsunTech fork: the account block at the bottom of the sidebar (OrsunPay Figma C-0): HeroUI `Avatar` and a
+ * `Dropdown` with profile, interface language, theme, dev mode and sign out.
+ */
 export function NavUser() {
-    const { isMobile, state } = useSidebar();
+    const { t } = useLingui();
     const router = useRouter();
     const navigate = useNavigate();
     const { humanReadableLanguage } = useDisplayLocale();
     const { user, ...auth } = useAuth();
     const { settings, setTheme, setDevMode } = useUserSettings();
+    const [languageOpen, setLanguageOpen] = useState(false);
+    const initials = useUserInitials();
+
+    if (!user) {
+        return null;
+    }
+    const isDevMode = (import.meta as any).env?.MODE === 'development';
 
     const handleLogout = () => {
         auth.logout().then(() => {
             router.invalidate().finally(() => {
-                navigate({ to: '/login' });
+                void navigate({ to: '/login' });
             });
         });
     };
 
-    const avatarFallback = useMemo(() => {
-        return (user?.firstName?.charAt(0) ?? '') + (user?.lastName?.charAt(0) ?? '');
-    }, [user]);
+    const onAction = (key: React.Key) => {
+        const k = String(key);
+        if (k === 'profile') void navigate({ to: '/profile' });
+        else if (k === 'language') setLanguageOpen(true);
+        else if (k === 'logout') handleLogout();
+        else if (k.startsWith(THEME_PREFIX)) setTheme(k.slice(THEME_PREFIX.length) as Theme);
+        else if (k.startsWith(DEV_MODE_PREFIX)) setDevMode(k.slice(DEV_MODE_PREFIX.length) === 'true');
+    };
 
-    if (!user) {
-        return <></>;
-    }
-
-    const isDevMode = (import.meta as any).env?.MODE === 'development';
+    const themes: Array<{ id: Theme; label: string; icon: typeof Sun }> = [
+        { id: 'light', label: t({ message: 'Light', context: 'theme' }), icon: Sun },
+        { id: 'dark', label: t({ message: 'Dark', context: 'theme' }), icon: Moon },
+        { id: 'system', label: t({ message: 'System', context: 'theme' }), icon: Monitor },
+    ];
 
     return (
-        <SidebarMenu>
-            <SidebarMenuItem>
-                <Dialog>
-                    <DropdownMenu>
-                        <DropdownMenuTrigger render={<SidebarMenuButton
-                                size="lg"
-                                className="data-open:bg-sidebar-accent data-open:text-sidebar-accent-foreground"
-                            />}>
-                                <div className="relative flex rounded-lg border justify-center items-center w-8 h-8">
-                                    {avatarFallback}
-                                </div>
-                                {state === 'expanded' ? (
-                                    <div className="grid flex-1 text-left text-sm leading-tight">
-                                        <span className="truncate font-heading font-semibold text-accent-foreground">
-                                            {user.firstName} {user.lastName}
-                                        </span>
-                                        <span className="truncate font-mono text-xs">{user.emailAddress}</span>
-                                    </div>
-                                ) : null}
-                                {state === 'expanded' ? <ChevronsUpDown className="ml-auto size-4" /> : null}
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent
-                            className="w-(--anchor-width) min-w-56 rounded-lg"
-                            side={isMobile ? 'bottom' : 'right'}
-                            align="end"
-                            sideOffset={4}
-                        >
-                            <DropdownMenuGroup>
-                                <DropdownMenuLabel className="p-0 font-normal">
-                                    <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                                        <div className="relative flex rounded-lg border justify-center items-center w-8 h-8">
-                                            {avatarFallback}
-                                        </div>
-                                        <div className="grid flex-1 text-left text-sm leading-tight">
-                                            <span className="truncate font-heading font-semibold text-accent-foreground">
-                                                {user.firstName} {user.lastName}
-                                            </span>
-                                            <span className="truncate font-mono text-xs">{user.emailAddress}</span>
-                                        </div>
-                                    </div>
-                                </DropdownMenuLabel>
-                            </DropdownMenuGroup>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuGroup>
-                                <DropdownMenuItem render={<a href="https://vendure.io/pricing" target="_blank" rel="noopener noreferrer" aria-label="Explore Platform & Cloud" />}>
-                                        <Sparkles />
-                                        <Trans>Explore Platform & Cloud</Trans>
-                                </DropdownMenuItem>
-                            </DropdownMenuGroup>
-                            <DropdownMenuSeparator />
-                            <DropdownMenuGroup>
-                                <DropdownMenuItem render={<Link to="/profile" />}>
-                                        <Trans>Profile</Trans>
-                                </DropdownMenuItem>
-                                <DialogTrigger nativeButton={false} render={<DropdownMenuItem className="flex gap-2" />}>
-                                        <div>
-                                            <Trans>Language</Trans>
-                                        </div>
-                                        <div className="text-muted-foreground">{humanReadableLanguage}</div>
-                                </DialogTrigger>
-                                <DropdownMenuSub>
-                                    <DropdownMenuSubTrigger>
+        <>
+            <Dropdown>
+                <Dropdown.Trigger
+                    className="orsun-shell__user"
+                    aria-label={t`Account menu for ${user.firstName} ${user.lastName}`}
+                >
+                    <Avatar className="size-8 shrink-0" variant="soft">
+                        <Avatar.Fallback>{initials}</Avatar.Fallback>
+                    </Avatar>
+                    <span className="min-w-0 flex-1 text-start leading-tight" data-sidebar="label">
+                        <span className="block truncate text-sm font-medium">
+                            {user.firstName} {user.lastName}
+                        </span>
+                        <span className="block truncate text-xs text-muted">{user.emailAddress}</span>
+                    </span>
+                    <ChevronsUpDown className="size-4 shrink-0 text-muted" aria-hidden data-sidebar="label" />
+                </Dropdown.Trigger>
+                <Dropdown.Popover placement="top start" className="min-w-60">
+                    <Dropdown.Menu aria-label={t`Account`} onAction={onAction}>
+                        <Dropdown.Section>
+                            <Header>
+                                <span className="block truncate text-sm font-medium text-foreground">
+                                    {user.firstName} {user.lastName}
+                                </span>
+                                <span className="block truncate text-xs font-normal">{user.emailAddress}</span>
+                            </Header>
+                            <Dropdown.Item id="profile" textValue={t`Profile`}>
+                                <User className="size-4" aria-hidden />
+                                <Trans>Profile</Trans>
+                            </Dropdown.Item>
+                            <Dropdown.Item id="language" textValue={t`Language`}>
+                                <Globe className="size-4" aria-hidden />
+                                <span className="flex-1">
+                                    <Trans>Language</Trans>
+                                </span>
+                                <span className="text-xs text-muted">{humanReadableLanguage}</span>
+                            </Dropdown.Item>
+                            <Dropdown.SubmenuTrigger>
+                                <Dropdown.Item id="theme" textValue={t`Theme`}>
+                                    <Sun className="size-4" aria-hidden />
+                                    <span className="flex-1">
                                         <Trans>Theme</Trans>
-                                    </DropdownMenuSubTrigger>
-                                    <DropdownMenuSubContent>
-                                        <DropdownMenuRadioGroup
-                                            value={settings.theme}
-                                            onValueChange={value => setTheme(value as Theme)}
-                                        >
-                                            <DropdownMenuRadioItem value="light">
-                                                <Sun />
-                                                <Trans context="theme">Light</Trans>
-                                            </DropdownMenuRadioItem>
-                                            <DropdownMenuRadioItem value="dark">
-                                                <Moon />
-                                                <Trans context="theme">Dark</Trans>
-                                            </DropdownMenuRadioItem>
-                                            <DropdownMenuRadioItem value="system">
-                                                <Monitor />
-                                                <Trans context="theme">System</Trans>
-                                            </DropdownMenuRadioItem>
-                                        </DropdownMenuRadioGroup>
-                                    </DropdownMenuSubContent>
-                                </DropdownMenuSub>
-                            </DropdownMenuGroup>
-                            {isDevMode && (
-                                <DropdownMenuSub>
-                                    <DropdownMenuSubTrigger>
-                                        <Trans>Dev Mode</Trans>
-                                    </DropdownMenuSubTrigger>
-                                    <DropdownMenuSubContent>
-                                        <DropdownMenuRadioGroup
-                                            value={settings.devMode.toString()}
-                                            onValueChange={value => setDevMode(value === 'true')}
-                                        >
-                                            <DropdownMenuRadioItem value="true">
-                                                <Trans>Enabled</Trans>
-                                            </DropdownMenuRadioItem>
-                                            <DropdownMenuRadioItem value="false">
-                                                <Trans>Disabled</Trans>
-                                            </DropdownMenuRadioItem>
-                                        </DropdownMenuRadioGroup>
-                                    </DropdownMenuSubContent>
-                                </DropdownMenuSub>
-                            )}
-                            <DropdownMenuSeparator />
-                            <DropdownMenuItem onClick={handleLogout}>
-                                <LogOut />
+                                    </span>
+                                    <Dropdown.SubmenuIndicator />
+                                </Dropdown.Item>
+                                <Dropdown.Popover className="min-w-44">
+                                    <Dropdown.Menu aria-label={t`Theme`} onAction={onAction}>
+                                        {themes.map(theme => (
+                                            <Dropdown.Item
+                                                key={theme.id}
+                                                id={`${THEME_PREFIX}${theme.id}`}
+                                                textValue={theme.label}
+                                            >
+                                                <theme.icon className="size-4" aria-hidden />
+                                                <span className="flex-1">{theme.label}</span>
+                                                {settings.theme === theme.id ? (
+                                                    <Check className="size-4" aria-hidden />
+                                                ) : null}
+                                            </Dropdown.Item>
+                                        ))}
+                                    </Dropdown.Menu>
+                                </Dropdown.Popover>
+                            </Dropdown.SubmenuTrigger>
+                            {isDevMode ? (
+                                <Dropdown.SubmenuTrigger>
+                                    <Dropdown.Item id="dev-mode" textValue={t`Dev Mode`}>
+                                        <Code className="size-4" aria-hidden />
+                                        <span className="flex-1">
+                                            <Trans>Dev Mode</Trans>
+                                        </span>
+                                        <Dropdown.SubmenuIndicator />
+                                    </Dropdown.Item>
+                                    <Dropdown.Popover className="min-w-44">
+                                        <Dropdown.Menu aria-label={t`Dev Mode`} onAction={onAction}>
+                                            <Dropdown.Item id={`${DEV_MODE_PREFIX}true`} textValue={t`Enabled`}>
+                                                <span className="flex-1">
+                                                    <Trans>Enabled</Trans>
+                                                </span>
+                                                {settings.devMode ? <Check className="size-4" aria-hidden /> : null}
+                                            </Dropdown.Item>
+                                            <Dropdown.Item
+                                                id={`${DEV_MODE_PREFIX}false`}
+                                                textValue={t`Disabled`}
+                                            >
+                                                <span className="flex-1">
+                                                    <Trans>Disabled</Trans>
+                                                </span>
+                                                {settings.devMode ? null : <Check className="size-4" aria-hidden />}
+                                            </Dropdown.Item>
+                                        </Dropdown.Menu>
+                                    </Dropdown.Popover>
+                                </Dropdown.SubmenuTrigger>
+                            ) : null}
+                        </Dropdown.Section>
+                        <Dropdown.Section>
+                            <Dropdown.Item id="logout" textValue={t`Log out`} variant="danger">
+                                <LogOut className="size-4" aria-hidden />
                                 <Trans>Log out</Trans>
-                            </DropdownMenuItem>
-                            <DropdownMenuSeparator />
-                            <MenuBranding />
-                        </DropdownMenuContent>
-                    </DropdownMenu>
-                    <LanguageDialog />
-                </Dialog>
-            </SidebarMenuItem>
-        </SidebarMenu>
+                            </Dropdown.Item>
+                        </Dropdown.Section>
+                    </Dropdown.Menu>
+                </Dropdown.Popover>
+            </Dropdown>
+            <Dialog open={languageOpen} onOpenChange={setLanguageOpen}>
+                <LanguageDialog />
+            </Dialog>
+        </>
     );
 }

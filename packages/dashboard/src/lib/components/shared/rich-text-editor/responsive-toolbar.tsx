@@ -124,7 +124,7 @@ export function ResponsiveToolbar({ editor, disabled }: Readonly<ResponsiveToolb
                         variant="ghost"
                         size="sm"
                         onClick={() => editor.chain().focus().toggleBold().run()}
-                        className={`h-8 px-2 ${editorState.isBold ? 'bg-accent' : ''}`}
+                        className={`h-8 px-2 ${editorState.isBold ? 'bg-vd-accent' : ''}`}
                         disabled={disabled}
                     >
                         <BoldIcon className="h-4 w-4" />
@@ -144,7 +144,7 @@ export function ResponsiveToolbar({ editor, disabled }: Readonly<ResponsiveToolb
                         variant="ghost"
                         size="sm"
                         onClick={() => editor.chain().focus().toggleItalic().run()}
-                        className={`h-8 px-2 ${editorState.isItalic ? 'bg-accent' : ''}`}
+                        className={`h-8 px-2 ${editorState.isItalic ? 'bg-vd-accent' : ''}`}
                         disabled={disabled}
                     >
                         <ItalicIcon className="h-4 w-4" />
@@ -164,7 +164,7 @@ export function ResponsiveToolbar({ editor, disabled }: Readonly<ResponsiveToolb
                         variant="ghost"
                         size="sm"
                         onClick={() => editor.chain().focus().toggleStrike().run()}
-                        className={`h-8 px-2 ${editorState.isStrike ? 'bg-accent' : ''}`}
+                        className={`h-8 px-2 ${editorState.isStrike ? 'bg-vd-accent' : ''}`}
                         disabled={disabled}
                     >
                         <StrikethroughIcon className="h-4 w-4" />
@@ -184,7 +184,7 @@ export function ResponsiveToolbar({ editor, disabled }: Readonly<ResponsiveToolb
                         variant="ghost"
                         size="sm"
                         onClick={() => editor.chain().focus().toggleBulletList().run()}
-                        className={`h-8 px-2 ${editorState.isBulletList ? 'bg-accent' : ''}`}
+                        className={`h-8 px-2 ${editorState.isBulletList ? 'bg-vd-accent' : ''}`}
                         disabled={disabled}
                     >
                         <ListIcon className="h-4 w-4" />
@@ -204,7 +204,7 @@ export function ResponsiveToolbar({ editor, disabled }: Readonly<ResponsiveToolb
                         variant="ghost"
                         size="sm"
                         onClick={() => editor.chain().focus().toggleOrderedList().run()}
-                        className={`h-8 px-2 ${editorState.isOrderedList ? 'bg-accent' : ''}`}
+                        className={`h-8 px-2 ${editorState.isOrderedList ? 'bg-vd-accent' : ''}`}
                         disabled={disabled}
                     >
                         <ListOrderedIcon className="h-4 w-4" />
@@ -224,7 +224,7 @@ export function ResponsiveToolbar({ editor, disabled }: Readonly<ResponsiveToolb
                         variant="ghost"
                         size="sm"
                         onClick={() => setLinkDialogOpen(true)}
-                        className={`h-8 px-2 ${editorState.isLink ? 'bg-accent' : ''}`}
+                        className={`h-8 px-2 ${editorState.isLink ? 'bg-vd-accent' : ''}`}
                         disabled={disabled}
                     >
                         <LinkIcon className="h-4 w-4" />
@@ -244,7 +244,7 @@ export function ResponsiveToolbar({ editor, disabled }: Readonly<ResponsiveToolb
                         variant="ghost"
                         size="sm"
                         onClick={() => setImageDialogOpen(true)}
-                        className={`h-8 px-2 ${editorState.isImage ? 'bg-accent' : ''}`}
+                        className={`h-8 px-2 ${editorState.isImage ? 'bg-vd-accent' : ''}`}
                         disabled={disabled}
                     >
                         <ImageIcon className="h-4 w-4" />
@@ -264,7 +264,7 @@ export function ResponsiveToolbar({ editor, disabled }: Readonly<ResponsiveToolb
                         variant="ghost"
                         size="sm"
                         onClick={() => editor.chain().focus().toggleBlockquote().run()}
-                        className={`h-8 px-2 ${editorState.isBlockquote ? 'bg-accent' : ''}`}
+                        className={`h-8 px-2 ${editorState.isBlockquote ? 'bg-vd-accent' : ''}`}
                         disabled={disabled}
                     >
                         <QuoteIcon className="h-4 w-4" />
@@ -295,7 +295,7 @@ export function ResponsiveToolbar({ editor, disabled }: Readonly<ResponsiveToolb
                                 })
                                 .run()
                         }
-                        className={`h-8 px-2 ${editorState.isTable ? 'bg-accent' : ''}`}
+                        className={`h-8 px-2 ${editorState.isTable ? 'bg-vd-accent' : ''}`}
                         disabled={disabled || !canInsertTable}
                     >
                         <TableIcon className="h-4 w-4" />
@@ -402,7 +402,7 @@ export function ResponsiveToolbar({ editor, disabled }: Readonly<ResponsiveToolb
     }
 
     return (
-        <div ref={toolbarRef} className="flex items-center gap-1 p-2 border-b bg-muted/30">
+        <div ref={toolbarRef} className="flex items-center gap-1 p-2 border-b bg-vd-muted/30">
             <Select
                 items={headingOptions}
                 value={getCurrentHeading()}
@@ -434,7 +434,7 @@ export function ResponsiveToolbar({ editor, disabled }: Readonly<ResponsiveToolb
                                 <DropdownMenuItem
                                     onClick={item.action}
                                     disabled={disabled}
-                                    className={item.isActive ? 'bg-accent' : ''}
+                                    className={item.isActive ? 'bg-vd-accent' : ''}
                                 >
                                     <Trans>{item.label}</Trans>
                                 </DropdownMenuItem>

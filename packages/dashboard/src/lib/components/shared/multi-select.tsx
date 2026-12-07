@@ -158,8 +158,8 @@ export function MultiSelect<T extends boolean>(props: MultiSelectProps<T>) {
                             key={item.value}
                             onClick={() => handleSelect(item.value)}
                             className={cn(
-                                'w-full px-2 py-1.5 text-sm text-left hover:bg-accent',
-                                multiple && (value as string[]).includes(item.value) && 'bg-accent',
+                                'w-full px-2 py-1.5 text-sm text-left hover:bg-vd-accent',
+                                multiple && (value as string[]).includes(item.value) && 'bg-vd-accent',
                             )}
                         >
                             {item.display ?? item.label}

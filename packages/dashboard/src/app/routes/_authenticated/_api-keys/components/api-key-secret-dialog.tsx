@@ -83,7 +83,7 @@ export function ApiKeySecretDialog({ open, apiKey, lookupId, onClose }: ApiKeySe
 
                     <div className="space-y-2">
                         <label className="text-sm font-medium"><Trans>API Key</Trans></label>
-                        <div className="rounded-md border bg-muted/50 p-3">
+                        <div className="rounded-md border bg-vd-muted/50 p-3">
                             <CopyableText value={apiKey}>
                                 <code className="font-mono text-xs break-all select-all">{apiKey}</code>
                             </CopyableText>

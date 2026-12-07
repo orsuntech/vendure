@@ -186,7 +186,7 @@ export function AssignFacetValuesDialog({
                         ) : items ? (
                             <div className="border rounded-md">
                                 <table className="w-full">
-                                    <thead className="bg-muted/50">
+                                    <thead className="bg-vd-muted/50">
                                         <tr>
                                             <th className="text-left p-3 text-sm font-medium">
                                                 <Trans>

@@ -161,7 +161,7 @@ function ScrollableTabsList({ children }: Readonly<{ children: React.ReactNode }
                 <button
                     type="button"
                     onClick={() => scroll('left')}
-                    className="absolute left-0 top-0 z-10 flex h-full items-center bg-gradient-to-r from-muted via-muted/80 to-transparent pl-1 pr-3"
+                    className="absolute left-0 top-0 z-10 flex h-full items-center bg-gradient-to-r from-vd-muted via-vd-muted/80 to-transparent pl-1 pr-3"
                     aria-label="Scroll tabs left"
                 >
                     <ChevronLeft className="h-4 w-4" />
@@ -177,7 +177,7 @@ function ScrollableTabsList({ children }: Readonly<{ children: React.ReactNode }
                 <button
                     type="button"
                     onClick={() => scroll('right')}
-                    className="absolute right-0 top-0 z-10 flex h-full items-center bg-gradient-to-l from-muted via-muted/80 to-transparent pl-3 pr-1"
+                    className="absolute right-0 top-0 z-10 flex h-full items-center bg-gradient-to-l from-vd-muted via-vd-muted/80 to-transparent pl-3 pr-1"
                     aria-label="Scroll tabs right"
                 >
                     <ChevronRight className="h-4 w-4" />

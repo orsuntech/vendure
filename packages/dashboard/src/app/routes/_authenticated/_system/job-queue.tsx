@@ -293,7 +293,7 @@ function JobQueuePage() {
                             <DropdownMenuItem
                                 key={interval.value}
                                 onClick={() => setRefreshInterval(interval.value)}
-                                className={refreshInterval === interval.value ? 'bg-accent' : ''}
+                                className={refreshInterval === interval.value ? 'bg-vd-accent' : ''}
                             >
                                 {interval.label}
                             </DropdownMenuItem>

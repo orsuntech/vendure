@@ -154,7 +154,7 @@ export const WithFullWidthBlock: Story = {
                     <PageTitle>Dashboard Overview</PageTitle>
                     <PageLayout>
                         <FullWidthPageBlock blockId="stats">
-                            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-6 bg-muted/50 rounded-lg">
+                            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 p-6 bg-vd-muted/50 rounded-lg">
                                 <div className="text-center">
                                     <div className="text-3xl font-bold">1,234</div>
                                     <div className="text-sm text-muted-foreground">Total Orders</div>

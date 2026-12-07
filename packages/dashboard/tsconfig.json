@@ -14,6 +14,12 @@
     "paths": {
       "@/vdb/*": [
         "./src/lib/*"
+      ],
+      "@heroui/react": [
+        "./types/heroui-react.d.ts"
+      ],
+      "@heroui-pro/react": [
+        "./types/heroui-pro-react.d.ts"
       ]
     },
     "plugins": [

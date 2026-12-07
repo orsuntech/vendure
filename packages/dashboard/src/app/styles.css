@@ -1,9 +1,17 @@
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/onest';
 @import '@fontsource-variable/public-sans';
 @import '@fontsource-variable/geist-mono';
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import "shadcn/tailwind.css";
+/*
+ * OrsunTech fork: HeroUI OSS + Pro, in the order HeroUI Pro mandates (tailwindcss, @heroui/styles,
+ * @heroui-pro/react/css), then our palette for HeroUI's variables. The dashboard's own tokens are --vd-*.
+ */
+@import '@heroui/styles';
+@import '@heroui-pro/react/css';
+@import './orsun-heroui.css';
 
 html[dir="rtl"] * {
     direction: rtl;

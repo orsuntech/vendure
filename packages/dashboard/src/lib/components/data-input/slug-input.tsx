@@ -241,7 +241,7 @@ export function SlugInput({
                     }
                     className={cn(
                         'pr-8',
-                        isReadonly && 'bg-muted text-muted-foreground',
+                        isReadonly && 'bg-vd-muted text-muted-foreground',
                         showLoading && 'text-muted-foreground',
                         className,
                     )}

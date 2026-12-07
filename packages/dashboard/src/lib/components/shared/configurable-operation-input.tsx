@@ -65,7 +65,7 @@ export function ConfigurableOperationInput({
 
     return (
         <div>
-            <Card className="bg-muted/50 shadow-none">
+            <Card className="bg-vd-muted/50 shadow-none">
                 <CardHeader className="pb-3">
                     <div className="flex items-start justify-between">
                         <div className="flex-1 min-w-0">

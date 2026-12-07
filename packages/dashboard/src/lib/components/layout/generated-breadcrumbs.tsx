@@ -1,16 +1,9 @@
-import {
-    Breadcrumb,
-    BreadcrumbItem,
-    BreadcrumbLink,
-    BreadcrumbList,
-    BreadcrumbSeparator,
-} from '@/vdb/components/ui/breadcrumb.js';
+import { Breadcrumbs } from '@heroui/react';
 import type { NavMenuItem, NavMenuSection } from '@/vdb/framework/nav-menu/nav-menu-extensions.js';
 import { getNavMenuConfig } from '@/vdb/framework/nav-menu/nav-menu-extensions.js';
 import { useLingui } from '@lingui/react';
-import { Link, useRouterState } from '@tanstack/react-router';
+import { useRouter, useRouterState } from '@tanstack/react-router';
 import * as React from 'react';
-import { Fragment } from 'react';
 
 export interface BreadcrumbPair {
     label: string | React.ReactElement;
@@ -123,18 +116,23 @@ export function GeneratedBreadcrumbs() {
             (c, i, self) => self.findIndex(x => x.path === c.path && x.label === c.label) === i,
         );
     }, [sectionCrumb, pageCrumbs]);
+    const router = useRouter();
+    const basePath = (router.basepath || '').replace(/\/$/, '');
+    // OrsunTech fork: HeroUI Breadcrumbs (links go through the React Aria RouterProvider in app-layout.tsx).
     return (
-        <Breadcrumb>
-            <BreadcrumbList>
-                {breadcrumbs.map(({ label, path }, index, arr) => (
-                    <Fragment key={`${path}-${index}`}>
-                        <BreadcrumbItem className="hidden md:block">
-                            <BreadcrumbLink render={<Link to={path} />}>{label}</BreadcrumbLink>
-                        </BreadcrumbItem>
-                        {index < arr.length - 1 && <BreadcrumbSeparator className="hidden md:block" />}
-                    </Fragment>
-                ))}
-            </BreadcrumbList>
-        </Breadcrumb>
+        <Breadcrumbs className="orsun-shell__crumbs min-w-0" aria-label="Breadcrumb">
+            {breadcrumbs.map(({ label, path }, index, arr) => {
+                const last = index === arr.length - 1;
+                return (
+                    <Breadcrumbs.Item
+                        key={`${path}-${index}`}
+                        href={last ? undefined : `${basePath}${path.startsWith('/') ? path : `/${path}`}`}
+                        className={last ? 'font-medium text-foreground' : 'text-muted no-underline'}
+                    >
+                        <span className="truncate">{label}</span>
+                    </Breadcrumbs.Item>
+                );
+            })}
+        </Breadcrumbs>
     );
 }
